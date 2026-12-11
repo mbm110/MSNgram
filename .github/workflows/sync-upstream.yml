@@ -74,12 +74,12 @@ jobs:
           git ls-files -u | awk '{print $4}' | sort -u > unmerged.txt || true
           while IFS= read -r p; do
             [ -z "$p" ] && continue
-            if git cat-file -e ":2:$p" 2>/dev/null; then
-              git checkout --ours -- "$p" 2>/dev/null || true
-              git add -- "$p"
+            if git cat-file -e "$O:$p" 2>/dev/null; then
+              git checkout "$O" -- "$p"
+              git add -A -- "$p"
             else
-              git rm -q -f --cached -- "$p" 2>/dev/null || true
-              rm -f -- "$p"
+              git rm -q -r -f --cached -- "$p" 2>/dev/null || true
+              rm -rf -- "$p"
             fi
           done < unmerged.txt
 
