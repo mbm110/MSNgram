@@ -115,4 +115,5 @@
     <string name="RemoveMessageTail">Remove message tail</string>
     <string name="ChannelBottomButton">Channel bottom button</string>
     <string name="HideChannelGiftButton">Hide channel gift button</string>
+    <string name="DisableGlareEffects">Disable glare effects</string>
 </resources>
