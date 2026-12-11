@@ -11,6 +11,7 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey, Wit
     public static final int CUSTOM_ITEM_Temperature = 995;
     public static final int CUSTOM_ITEM_StickerShape = 990;
     public static final int CUSTOM_ITEM_AvatarCorners = 989;
+    public static final int CUSTOM_ITEM_DoubleTap = 988;
 
     public final int type;
     public boolean enabled;
@@ -19,6 +20,10 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey, Wit
 
     public ConfigCellCustom(String key, int type, boolean enabled) {
         this(key, null, type, enabled);
+    }
+
+    public ConfigCellCustom(ConfigItem bindConfig, int type, boolean enabled) {
+        this(bindConfig.getKey(), bindConfig, type, enabled);
     }
 
     public ConfigCellCustom(String key, ConfigItem bindConfig, int type, boolean enabled) {
@@ -51,5 +56,10 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey, Wit
 
     public void onBindViewHolder(RecyclerView.ViewHolder holder) {
         // Not Used
+    }
+
+    public void runCallback(Object newValue) {
+        if (bindConfig == null || cellGroup == null) return;
+        cellGroup.runCallback(bindConfig.getKey(), newValue);
     }
 }

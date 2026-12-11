@@ -67,6 +67,7 @@ import tw.nekomimi.nekogram.ui.PopupBuilder;
 import tw.nekomimi.nekogram.ui.cells.EmojiSetCell;
 import tw.nekomimi.nekogram.ui.cells.StickerSizePreviewMessagesCell;
 import tw.nekomimi.nekogram.settings.cell.StickerShapeCell;
+import tw.nekomimi.nekogram.settings.cell.DoubleTapCell;
 import tw.nekomimi.nekogram.settings.cell.AvatarCornersPreviewCell;
 import com.msngram.NaConfig;
 import com.msngram.helper.DoubleTap;
@@ -164,8 +165,9 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
 
     // Double Tap
     private final AbstractConfigCell headerDoubleTap = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.DoubleTapAction)));
-    private final AbstractConfigCell doubleTapActionRow = cellGroup.appendCell(new ConfigCellCustom("DoubleTapIncoming", CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
-    private final AbstractConfigCell doubleTapActionOutRow = cellGroup.appendCell(new ConfigCellCustom("DoubleTapOutgoing", CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
+    private final AbstractConfigCell doubleTapPreviewRow = cellGroup.appendCell(new ConfigCellCustom(NaConfig.INSTANCE.getDoubleTapAction(), ConfigCellCustom.CUSTOM_ITEM_DoubleTap, false));
+    private final AbstractConfigCell doubleTapActionRow = cellGroup.appendCell(new ConfigCellCustom(NaConfig.INSTANCE.getDoubleTapAction(), CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
+    private final AbstractConfigCell doubleTapActionOutRow = cellGroup.appendCell(new ConfigCellCustom(NaConfig.INSTANCE.getDoubleTapActionOut(), CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
     private final AbstractConfigCell dividerDoubleTap = cellGroup.appendCell(new ConfigCellDivider());
 
     // Camera
@@ -507,6 +509,7 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
     private ActionBarMenuItem menuItem;
     private StickerSizeCell stickerSizeCell;
     private StickerShapeCell stickerShapeCell;
+    private DoubleTapCell doubleTapCell;
     private AvatarCornersPreviewCell avatarCornersPreviewCell;
 
     public NekoChatSettingsActivity() {
@@ -672,11 +675,8 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
             types.add(DoubleTap.DOUBLE_TAP_ACTION_DELETE);
             PopupBuilder builder = new PopupBuilder(view);
             builder.setItems(arrayList, (i, str) -> {
-                if (position == cellGroup.rows.indexOf(doubleTapActionRow)) {
-                    NaConfig.INSTANCE.getDoubleTapAction().setConfigInt(types.get(i));
-                } else {
-                    NaConfig.INSTANCE.getDoubleTapActionOut().setConfigInt(types.get(i));
-                }
+                ((ConfigCellCustom) a).getBindConfig().setConfigInt(types.get(i));
+                ((ConfigCellCustom) a).runCallback(types.get(i));
                 listAdapter.notifyItemChanged(position);
                 return Unit.INSTANCE;
             });
@@ -835,6 +835,8 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                 shapeCell.updateSelection();
             } else if (holder.itemView instanceof AvatarCornersPreviewCell cornersCell) {
                 cornersCell.updatePreview();
+            } else if (holder.itemView instanceof DoubleTapCell tapCell) {
+                tapCell.updateIcons(0, false);
             } else if (holder.itemView instanceof EmojiSetCell v1) {
                 v1.setData(EmojiHelper.getInstance().getCurrentEmojiPackInfo(), false, true);
             }
@@ -853,6 +855,9 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                             stickerSizeCell.invalidate();
                         }
                     }, null);
+                    break;
+                case ConfigCellCustom.CUSTOM_ITEM_DoubleTap:
+                    view = doubleTapCell = new DoubleTapCell(mContext);
                     break;
                 case ConfigCellCustom.CUSTOM_ITEM_AvatarCorners:
                     view = avatarCornersPreviewCell = new AvatarCornersPreviewCell(mContext);
