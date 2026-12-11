@@ -28,8 +28,8 @@ concurrency:
 
 env:
   TARGET_BRANCH: ${{ inputs.target_branch || 'sync/nagram-13.2.2' }}
-  BASE_TAG: ${{ inputs.base_tag || '1258' }}
-  THEIRS_TAG: ${{ inputs.theirs_tag || '1261' }}
+  BASE_TAG: ${{ inputs.base_tag || '1255' }}
+  THEIRS_TAG: ${{ inputs.theirs_tag || '1258' }}
 
 jobs:
   sync:
