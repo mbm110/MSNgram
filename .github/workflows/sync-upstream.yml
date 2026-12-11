@@ -1,0 +1,105 @@
+name: Sync upstream Nagram
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch to write the merged result to
+        required: true
+        default: sync/nagram-13.2.2
+      base_tag:
+        description: Upstream merge-base tag
+        required: true
+        default: '1258'
+      theirs_tag:
+        description: Upstream target tag
+        required: true
+        default: '1261'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - name: Merge upstream with explicit merge base
+        run: |
+          set -euo pipefail
+          git config user.name "msngram-sync"
+          git config user.email "sync@msngram.local"
+          git remote add upstream https://github.com/NextAlone/Nagram.git
+          git fetch --no-tags upstream \
+            "refs/tags/${{ inputs.base_tag }}:refs/tags/${{ inputs.base_tag }}" \
+            "refs/tags/${{ inputs.theirs_tag }}:refs/tags/${{ inputs.theirs_tag }}"
+          O=$(git rev-parse HEAD)
+          B=$(git rev-parse "refs/tags/${{ inputs.base_tag }}")
+          T=$(git rev-parse "refs/tags/${{ inputs.theirs_tag }}")
+          { echo "ours=$O"; echo "base=$B"; echo "theirs=$T"; } | tee sync-info.txt
+
+          # Synthetic commits so git sees B as the real merge base.
+          O2=$(git commit-tree "$O^{tree}" -p "$B" -m "msngram snapshot")
+          T2=$(git commit-tree "$T^{tree}" -p "$B" -m "upstream ${{ inputs.theirs_tag }}")
+
+          set +e
+          git merge-tree --write-tree --name-only --merge-base="$B" "$O2" "$T2" > merge-report.txt 2> merge-err.txt
+          echo "merge_tree_exit=$?" >> sync-info.txt
+          set -e
+
+          git checkout -q -B work "$O2"
+          set +e
+          git merge --no-ff --no-commit -X ours -m "sync: upstream Nagram ${{ inputs.theirs_tag }}" "$T2" > merge-log.txt 2>&1
+          echo "merge_exit=$?" | tee -a sync-info.txt
+          set -e
+
+          git ls-files -u | awk '{print $4}' | sort -u > unmerged.txt || true
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            if git cat-file -e ":2:$p" 2>/dev/null; then
+              git checkout --ours -- "$p" 2>/dev/null || true
+              git add -- "$p"
+            else
+              git rm -q -f --cached -- "$p" 2>/dev/null || true
+              rm -f -- "$p"
+            fi
+          done < unmerged.txt
+
+          git add -A
+          TREE=$(git write-tree)
+          git commit-tree "$TREE" -p "$O" -F - > new-commit.txt <<'MSG'
+          sync: merge upstream Nagram ${{ inputs.theirs_tag }}
+
+          Merged with an explicit merge base (tag ${{ inputs.base_tag }}) because the
+          MsnGram history was imported as a squashed snapshot. Conflicts resolved in
+          favour of MsnGram; every conflict is listed in the run artifact.
+          MSG
+          NEW=$(cat new-commit.txt)
+          echo "new_commit=$NEW" | tee -a sync-info.txt
+          git diff --name-status "$O" "$NEW" > changed.txt
+          git diff --stat "$O" "$NEW" > stat.txt
+          tail -n 1 stat.txt
+          git push origin "$NEW:refs/heads/${{ inputs.target_branch }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sync-report
+          path: |
+            sync-info.txt
+            merge-report.txt
+            merge-err.txt
+            merge-log.txt
+            unmerged.txt
+            changed.txt
+            stat.txt
+          if-no-files-found: warn
