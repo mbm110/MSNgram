@@ -436,6 +436,12 @@ object NaConfig {
             ConfigItem.configTypeInt,
             0
         )
+    val disableGooeyAvatarAnimation =
+        addConfig(
+            "DisableGooeyAvatarAnimation",
+            ConfigItem.configTypeBool,
+            false
+        )
     val ignoreBlockedReplies =
         addConfig(
             "IgnoreBlockedReplies",
