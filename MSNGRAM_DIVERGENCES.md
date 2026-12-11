@@ -30,6 +30,8 @@ Rules for this file:
 
 | I11 | Java/Kotlin language level 17 instead of the base's 11 | `TMessagesProj/build.gradle` `compileOptions` + `kotlinOptions` | the ported sources use records and `instanceof` pattern matching (27 sites); converting them to Java 11 would change semantics silently on every future port | two-line change; CI compiles the whole module at 17, and AGP 8.13 + JDK 17 (the base's own CI JDK) support it. If a base bump ever needs 11 back, convert the ported sources instead |
 
+| I12 | Sentry removed: gradle plugin and classpath, the app's `sentry { }` block, the manifest meta-data, the SDK calls in `AnalyticsHelper` (its DSN uploads crashes to the upstream Nagram project) and the now-empty `SentryAnalytics` toggle | `build.gradle`, `TMessagesProj/build.gradle`, `AndroidManifest.xml`, `AnalyticsHelper.java`, `NekoGeneralSettingsActivity`, `NaConfig.kt` | no user data may leave the device to a third party's project | re-remove on every base bump; the app still logs crashes locally through `FileLog` |
+
 ## 2. Known gaps in identity (tracked, not yet closable)
 
 - `ic_launcher_nagram_outline`, `ic_launcher_nagram_blockgoogle` and the 9 `ic_launcher_nagram_glass_*`
