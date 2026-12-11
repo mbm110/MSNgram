@@ -8,6 +8,11 @@ public class DialogConfig {
     public static final int FORUM_LAYOUT_LIST = 2;
     public static final int FORUM_LAYOUT_SIDEBAR = 3;
 
+    public static final int FORUM_LAYOUT_DEFAULT = 0;
+    public static final int FORUM_LAYOUT_TABS = 1;
+    public static final int FORUM_LAYOUT_LIST = 2;
+    public static final int FORUM_LAYOUT_SIDEBAR = 3;
+
     public static String getCustomForumTabsKey(long dialogId) {
         return customForumTabPrefix + dialogId;
     }

@@ -1,64 +1,221 @@
-ebcf5b6ecc64f1fb1830fbe44edf2f675e285102
-.github/ISSUE_TEMPLATE/bug_report.md
+8940cc02812244690477105db46999bfabe77883
 .github/workflows/debug.yml
 .github/workflows/pr.yml
 .github/workflows/release.yml
-.gitlab-ci.yml
-BRANDING.md
-Dockerfile
-README.md
 TMessagesProj/build.gradle
-TMessagesProj/jni/tgcalls
-TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
+TMessagesProj/src/main/AndroidManifest.xml
+TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+TMessagesProj/src/main/java/org/telegram/messenger/CaptchaController.java
 TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
+TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java
+TMessagesProj/src/main/java/org/telegram/messenger/ImageReceiver.java
+TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
 TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
-TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
-TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java
-TMessagesProj/src/main/java/org/telegram/messenger/UserObject.java
-TMessagesProj/src/main/java/org/telegram/tgnet/TLRPC.java
+TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
+TMessagesProj/src/main/java/org/telegram/messenger/VideoEncodingService.java
+TMessagesProj/src/main/java/org/telegram/messenger/car/HomeScreen.java
+TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java
+TMessagesProj/src/main/java/org/telegram/messenger/utils/Choreographer60FpsContent.java
 TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
-TMessagesProj/src/main/java/org/telegram/ui/AudioRecorderSettingsActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/CameraScanActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialog.java
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+TMessagesProj/src/main/java/org/telegram/ui/Adapters/StickersSearchAdapter.java
+TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/AccountSelectCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/AdminedChannelCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ArchiveHintInnerCell.java
 TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatUnreadCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsRequestedEmptyCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/EmojiReplacementCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/FeaturedStickerSetCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateSectionCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateUserCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPermissionCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/SettingsSearchCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetNameCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/TextDetailSettingsCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/TextSettingsCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeTypeCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemesHorizontalListCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/TooManyCommunitiesHintCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell2.java
+TMessagesProj/src/main/java/org/telegram/ui/ChangeBioActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
-TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/UserSelectorBottomSheet.java
+TMessagesProj/src/main/java/org/telegram/ui/ChatBackgroundDrawable.java
+TMessagesProj/src/main/java/org/telegram/ui/ChatEditActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/ChatRightsEditActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/AIEditorAlert.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/AdminLogFilterAlert2.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarDrawable.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/Bulletin.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/ChatBigEmptyView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/EmbedBottomSheet.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/EmptyTextProgressView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/FiltersListBottomSheet.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCreateSpan.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/HintView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
 TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileMusicView.java
-TMessagesProj/src/main/java/org/telegram/ui/Components/RoundVideoSettings.java
-TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/SearchField.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/SearchViewPager.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/SeekBarView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectView.java
 TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/SimpleAvatarView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/StickerCategoriesListView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/StickersAlert.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/StorageUsageView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/SuggestEmojiView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/Switch.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/UndoView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/VideoTimelineView.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/BlurredBackgroundWithFadeDrawable.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/LiquidGlassEffect.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
+TMessagesProj/src/main/java/org/telegram/ui/ContactsActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/DataSettingsActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/DownloadProgressIcon.java
+TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/LanguageSelectActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
+TMessagesProj/src/main/java/org/telegram/ui/LinkEditActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java
+TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.java
+TMessagesProj/src/main/java/org/telegram/ui/PasskeysActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PaymentFormActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PhotoAlbumPickerActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PhotoPickerActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+TMessagesProj/src/main/java/org/telegram/ui/PollCreateActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PopupNotificationActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/PrivacyUsersActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/ProfileStoriesCollectionTabs.java
-TMessagesProj/src/main/java/org/telegram/ui/QrActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrEmojiPanel.java
-TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrGlass.java
-TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareServer.java
-TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java
+TMessagesProj/src/main/java/org/telegram/ui/ProxyListActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/ProxySettingsActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/ReactionsDoubleTapManageActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/SecretMediaViewer.java
+TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
-TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/StickersActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/PeerStoriesView.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/SelfStoryViewsPage.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesUtilities.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
+TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
 TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationSetupActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/Wallet/CollectibleCell.java
-TMessagesProj/src/main/java/org/telegram/ui/Wallet/ProfileWalletCardDialog.java
-TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActionLayout.java
-TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActivity.java
-TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSearchTabs.java
-TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoRemuxer.java
-TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
+TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
+TMessagesProj/src/main/java/org/telegram/ui/web/BotWebViewContainer.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/BackButtonMenuRecent.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ChatHistoryActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/DatacenterActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/DialogConfig.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellCustom.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/folder/FolderIconHelper.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellSelectBox.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/AyuFilter.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/CloudSettingsHelper.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/ExtendedHelper.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/menu/forum/CustomForumTabsPopupWrapper.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/parts/MessageTransText.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoXSettingsActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/MessagesPreviewCell.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAccountSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoChatSettingsActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoDebugSettingsActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoGeneralSettingsActivity.java
-TMessagesProj/src/main/kotlin/com/msngram/helper/MemberAdminActions.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoLLMSettingsActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoSettingsActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/TranslationEntities.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/Translator.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/popupwrapper/ShareTargetPopupWrapper.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/LLMTranslator.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/BottomBuilder.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/InlineBotRulesEditActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/JsonTextSettingsCell.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/MessageDetailsActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/PopupBuilder.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterEditActivity.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterPopup.java
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/AlertUtil.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/EnvUtil.kt
+TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/TelegramUtil.java
+TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogActivity.java
+TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogCell.java
+TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogDetailActivity.java
+TMessagesProj/src/main/kotlin/com/msngram/NaConfig.kt
+TMessagesProj/src/main/kotlin/com/msngram/helper/AvatarCornersHelper.kt
+TMessagesProj/src/main/kotlin/com/msngram/helper/PhotoViewerHelper.kt
 TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt
 TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt
+TMessagesProj/src/main/res/drawable/ic_launcher_msngram_darkgreen_background.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_msngram_round_niello_background.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_nagram_background.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_background.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_foreground.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_nagram_colorful_background.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_background.xml
+TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_foreground.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful_round.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google_round.xml
+TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_round.xml
+TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
 TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml
+TMessagesProj/src/main/res/values-bn-rBD/strings_na.xml
 TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml
 TMessagesProj/src/main/res/values-da-rDK/strings_na.xml
 TMessagesProj/src/main/res/values-de-rDE/strings_na.xml
@@ -67,11 +224,11 @@ TMessagesProj/src/main/res/values-es-rES/strings_na.xml
 TMessagesProj/src/main/res/values-fa-rIR/strings_na.xml
 TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml
 TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml
+TMessagesProj/src/main/res/values-hi-rIN/strings_na.xml
 TMessagesProj/src/main/res/values-in-rID/strings_na.xml
 TMessagesProj/src/main/res/values-it-rIT/strings_na.xml
 TMessagesProj/src/main/res/values-ja-rJP/strings_na.xml
-TMessagesProj/src/main/res/values-ja-rJP/strings_neko.xml
-TMessagesProj/src/main/res/values-ja-rJP/strings_nekox.xml
+TMessagesProj/src/main/res/values-ms-rMY/strings_na.xml
 TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml
 TMessagesProj/src/main/res/values-no-rNO/strings_na.xml
 TMessagesProj/src/main/res/values-pl-rPL/strings_na.xml
@@ -79,272 +236,754 @@ TMessagesProj/src/main/res/values-pt-rBR/strings_na.xml
 TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml
 TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml
 TMessagesProj/src/main/res/values-ru-rRU/strings_na.xml
+TMessagesProj/src/main/res/values-ru-rRU/strings_neko.xml
 TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml
 TMessagesProj/src/main/res/values-tr-rTR/strings_na.xml
 TMessagesProj/src/main/res/values-uk-rUA/strings_na.xml
+TMessagesProj/src/main/res/values-uz-rUZ/strings_na.xml
 TMessagesProj/src/main/res/values-vi-rVN/strings_na.xml
 TMessagesProj/src/main/res/values-zh-rCN/strings_na.xml
 TMessagesProj/src/main/res/values-zh-rTW/strings_na.xml
-TMessagesProj/src/main/res/values/strings.xml
+TMessagesProj/src/main/res/values/ic_launcher_msngram_block_round_background.xml
+TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml
 TMessagesProj/src/main/res/values/strings_na.xml
+TMessagesProj/src/main/res/xml/auth.xml
+TMessagesProj/src/main/res/xml/contacts.xml
+TMessagesProj/src/test/java/tw/nekomimi/nekogram/transtale/source/LLMTranslatorTest.kt
 TMessagesProj_App/build.gradle
 TMessagesProj_AppHockeyApp/build.gradle
 TMessagesProj_AppHuawei/build.gradle
+TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java
 TMessagesProj_AppStandalone/build.gradle
+TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java
 TMessagesProj_AppTests/build.gradle
 TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt
+TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt
 TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt
-TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatFull.kt
-TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputReplyTo.kt
-TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageAction.kt
-TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReplyHeader.kt
-TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserFull.kt
+TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt
+TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt
+TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt
+TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt
+TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt
 TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt
-TMessagesProj_AppTests/tlscheme/232.json
 build.gradle
-buildSrc/build.gradle.kts
 buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt
+buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt
+buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt
+buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt
 gradle.properties
 
-CONFLICT (modify/delete): .github/ISSUE_TEMPLATE/bug_report.md deleted in 7ce9cac12532feccf093b077a024fe69fe139006 and modified in f0ee989de38ed6fe96be64f789291c59c5d9dd86.  Version f0ee989de38ed6fe96be64f789291c59c5d9dd86 of .github/ISSUE_TEMPLATE/bug_report.md left in tree.
-CONFLICT (modify/delete): .github/workflows/debug.yml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of .github/workflows/debug.yml left in tree.
+CONFLICT (modify/delete): .github/workflows/debug.yml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of .github/workflows/debug.yml left in tree.
 Auto-merging .github/workflows/pr.yml
 CONFLICT (content): Merge conflict in .github/workflows/pr.yml
 Auto-merging .github/workflows/release.yml
 CONFLICT (content): Merge conflict in .github/workflows/release.yml
-CONFLICT (modify/delete): .gitlab-ci.yml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of .gitlab-ci.yml left in tree.
-CONFLICT (modify/delete): BRANDING.md deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of BRANDING.md left in tree.
-CONFLICT (modify/delete): Dockerfile deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of Dockerfile left in tree.
-Auto-merging README.md
-CONFLICT (content): Merge conflict in README.md
+Auto-merging .gitmodules
 Auto-merging TMessagesProj/build.gradle
 CONFLICT (content): Merge conflict in TMessagesProj/build.gradle
-Auto-merging TMessagesProj/jni/image.cpp
-Failed to merge submodule TMessagesProj/jni/tgcalls (not checked out)
-CONFLICT (submodule): Merge conflict in TMessagesProj/jni/tgcalls
-Auto-merging TMessagesProj/jni/voip/CMakeLists.txt
+Auto-merging TMessagesProj/jni/CMakeLists.txt
+Auto-merging TMessagesProj/jni/TgNetWrapper.cpp
+Auto-merging TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+Auto-merging TMessagesProj/jni/tgnet/ConnectionsManager.h
+Auto-merging TMessagesProj/jni/tgnet/Defines.h
+Auto-merging TMessagesProj/proguard-rules.pro
+Auto-merging TMessagesProj/src/main/AndroidManifest.xml
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/AndroidManifest.xml
+Auto-merging TMessagesProj/src/main/java/androidx/recyclerview/widget/RecyclerView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/BotForumHelper.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/CaptchaController.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/CaptchaController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ChatObject.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ChatThemeController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ContactsController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/FactCheckController.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/FileLog.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ImageReceiver.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/ImageReceiver.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ImportingService.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/LocationController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/LocationSharingService.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/NotificationCenter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/PasskeysController.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/RichMessageLayout.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/StatsController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/TranslateController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/UserObject.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/UserObject.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/VideoEncodingService.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/VideoEncodingService.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/utils/tlutils/TlUtils.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/car/HomeScreen.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/car/HomeScreen.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java left in tree.
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/utils/BitmapsCache.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/utils/Choreographer60FpsContent.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/utils/Choreographer60FpsContent.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/video/VideoAds.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/voip/GroupCallMessagesController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPGroupNotification.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/tgnet/TLRPC.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/tgnet/TLRPC.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBar.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenu.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuItem.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarMenuSubItem.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialog.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialog.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheetTabDialog.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/AudioRecorderSettingsActivity.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/AudioRecorderSettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/FloatingToolbar.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ActionIntroActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Adapters/ContactsAdapter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsSearchAdapter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Adapters/LocationActivityAdapter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Adapters/MentionsAdapter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Adapters/StickersSearchAdapter.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Adapters/StickersSearchAdapter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ArticleViewer.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/AvatarPreviewer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Business/ChatAttachAlertQuickRepliesLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/CalendarActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/CameraScanActivity.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/CameraScanActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/AboutLinkCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/AccountSelectCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/AccountSelectCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/AdminedChannelCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/AdminedChannelCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/AppIconsSelectorCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ArchiveHintInnerCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ArchiveHintInnerCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/AvailableReactionCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatActionCell.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatUnreadCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatUnreadCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/CollapseTextCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/CreationTextCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsRequestedEmptyCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsRequestedEmptyCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/EditEmojiTextCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/EditTextCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/EmojiReplacementCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/EmojiReplacementCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/FeaturedStickerSetCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/FeaturedStickerSetCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCallUserCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateSectionCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateSectionCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateUserCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateUserCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/HeaderCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/LanguageCell.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java left in tree.
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/MemberRequestCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/MentionCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPermissionCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPermissionCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/PollCreateCheckCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ProfileSearchCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ReactedUserHolderView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/RequestPeerRequirementsCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/SessionCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/SettingsSearchCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/SettingsSearchCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedLinkCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedPhotoVideoCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/SharingLiveLocationCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerEmojiCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetNameCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/StickerSetNameCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TextCheckCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TextDetailCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TextDetailSettingsCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/TextDetailSettingsCell.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TextSelectionHelper.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TextSettingsCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/TextSettingsCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemePreviewMessagesCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeTypeCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemeTypeCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemesHorizontalListCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ThemesHorizontalListCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/TooManyCommunitiesHintCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/TooManyCommunitiesHintCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/UnconfirmedAuthHintCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell2.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/UserCell2.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChangeBioActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChangeBioActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChangeUsernameActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChannelAdminLogActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChannelColorActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Charts/BaseChartView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatBackgroundDrawable.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChatBackgroundDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatEditActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChatEditActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatEditTypeActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatPullingDownDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatReactionsEditActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatRightsEditActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ChatRightsEditActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ChatUsersActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/CodeNumberField.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AIEditorAlert.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/AIEditorAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AdminLogFilterAlert2.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/AdminLogFilterAlert2.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedEmojiDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/AudioPlayerAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AutoDeletePopupWrapper.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarDrawable.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/BackButtonMenu.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/BlockingUpdateView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/BottomPagerTabs.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Bulletin.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/Bulletin.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/BulletinFactory.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertGramLayout.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterViewAnimatedIconView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertAudioLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertContactsLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayoutPreview.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAvatarContainer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatBigEmptyView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ChatBigEmptyView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatGreetingsView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ChatNotificationsPopupWrapper.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ColorPicker.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/CustomPhoneKeyboardView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/DeleteMessagesBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/DialogCellTags.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextBoldCursor.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextCaption.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EditTextEmoji.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EmbedBottomSheet.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/EmbedBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiPacksAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiTabsStrip.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/EmptyTextProgressView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/EmptyTextProgressView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/FilterTabsView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/FiltersListBottomSheet.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/FiltersListBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/FloatingDebug/FloatingDebugView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/GalleryEmptyView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallPip.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCallPipAlertView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCreateSpan.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/GroupCreateSpan.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/HintView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/HintView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ImageUpdater.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/LoadingSpan.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraViewBase.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/InviteLinkBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ItemOptions.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/JoinToSendSettingsView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/MarkdownParser.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/MediaActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/MentionsContainerView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/MessageContainsEmojiButton.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/MessagePreviewView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Paint/Views/LPhotoPaintView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/PasscodeView.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/GLIcon/GLIconTextureView.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/StarParticlesView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoFilterView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoViewerCaptionEnterView.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java left in tree.
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/LimitPreviewView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/LimitReachedBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumPreviewBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/PremiumStickersPreviewRecycler.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/BoostDialogs.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/BoostViaGiftsBottomSheet.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/UserSelectorBottomSheet.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/UserSelectorBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorLetterCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorSearchCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/boosts/cells/selector/SelectorUserCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileActionsView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryBlurView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGalleryView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileGooeyView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileMusicView.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ProfileMusicView.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/QuoteHighlight.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Components/RoundVideoSettings.java deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/java/org/telegram/ui/Components/RoundVideoSettings.java left in tree.
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ProximitySheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/RLottieDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ReactedHeaderView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ReactedUsersListView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionTabHolderView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/BackSpaceButtonView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ChatCustomReactionsEditActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/CustomEmojiReactionsWindow.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/CustomReactionEditText.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Reactions/ReactionsLayoutInBubble.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ReactionsContainerLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/RecyclerListView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ReplyMessageLine.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ScrollSlidingTextTabStrip.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SearchField.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SearchField.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SearchViewPager.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SearchViewPager.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SeekBarView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SeekBarView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectPopup.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SenderSelectView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SharingLocationsAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SimpleAvatarView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SimpleAvatarView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SizeNotifierFrameLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SnowflakesEffect.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/StickerCategoriesListView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/StickerCategoriesListView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/StickerEmptyView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/StickerMasksAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/StickersAlert.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/StickersAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/StorageUsageView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/StorageUsageView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SuggestEmojiView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/SuggestEmojiView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/SwipeGestureSettingsView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Switch.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/Switch.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/TermsOfServiceView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ThemeEditorView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/TopicsTabsView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateAlert2.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/TranslateButton.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/UndoView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/UndoView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/UniversalAdapter.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/UsersAlertBase.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/VideoPlayer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/VideoSeekPreviewImage.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/VideoTimelineView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/VideoTimelineView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/ViewPagerFixed.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/WebPlayerView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/BlurredBackgroundWithFadeDrawable.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/BlurredBackgroundWithFadeDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/LiquidGlassEffect.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/LiquidGlassEffect.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/blur3/drawable/BlurredBackgroundDrawable.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityActionsButtonsLayout.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/chat/layouts/ChatActivityFadeView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/voip/VoIPHelper.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ContactAddActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ContactsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ContactsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ContentPreviewViewer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/DataSettingsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/DataSettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/DataUsage2Activity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/DatabaseMigrationHint.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Delegates/MemberRequestsDelegate.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftMessageBottomSheet.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Gifts/GiftSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/DownloadProgressIcon.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/DownloadProgressIcon.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/EmojiAnimationsOverlay.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ExternalActionActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/FilterChatlistActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/FilterCreateActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/FiltersSetupActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/FragmentUsernameBottomSheet.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Gifts/SendGiftSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/GroupCallActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/GroupCallSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/GroupCreateFinalActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LanguageSelectActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/LanguageSelectActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LinkEditActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/LinkEditActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/LocationActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/MessageSendPreview.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ManageLinksActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/MessageSeenView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/MessageStatisticActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/MultiContactsSelectorBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/NewContactBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/NotificationsSoundActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/OAuthSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PasscodeActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PasskeysActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PasskeysActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PaymentFormActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PaymentFormActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PhotoAlbumPickerActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PhotoAlbumPickerActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PhotoPickerActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PhotoPickerActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PollCreateActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PollCreateActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PopupNotificationActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PopupNotificationActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PremiumPreviewFragment.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PrivacyControlActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/PrivacyUsersActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/PrivacyUsersActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity2.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ProfileStoriesCollectionTabs.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ProfileStoriesCollectionTabs.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/QrActivity.java deleted in 7ce9cac12532feccf093b077a024fe69fe139006 and modified in f0ee989de38ed6fe96be64f789291c59c5d9dd86.  Version f0ee989de38ed6fe96be64f789291c59c5d9dd86 of TMessagesProj/src/main/java/org/telegram/ui/QrActivity.java left in tree.
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrEmojiPanel.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrEmojiPanel.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrGlass.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrGlass.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ProxyListActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ProxyListActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ProxySettingsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ProxySettingsActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareActivity.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareServer.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareServer.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/QrShare/QrShareView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ReactionsDoubleTapManageActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ReactionsDoubleTapManageActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ReportBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/RoundVideoSettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/SecretMediaViewer.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/SecretMediaViewer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/SelectAnimatedEmojiDialog.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/GiftOfferSheet.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/MessageSuggestionOfferSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/ExplainStarsSheet.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftSheet.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/StarGiftUniqueActionLayout.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsIntroActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsReactionsSheet.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/StatisticActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/HintView2.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/StickersActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/StickersActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/DialogStoriesCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/PeerStoriesView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/PeerStoriesView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/ProfileStoriesView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/SelfStoryViewsPage.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/SelfStoryViewsPage.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/StealthModeAlert.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesController.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesUtilities.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/StoriesUtilities.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/CaptionStory.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/EmojiBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryPrivacyBottomSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryRecorder.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/StoryUploadingService.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/TON/TONIntroActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationSetupActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationSetupActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/CollectibleCell.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Wallet/CollectibleCell.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/GramWallet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/GramWalletTonConnect.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/NewBottomSheet.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/ProfileWalletCardDialog.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Wallet/ProfileWalletCardDialog.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/TransactionCell.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActionLayout.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActionLayout.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActivity.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletActivity.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletCardComponent.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSearchTabs.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSearchTabs.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSendEnterAmount.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Wallet/WalletSendSelectSender.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/ui/bots/BotVerifySheet.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCodecRecorder.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoDiagnostics.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoGlProcessor.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoMp4Writer.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoOverlayRenderer.java
-CONFLICT (rename/delete): TMessagesProj/src/main/java/org/telegram/utils/camera/roundvideo/RoundVideoRemuxer.java renamed to TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoRemuxer.java in 7ce9cac12532feccf093b077a024fe69fe139006, but deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86.
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoRemuxer.java
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoRemuxer.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoSession.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/utils/settings/SharedSettings.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/WallpapersListActivity.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/WearAuthSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/bots/BotWebViewAttachedSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/bots/BotWebViewMenuContainer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/bots/BotWebViewSheet.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/community/cells/CommunityRequestsCell.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/web/BotWebViewContainer.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/web/BotWebViewContainer.java
+Auto-merging TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/BackButtonMenuRecent.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/BackButtonMenuRecent.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ChatHistoryActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ChatHistoryActivity.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/DatacenterActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/DatacenterActivity.java
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/DialogConfig.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/DialogConfig.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellCustom.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellCustom.java
-Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/folder/FolderIconHelper.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/folder/FolderIconHelper.java
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellSelectBox.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellSelectBox.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/AyuFilter.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/AyuFilter.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/CloudSettingsHelper.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/CloudSettingsHelper.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/ExtendedHelper.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/ExtendedHelper.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/menu/forum/CustomForumTabsPopupWrapper.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/menu/forum/CustomForumTabsPopupWrapper.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/parts/MessageTransText.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/parts/MessageTransText.kt left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoXSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoXSettingsActivity.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/MessagesPreviewCell.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/MessagesPreviewCell.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAccountSettingsActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAccountSettingsActivity.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoChatSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoChatSettingsActivity.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoDebugSettingsActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoDebugSettingsActivity.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoEmojiSettingsActivity.java
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoGeneralSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoGeneralSettingsActivity.java
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoLLMSettingsActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoLLMSettingsActivity.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoSettingsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoSettingsActivity.java
+CONFLICT (rename/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/CustomElementHandler.java renamed to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/HTMLTagAttributesHandler.java renamed to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java left in tree.
+CONFLICT (file location): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/TranslationEntities.java added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/TranslationEntities.java.
+CONFLICT (file location): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/YandexTranslator.kt added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt
+CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/Translator.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/Translator.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/popupwrapper/ShareTargetPopupWrapper.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/popupwrapper/ShareTargetPopupWrapper.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/LLMTranslator.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/LLMTranslator.kt left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/BottomBuilder.kt
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/BottomBuilder.kt
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/InlineBotRulesEditActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/InlineBotRulesEditActivity.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/JsonTextSettingsCell.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/JsonTextSettingsCell.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/MessageDetailsActivity.java
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/MessageDetailsActivity.java
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/PopupBuilder.kt
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/PopupBuilder.kt
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterEditActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterEditActivity.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterPopup.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterPopup.java left in tree.
+Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/AlertUtil.kt
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/AlertUtil.kt
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/EnvUtil.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/EnvUtil.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/TelegramUtil.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/TelegramUtil.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogActivity.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogCell.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogCell.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogDetailActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogDetailActivity.java left in tree.
 Auto-merging TMessagesProj/src/main/kotlin/com/msngram/NaConfig.kt
-CONFLICT (file location): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MemberAdminActions.kt added in 7ce9cac12532feccf093b077a024fe69fe139006 inside a directory that was renamed in f0ee989de38ed6fe96be64f789291c59c5d9dd86, suggesting it should perhaps be moved to TMessagesProj/src/main/kotlin/com/msngram/helper/MemberAdminActions.kt.
-CONFLICT (modify/delete): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-da-rDK/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-da-rDK/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-de-rDE/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-de-rDE/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-el-rGR/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-el-rGR/strings_na.xml left in tree.
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/kotlin/com/msngram/NaConfig.kt
+CONFLICT (file location): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/AvatarCornersHelper.kt added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/kotlin/com/msngram/helper/AvatarCornersHelper.kt.
+CONFLICT (file location): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/PhotoViewerHelper.kt added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/kotlin/com/msngram/helper/PhotoViewerHelper.kt.
+CONFLICT (modify/delete): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_darkgreen_background.xml renamed to TMessagesProj/src/main/res/drawable/ic_launcher_msngram_darkgreen_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_round_niello_background.xml renamed to TMessagesProj/src/main/res/drawable/ic_launcher_msngram_round_niello_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_background.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_background.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_foreground.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_foreground.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_colorful_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_colorful_background.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_background.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_foreground.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_foreground.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram.xml left in tree.
+CONFLICT (rename involved in collision): rename of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue_round.xml -> TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blockgoogle.xml has content conflicts AND collides with another path; this may result in nested conflict markers.
+CONFLICT (rename involved in collision): rename of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue.xml -> TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blockgoogle_round.xml has content conflicts AND collides with another path; this may result in nested conflict markers.
+Auto-merging TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue.xml
+Auto-merging TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue_round.xml
+CONFLICT (rename/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_block_round.xml renamed to TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml in 364d50b520fd50abce318ae7c41f3c5328f2ec0e, but deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_block_round_round.xml renamed to TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml in 364d50b520fd50abce318ae7c41f3c5328f2ec0e, but deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful_round.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google_round.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_round.xml left in tree.
+Auto-merging TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-bn-rBD/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-bn-rBD/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-da-rDK/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-da-rDK/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-de-rDE/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-de-rDE/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-el-rGR/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-el-rGR/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-es-rES/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-es-rES/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-fa-rIR/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-fa-rIR/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-hi-rIN/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-hi-rIN/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-in-rID/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-in-rID/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-it-rIT/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-it-rIT/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-ja-rJP/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ja-rJP/strings_na.xml
-Auto-merging TMessagesProj/src/main/res/values-ja-rJP/strings_neko.xml
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ja-rJP/strings_neko.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ja-rJP/strings_nekox.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-ja-rJP/strings_nekox.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-no-rNO/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-no-rNO/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ms-rMY/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-ms-rMY/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-no-rNO/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-no-rNO/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-pl-rPL/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-pl-rPL/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-pt-rBR/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-pt-rBR/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-ru-rRU/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ru-rRU/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml left in tree.
+Auto-merging TMessagesProj/src/main/res/values-ru-rRU/strings_neko.xml
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ru-rRU/strings_neko.xml
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-tr-rTR/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-tr-rTR/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-uk-rUA/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-uk-rUA/strings_na.xml
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values-uz-rUZ/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-uz-rUZ/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-vi-rVN/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-vi-rVN/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-zh-rCN/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-zh-rCN/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-zh-rTW/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-zh-rTW/strings_na.xml
+CONFLICT (rename/delete): TMessagesProj/src/main/res/values/ic_launcher_nagram_block_round_background.xml renamed to TMessagesProj/src/main/res/values/ic_launcher_msngram_block_round_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/values/ic_launcher_nagram_round_blue_background.xml renamed to TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml left in tree.
+Auto-merging TMessagesProj/src/main/res/values/ids.xml
 Auto-merging TMessagesProj/src/main/res/values/strings.xml
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values/strings.xml
 Auto-merging TMessagesProj/src/main/res/values/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj_App/build.gradle deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_App/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppHockeyApp/build.gradle deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppHockeyApp/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppHuawei/build.gradle deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppHuawei/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppStandalone/build.gradle deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppStandalone/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/build.gradle deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatFull.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_ChatFull.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputReplyTo.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputReplyTo.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageAction.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageAction.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReplyHeader.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageReplyHeader.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserFull.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_UserFull.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt left in tree.
-Auto-merging TMessagesProj_AppTests/tlscheme/232.json
-CONFLICT (add/add): Merge conflict in TMessagesProj_AppTests/tlscheme/232.json
+Auto-merging TMessagesProj/src/main/res/xml/auth.xml
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/xml/auth.xml
+Auto-merging TMessagesProj/src/main/res/xml/contacts.xml
+CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/xml/contacts.xml
+CONFLICT (modify/delete): TMessagesProj/src/test/java/tw/nekomimi/nekogram/transtale/source/LLMTranslatorTest.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/test/java/tw/nekomimi/nekogram/transtale/source/LLMTranslatorTest.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_App/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_App/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppHockeyApp/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppHockeyApp/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppHuawei/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppHuawei/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppStandalone/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppStandalone/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt left in tree.
 Auto-merging build.gradle
 CONFLICT (content): Merge conflict in build.gradle
-Auto-merging buildSrc/build.gradle.kts
-CONFLICT (content): Merge conflict in buildSrc/build.gradle.kts
-CONFLICT (modify/delete): buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt deleted in f0ee989de38ed6fe96be64f789291c59c5d9dd86 and modified in 7ce9cac12532feccf093b077a024fe69fe139006.  Version 7ce9cac12532feccf093b077a024fe69fe139006 of buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt left in tree.
+CONFLICT (modify/delete): buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt left in tree.
+CONFLICT (modify/delete): buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt left in tree.
+CONFLICT (modify/delete): buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt left in tree.
+CONFLICT (modify/delete): buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt left in tree.
 Auto-merging gradle.properties
 CONFLICT (content): Merge conflict in gradle.properties

@@ -76,7 +76,6 @@ public class ProfileMusicView extends View {
 
     private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path clipPath = new Path();
-    private final Path clipAvatarPath = new Path();
 
     private final ButtonBounce bounce = new ButtonBounce(this);
 
