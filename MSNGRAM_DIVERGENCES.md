@@ -24,6 +24,10 @@ Rules for this file:
 
 | I7 | `TMessagesProj/google-services.json` from our fork (client `com.msngram.messenger`, same Firebase project `nagram-x` the base uses) | `TMessagesProj/google-services.json` | the base file only registers `xyz.nextalone.nagram`; the google-services plugin fails configuration without a matching client | keep ours; re-check after a base bump that adds a new Firebase feature |
 
+| I8 | Room database for saved messages: `androidx.room:room-runtime:2.8.4`, `room-compiler:2.8.4`, `room.schemaLocation` | `TMessagesProj/build.gradle` | the Ayu/Gram database is Room-based (schemas 21-26); the base has no Room at all | keep the three lines; if the base ever adds Room of a different version, align on the base version and re-run the DAO compile |
+| I9 | ported MsnGram code imports the base `xyz.nextalone.nagram.NaConfig`; our 10 saving keys live in a marked `MSNgram` block inside it | `NaConfig.kt`, `com/radolyn/ayugram/**` | one settings source instead of two config objects, and the preference keys are byte-identical to the shipped fork so user settings survive | re-append the marked block after a base bump; never reintroduce `com.msngram.NaConfig` as a second object |
+| I10 | additive sources: `com/radolyn/ayugram/**` (24 core files), `com/radolyn/ayugram/database/**`, `TMessagesProj/schemas/**`, `tw/nekomimi/nekogram/utils/AndroidUtil.java` | those paths | the saving feature and its Room schema | new files only; a sync conflict here means upstream added the same path, so diff content first |
+
 ## 2. Known gaps in identity (tracked, not yet closable)
 
 - `ic_launcher_nagram_outline`, `ic_launcher_nagram_blockgoogle` and the 9 `ic_launcher_nagram_glass_*`

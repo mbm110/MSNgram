@@ -182,6 +182,12 @@ android {
         versionName verName
         versionCode verCode
 
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ['room.schemaLocation': "$projectDir/schemas".toString()]
+            }
+        }
+
         def appId = "0"
         def appHash = ""
 
@@ -424,6 +430,9 @@ dependencies {
     implementation 'com.jaredrummler:truetypeparser-light:1.0.0'
     // add for up
     implementation 'org.unifiedpush.android:connector:3.1.2'
+    // MSNgram: Room database for saved (deleted/edited) messages
+    implementation 'androidx.room:room-runtime:2.8.4'
+    annotationProcessor 'androidx.room:room-compiler:2.8.4'
     // add for copy webm and tgs to gif
     implementation "com.airbnb.android:lottie:6.4.1"
     // add for passkeys

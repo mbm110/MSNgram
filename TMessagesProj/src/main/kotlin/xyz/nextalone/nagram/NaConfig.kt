@@ -1691,6 +1691,70 @@ object NaConfig {
         }
     }
 
+
+    // ---- MSNgram: deleted-message saving (ported from the fork; same preference keys) ----
+    val enableSaveDeletedMessages =
+        addConfig(
+            "EnableSaveDeletedMessages",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val messageSavingSaveMedia =
+        addConfig(
+            "MessageSavingSaveMedia",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val saveDeletedMessageForBot =
+        addConfig(
+            "SaveDeletedMessageForBot",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val saveDeletedMessageForBotUser =
+        addConfig(
+            "SaveDeletedMessageForBotUser",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val saveLocalLastSeen =
+        addConfig(
+            "SaveLocalLastSeen",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val saveMediaInPrivateChannels =
+        addConfig(
+            "SaveMediaInPrivateChannels",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val saveMediaInPrivateChats =
+        addConfig(
+            "SaveMediaInPrivateChats",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val saveMediaInPrivateGroups =
+        addConfig(
+            "SaveMediaInPrivateGroups",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val saveMediaInPublicChannels =
+        addConfig(
+            "SaveMediaInPublicChannels",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val saveMediaInPublicGroups =
+        addConfig(
+            "SaveMediaInPublicGroups",
+            ConfigItem.configTypeBool,
+            true
+        )
+    // ---- end MSNgram ----
+
     init {
         loadConfig(
             false
