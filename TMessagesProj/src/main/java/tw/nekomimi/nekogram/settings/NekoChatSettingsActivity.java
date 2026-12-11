@@ -675,8 +675,13 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
             types.add(DoubleTap.DOUBLE_TAP_ACTION_DELETE);
             PopupBuilder builder = new PopupBuilder(view);
             builder.setItems(arrayList, (i, str) -> {
-                ((ConfigCellCustom) a).getBindConfig().setConfigInt(types.get(i));
-                ((ConfigCellCustom) a).runCallback(types.get(i));
+                if (position == cellGroup.rows.indexOf(doubleTapActionRow)) {
+                    NaConfig.INSTANCE.getDoubleTapAction().setConfigInt(types.get(i));
+                    if (doubleTapCell != null) doubleTapCell.updateIcons(1, true);
+                } else {
+                    NaConfig.INSTANCE.getDoubleTapActionOut().setConfigInt(types.get(i));
+                    if (doubleTapCell != null) doubleTapCell.updateIcons(2, true);
+                }
                 listAdapter.notifyItemChanged(position);
                 return Unit.INSTANCE;
             });
