@@ -96,7 +96,7 @@ import java.util.Collections;
 
 import me.vkryl.core.BitwiseUtils;
 
-import xyz.nextalone.nagram.NaConfig;
+import com.msngram.NaConfig;
 
 class ChatMessagePoll {
 

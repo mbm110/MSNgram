@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper
+package com.msngram.helper
 
 import org.telegram.messenger.MessageObject
 import tw.nekomimi.nekogram.NekoConfig
