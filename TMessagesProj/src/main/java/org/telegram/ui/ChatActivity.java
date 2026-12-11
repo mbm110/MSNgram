@@ -397,6 +397,7 @@ import tw.nekomimi.nekogram.filters.ReactionFilter;
 import tw.nekomimi.nekogram.filters.RegexFilterEditActivity;
 import tw.nekomimi.nekogram.helpers.ChatsHelper;
 import tw.nekomimi.nekogram.helpers.MessageHelper;
+import tw.nekomimi.nekogram.utils.TelegramUtil;
 import tw.nekomimi.nekogram.helpers.TranscribeHelper;
 import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
 import tw.nekomimi.nekogram.helpers.remote.PagePreviewRulesHelper;
@@ -47124,22 +47125,14 @@ public class ChatActivity extends BaseFragment implements
                 break;
             }
             case nkbtn_deldlcache: {
-                if (Build.VERSION.SDK_INT >= 23 && (Build.VERSION.SDK_INT <= 28 || BuildVars.NO_SCOPED_STORAGE) && getParentActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                if (Build.VERSION.SDK_INT >= 23 && (Build.VERSION.SDK_INT <= 28 || BuildVars.NO_SCOPED_STORAGE) && getParentActivity() != null && getParentActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                     getParentActivity().requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4);
-                    selectedObject = null;
-                    selectedObjectGroup = null;
-                    selectedObjectToEditCaption = null;
                     return;
                 }
-                var object = selectedObject;
-                getMessageHelper().clearMessageFiles(object, () -> {
-                    if (object != null) {
-                        var messageCell = (ChatMessageCell) findMessageCell(object.getId(), false);
-                        if (messageCell != null) {
-                            messageCell.updateButtonState(false, true, false);
-                        }
-                    }
-                });
+                List<MessageObject> targets = selectedObjectGroup != null
+                        ? new ArrayList<>(selectedObjectGroup.messages)
+                        : Collections.singletonList(selectedObject);
+                TelegramUtil.clearMessageCaches(ChatActivity.this, targets);
                 break;
             }
             case nkbtn_savemessage: {
@@ -49664,7 +49657,7 @@ public class ChatActivity extends BaseFragment implements
                         options.add(nkbtn_repeatascopy);
                         icons.add(R.drawable.msg_repeat);
                     }
-                    if (NekoConfig.showDeleteDownloadedFile.Bool() && getMessageHelper().messageObjectIsFile(type, selectedObject)) {
+                    if (NekoConfig.showDeleteDownloadedFile.Bool() && TelegramUtil.hasCachedFile(selectedObject, selectedObjectGroup)) {
                         items.add(LocaleController.getString(R.string.DeleteDownloadedFile));
                         options.add(nkbtn_deldlcache);
                         icons.add(R.drawable.msg_clear);
