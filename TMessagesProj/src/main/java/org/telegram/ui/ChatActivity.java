@@ -4094,6 +4094,25 @@ public class ChatActivity extends BaseFragment implements
             scrimBlur3Factory = parentChatActivity.scrimBlur3Factory;
         }
 
+        final GlassEngine glassEngine = getGlassEngine();
+        if (parentChatActivity == null) {
+            glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
+            glassEngine.setPositionsMerger(new GlassPositionsMerger(Float.POSITIVE_INFINITY, dp(48)));
+            if (scrollableViewNoiseSuppressor != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                glassEngine.addNoiseSuppressor(scrollableViewNoiseSuppressor);
+            }
+
+            glassBackgroundDrawableFactory.setGlassEngine(glassEngine);
+            glassBackgroundDrawableFactoryFrosted.setGlassEngine(glassEngine);
+            navbarContentDrawableFactory.setGlassEngine(glassEngine);
+            scrimBlur3Factory.setGlassEngine(glassEngine);
+        } else {
+            glassBackgroundDrawableFactory = parentChatActivity.glassBackgroundDrawableFactory;
+            glassBackgroundDrawableFactoryFrosted = parentChatActivity.glassBackgroundDrawableFactoryFrosted;
+            navbarContentDrawableFactory = parentChatActivity.navbarContentDrawableFactory;
+            scrimBlur3Factory = parentChatActivity.scrimBlur3Factory;
+        }
+
         blurredBackgroundColorProvider = new BlurredBackgroundColorProviderThemed(themeDelegate, Theme.key_chat_messagePanelBackground) {
             @Override
             public int getBackgroundColor() {

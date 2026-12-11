@@ -542,6 +542,11 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
     }
 
     @Override
+    protected RecyclerListView getListViewForSimpleGlass() {
+        return listView;
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         if (listAdapter != null) {
@@ -1116,6 +1121,14 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
     private class ListAdapter extends RecyclerListView.SelectionAdapter {
 
         private final Context mContext;
+
+        public String getSectionJson(int section) {
+            if (section >= 0 && section < fullJsonTexts.size()) {
+                String json = fullJsonTexts.get(section);
+                return json == null ? "" : json;
+            }
+            return "";
+        }
 
         public String getSectionJson(int section) {
             if (section >= 0 && section < fullJsonTexts.size()) {
