@@ -1,6 +1,9 @@
 name: Sync upstream Nagram
 
 on:
+  push:
+    branches:
+      - sync/nagram-13.2.2
   workflow_dispatch:
     inputs:
       target_branch:
@@ -25,6 +28,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[sync-run]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
