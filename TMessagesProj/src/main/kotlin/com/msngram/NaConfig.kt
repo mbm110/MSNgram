@@ -1547,13 +1547,6 @@ object NaConfig {
         }
     }
 
-    val removeMessageTail =
-        addConfig(
-            "RemoveMessageTail",
-            ConfigItem.configTypeBool,
-            false
-        )
-
     private fun resetInvalidConfig(o: ConfigItem, e: RuntimeException) {
         val key = if (o is ConfigItemKeyLinked) o.keyLinked.key else o.key
         FileLog.e("Invalid config value for $key", e)
