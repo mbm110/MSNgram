@@ -202,7 +202,7 @@ public class AvatarCornersPreviewCell extends FrameLayout implements Notificatio
         mockPaint.setColor(Theme.blendOver(cardColor, Theme.multAlpha(textColor, 0.10f)));
         textPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         if (bar != null) {
-            bar.updateColors();
+            bar.invalidate();
         }
         invalidate();
         if (preview != null) {
@@ -223,7 +223,7 @@ public class AvatarCornersPreviewCell extends FrameLayout implements Notificatio
 
     public void updateSliderStyle() {
         if (bar != null) {
-            bar.updateColors();
+            bar.invalidate();
         }
     }
 
