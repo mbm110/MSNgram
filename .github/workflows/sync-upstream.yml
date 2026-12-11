@@ -106,6 +106,8 @@ jobs:
             echo "locale files restored from our tree: $(cat /tmp/v_count.txt)"
           fi
 
+          python3 .github/scripts/dedupe_strings.py "$VALUES_BASE"
+
           git add -A
           TREE=$(git write-tree)
           printf 'sync: merge upstream Nagram %s\n\nMerged with an explicit merge base (tag %s) because the MsnGram history was\nimported as a squashed snapshot. Conflicts resolved in favour of MsnGram;\nevery conflict is listed in the run artifact.\n' "${THEIRS_TAG}" "${BASE_TAG}" > msg.txt
