@@ -87,7 +87,7 @@ jobs:
           if [ "${RESTORE_MISSING}" = "1" ]; then
             git ls-tree -r --name-only "$T" | sort > /tmp/theirs.txt
             git ls-tree -r --name-only "$O" | sort > /tmp/ours.txt
-            comm -23 /tmp/theirs.txt /tmp/ours.txt | grep -E '^(TMessagesProj/src/|buildSrc/src/)' > /tmp/restore.txt || true
+            comm -23 /tmp/theirs.txt /tmp/ours.txt | grep -E '^(TMessagesProj/src/|buildSrc/src/)' | grep -v '/res/values' > /tmp/restore.txt || true
             echo "restoring $(wc -l < /tmp/restore.txt) upstream files absent from our tree"
             xargs -a /tmp/restore.txt -d '\n' -n 200 git checkout "$T" --
           fi
