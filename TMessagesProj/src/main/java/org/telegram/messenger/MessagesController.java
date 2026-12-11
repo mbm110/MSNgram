@@ -9619,7 +9619,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         permittedForAyuDeletion.add(msgId);
                     }
                 }
-                ArrayList<Integer> existingMessageIds = ayuMessagesController.getExistingMessageIds(userId, dialogId, permittedForAyuDeletion);
+                List<Integer> existingMessageIds = ayuMessagesController.getExistingMessageIds(userId, dialogId, permittedForAyuDeletion);
                 if (!existingMessageIds.isEmpty()) {
                     Utilities.globalQueue.postRunnable(() -> ayuMessagesController.deleteMessages(userId, dialogId, existingMessageIds));
                 }
