@@ -606,6 +606,8 @@ public class VideoTimelineView extends View {
             tooltipBackgroundArrow.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_chat_gifSaveHintBackground), PorterDuff.Mode.MULTIPLY));
         }
 
+        private int tooltipArrowColor;
+
         public void setCx(float v) {
             cx = v;
             invalidate();

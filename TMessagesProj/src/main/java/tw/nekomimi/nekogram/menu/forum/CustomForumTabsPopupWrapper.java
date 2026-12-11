@@ -48,7 +48,7 @@ public class CustomForumTabsPopupWrapper {
             DialogConfig.setCustomForumTabsEnable(dialogId, true);
             updateItems();
         });
-        enableItem.setAlpha(1.0f);
+        tabsItem.setAlpha(1.0f);
 
         disableItem = ActionBarMenuItem.addItem(windowLayout, 0, getString(R.string.TopicsLayoutList), true, resourcesProvider);
         disableItem.setChecked(DialogConfig.hasCustomForumTabsConfig(dialogId) && !DialogConfig.isCustomForumTabsEnable(dialogId));
@@ -56,13 +56,22 @@ public class CustomForumTabsPopupWrapper {
             DialogConfig.setCustomForumTabsEnable(dialogId, false);
             updateItems();
         });
-        disableItem.setAlpha(1.0f);
+        listItem.setAlpha(1.0f);
+
+        sidebarItem = ActionBarMenuItem.addItem(windowLayout, 0, LocaleController.getString(R.string.TopicsSidebar), true, resourcesProvider);
+        sidebarItem.setOnClickListener(view -> {
+            DialogConfig.setCustomForumTabsMode(dialogId, DialogConfig.FORUM_LAYOUT_SIDEBAR);
+            updateItems();
+        });
+        sidebarItem.setAlpha(1.0f);
         updateItems();
     }
 
     public void updateItems() {
-        defaultItem.setChecked(!DialogConfig.hasCustomForumTabsConfig(dialogId));
-        enableItem.setChecked(DialogConfig.hasCustomForumTabsConfig(dialogId) && DialogConfig.isCustomForumTabsEnable(dialogId));
-        disableItem.setChecked(DialogConfig.hasCustomForumTabsConfig(dialogId) && !DialogConfig.isCustomForumTabsEnable(dialogId));
+        final int mode = DialogConfig.getCustomForumTabsMode(dialogId);
+        defaultItem.setChecked(mode == DialogConfig.FORUM_LAYOUT_DEFAULT);
+        tabsItem.setChecked(mode == DialogConfig.FORUM_LAYOUT_TABS);
+        listItem.setChecked(mode == DialogConfig.FORUM_LAYOUT_LIST);
+        sidebarItem.setChecked(mode == DialogConfig.FORUM_LAYOUT_SIDEBAR);
     }
 }

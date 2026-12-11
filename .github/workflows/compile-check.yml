@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'sync/**'
+      - 'merge/**'
   workflow_dispatch:
 
 permissions:

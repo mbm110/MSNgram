@@ -88,7 +88,11 @@ public class ConfigCellSelectBox extends AbstractConfigCell implements WithBindC
             return;
         }
 
-        PopupBuilder builder = new PopupBuilder(view);
+        PopupBuilder builder = view != null ? new PopupBuilder(view) : new PopupBuilder(context);
+        builder.setTitle(this.title);
+        if (bindConfig != null) {
+            builder.setSelectedItem(this.bindConfig.Int());
+        }
 
         builder.setItems(this.selectList, (i, __) -> {
             int selectedValue = getSelectedValue(i);
@@ -104,8 +108,6 @@ public class ConfigCellSelectBox extends AbstractConfigCell implements WithBindC
             return Unit.INSTANCE;
         });
         builder.show();
-
-
     }
 
     private int getSelectedIndex(int value) {

@@ -1,6 +1,5 @@
 uniform shader img;
 
-uniform float2 resolution;
 uniform float2 center;
 uniform float2 size;
 uniform float4 radius;
@@ -24,7 +23,7 @@ half4 srcOver(half4 src, half4 dst) {
 
 half4 main(in float2 fragCoord) {
   half2 p = fragCoord - center;
-  half sd = sdfRect(p, radius);
+  half sdRaw = sdfRect(p, radius);
   half2 uv = fragCoord;
   if (sd < 0.0) {
     half sdX = sdfRect(p + half2(1.0, 0.0), radius);

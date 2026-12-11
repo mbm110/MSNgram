@@ -891,6 +891,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
 
     public void setImageBitmap(Drawable bitmap, boolean notify) {
         ImageLoader.getInstance().cancelLoadingForImageReceiver(this, true);
+        setCircleAvatar(AvatarCornersHelper.isCircleAvatar(currentAccount, null, bitmap, null, null, null));
 
         if (crossfadeWithOldImage) {
             if (currentImageDrawable != null) {
