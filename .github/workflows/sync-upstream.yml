@@ -91,7 +91,7 @@ jobs:
             git ls-tree -r --name-only "$O" | sort > /tmp/ours.txt
             comm -23 /tmp/theirs.txt /tmp/ours.txt | grep -E '^(TMessagesProj/src/|buildSrc/src/)' | grep -v '/res/values' > /tmp/restore.txt || true
             echo "restoring $(wc -l < /tmp/restore.txt) upstream files absent from our tree"
-            xargs -a /tmp/restore.txt -d '\n' -n 200 git checkout "$T" --
+            xargs -a /tmp/restore.txt -d '\n' -r -n 200 git checkout "$T" --
           fi
 
           if [ "${REVERT_LOCALES}" = "1" ]; then
