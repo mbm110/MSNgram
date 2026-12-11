@@ -1,0 +1,49 @@
+name: Compile check
+
+on:
+  push:
+    branches:
+      - 'sync/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;36.0.0 platforms;android-37.0 ndk;27.2.12479018'
+      - name: Install native dependencies
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends --yes nasm
+      - name: Configure
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('gradle.properties')
+          lines = [s for s in p.read_text().splitlines() if not s.startswith('org.gradle.jvmargs=')]
+          p.write_text('\n'.join(lines) + '\norg.gradle.jvmargs=-Xmx6G -XX:MaxMetaspaceSize=2G -Dfile.encoding=UTF-8\n')
+          for module in Path('TMessagesProj_Modules/media/libraries').glob('*/build.gradle'):
+              text = module.read_text()
+              text = text.replace("apply plugin: 'kotlin-android'", "// Kotlin is provided by the Android Gradle plugin.")
+              text = re.sub(r"\n    kotlinOptions \{\n        jvmTarget = '1\.8'\n    \}\n", "\n", text)
+              module.write_text(text)
+          PY
+      - name: Compile Kotlin and Java
+        run: |
+          python3 scripts/test-localization-generator.py
+          ./gradlew :TMessagesProj:compileReleaseKotlin :TMessagesProj:compileReleaseJavaWithJavac --stacktrace --continue
