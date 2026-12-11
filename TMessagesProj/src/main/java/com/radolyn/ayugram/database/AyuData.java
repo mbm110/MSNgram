@@ -41,8 +41,6 @@ import java.io.File;
 import java.io.IOException;
 
 import tw.nekomimi.nekogram.helpers.AppRestartHelper;
-import tw.nekomimi.nekogram.settings.NekoExperimentalSettingsActivity;
-import tw.nekomimi.nekogram.utils.AndroidUtil;
 
 public class AyuData {
     private static final String IMPORT_DATABASE = AyuConstants.AYU_DATABASE + "-import";
@@ -297,7 +295,7 @@ public class AyuData {
         long size = 0;
         try {
             if (AyuMessagesController.attachmentsPath.exists()) {
-                size = AndroidUtil.getDirectorySize(AyuMessagesController.attachmentsPath);
+                size = getDirectorySize(AyuMessagesController.attachmentsPath);
             }
         } catch (Exception e) {
             FileLog.e(e);
@@ -305,12 +303,22 @@ public class AyuData {
         return size;
     }
 
-    public static void loadSizes(NekoExperimentalSettingsActivity bf) {
-        Utilities.globalQueue.postRunnable(() -> {
-            dbSize = getDatabaseSize();
-            attachmentsSize = getAttachmentsDirSize();
-            totalSize = dbSize + attachmentsSize;
-            AndroidUtilities.runOnUIThread(bf::refreshAyuDataSize, 500);
-        });
+
+    private static long getDirectorySize(File dir) {
+        if (dir == null) {
+            return 0;
+        }
+        if (dir.isFile()) {
+            return dir.length();
+        }
+        long size = 0;
+        File[] files = dir.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                size += getDirectorySize(file);
+            }
+        }
+        return size;
     }
+
 }

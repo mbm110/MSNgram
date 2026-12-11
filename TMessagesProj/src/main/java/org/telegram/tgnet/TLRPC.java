@@ -59395,6 +59395,8 @@ public class TLRPC {
 
     //Message start
     public static class Message extends TLObject {
+        // --- MSNgram: runtime flag for messages restored from the saved-messages database (never serialized)
+        public boolean ayuDeleted;
         public int id;
         public Peer from_id;
         public int from_boosts_applied;
