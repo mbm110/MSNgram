@@ -258,7 +258,9 @@ dependencies {
     implementation 'org.nanohttpd:nanohttpd:2.3.1'
     compileOnly 'org.checkerframework:checker-qual:2.5.2'
     compileOnly 'org.checkerframework:checker-compat-qual:2.5.0'
-    implementation 'com.google.firebase:firebase-messaging:25.1.2'
+    // 34.19.0 is the last BoM for minSdk 23; BoM 35.x requires minSdk 24.
+    api platform('com.google.firebase:firebase-bom:34.19.0')
+    implementation 'com.google.firebase:firebase-messaging'
     // Phone number verification backport used by 13.2 sources; credentials stay pinned by
     // the messaging artifact above, which is why this is declared without a version.
     implementation "com.google.firebase:firebase-pnv"
