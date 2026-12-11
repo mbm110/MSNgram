@@ -67,6 +67,7 @@ import tw.nekomimi.nekogram.ui.PopupBuilder;
 import tw.nekomimi.nekogram.ui.cells.EmojiSetCell;
 import tw.nekomimi.nekogram.ui.cells.StickerSizePreviewMessagesCell;
 import tw.nekomimi.nekogram.settings.cell.StickerShapeCell;
+import tw.nekomimi.nekogram.settings.cell.AvatarCornersPreviewCell;
 import com.msngram.NaConfig;
 import com.msngram.helper.DoubleTap;
 
@@ -103,6 +104,10 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
     private final AbstractConfigCell headerStickerShape = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.StickerShape)));
     private final AbstractConfigCell stickerShapeRow = cellGroup.appendCell(new ConfigCellCustom("StickerShape", NaConfig.INSTANCE.getStickerShape(), ConfigCellCustom.CUSTOM_ITEM_StickerShape, true));
     private final AbstractConfigCell dividerStickerShape = cellGroup.appendCell(new ConfigCellDivider());
+
+    // Avatar Corners
+    private final AbstractConfigCell avatarCornersRow = cellGroup.appendCell(new ConfigCellCustom("AvatarCorners", NaConfig.INSTANCE.getAvatarCorners(), ConfigCellCustom.CUSTOM_ITEM_AvatarCorners, true));
+    private final AbstractConfigCell dividerAvatarCorners = cellGroup.appendCell(new ConfigCellDivider());
 
     // Chats
     private final AbstractConfigCell headerChats = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Chat)));
@@ -502,6 +507,7 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
     private ActionBarMenuItem menuItem;
     private StickerSizeCell stickerSizeCell;
     private StickerShapeCell stickerShapeCell;
+    private AvatarCornersPreviewCell avatarCornersPreviewCell;
 
     public NekoChatSettingsActivity() {
         if (NaConfig.INSTANCE.getUseEditedIcon().Bool()) {
@@ -827,6 +833,8 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                 }
             } else if (holder.itemView instanceof StickerShapeCell shapeCell) {
                 shapeCell.updateSelection();
+            } else if (holder.itemView instanceof AvatarCornersPreviewCell cornersCell) {
+                cornersCell.updatePreview();
             } else if (holder.itemView instanceof EmojiSetCell v1) {
                 v1.setData(EmojiHelper.getInstance().getCurrentEmojiPackInfo(), false, true);
             }
@@ -845,6 +853,9 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                             stickerSizeCell.invalidate();
                         }
                     }, null);
+                    break;
+                case ConfigCellCustom.CUSTOM_ITEM_AvatarCorners:
+                    view = avatarCornersPreviewCell = new AvatarCornersPreviewCell(mContext);
                     break;
                 case ConfigCellCustom.CUSTOM_ITEM_EmojiSet:
                     view = new EmojiSetCell(mContext, false);

@@ -54,6 +54,7 @@ import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.Premium.PremiumGradient;
+import com.msngram.helper.AvatarCornersHelper;
 
 public class GroupCreateUserCell extends FrameLayout {
 
@@ -565,7 +566,14 @@ public class GroupCreateUserCell extends FrameLayout {
             paint.setColor(Theme.getColor(Theme.key_checkboxSquareBackground, resourcesProvider));
             float cx = avatarImageView.getLeft() + avatarImageView.getMeasuredWidth() / 2;
             float cy = avatarImageView.getTop() + avatarImageView.getMeasuredHeight() / 2;
-            canvas.drawCircle(cx, cy, AndroidUtilities.dp(18) + AndroidUtilities.dp(4) * checkProgress, paint);
+            if (AvatarCornersHelper.isCustom()) {
+                float dp = AndroidUtilities.dp(18) + AndroidUtilities.dp(4) * checkProgress;
+                float radius = AvatarCornersHelper.scale(dp);
+                AndroidUtilities.rectTmp.set(cx - dp, cy - dp, cx + dp, cy + dp);
+                canvas.drawRoundRect(AndroidUtilities.rectTmp, radius, radius, paint);
+            } else {
+                canvas.drawCircle(cx, cy, AndroidUtilities.dp(18) + AndroidUtilities.dp(4) * checkProgress, paint);
+            }
         }
         if (drawDivider) {
             int start = AndroidUtilities.dp(LocaleController.isRTL ? 0 : 72 + padding);

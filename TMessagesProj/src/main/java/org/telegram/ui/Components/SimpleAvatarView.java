@@ -16,6 +16,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.Theme;
+import com.msngram.helper.AvatarCornersHelper;
 
 public class SimpleAvatarView extends View {
     public final static int SELECT_ANIMATION_DURATION = 200;
@@ -70,7 +71,12 @@ public class SimpleAvatarView extends View {
         selectPaint.setAlpha((int) (Color.alpha(selectPaint.getColor()) * selectProgress));
         float stroke = selectPaint.getStrokeWidth();
         AndroidUtilities.rectTmp.set(stroke, stroke, getWidth() - stroke, getHeight() - stroke);
-        canvas.drawArc(AndroidUtilities.rectTmp, -90, selectProgress * 360, false, selectPaint);
+        if (AvatarCornersHelper.isCustom()) {
+            final float radius = AvatarCornersHelper.radius(AndroidUtilities.rectTmp.width());
+            canvas.drawRoundRect(AndroidUtilities.rectTmp, radius, radius, selectPaint);
+        } else {
+            canvas.drawArc(AndroidUtilities.rectTmp, -90, selectProgress * 360, false, selectPaint);
+        }
         canvas.restore();
 
         if (!isAvatarHidden) {

@@ -57,6 +57,7 @@ import java.util.Collections;
 import java.util.List;
 
 import com.msngram.NaConfig;
+import com.msngram.helper.AvatarCornersHelper;
 
 public class ProfileStoriesView extends View implements NotificationCenter.NotificationCenterDelegate {
 
@@ -904,8 +905,8 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
 
     private void drawArc(Canvas canvas, RectF oval, float startAngle, float sweepAngle, boolean useCenter, Paint paint) {
         boolean isForum = ChatObject.isForum(UserConfig.selectedAccount, dialogId);
-        if (isForum) {
-            float r = oval.height() * 0.32f;
+        if (isForum || AvatarCornersHelper.isCustom()) {
+            float r = isForum ? oval.height() * 0.32f : AvatarCornersHelper.radius(oval.height());
             if (Math.abs(sweepAngle) == 360) {
                 canvas.drawRoundRect(oval, r, r, paint);
                 return;

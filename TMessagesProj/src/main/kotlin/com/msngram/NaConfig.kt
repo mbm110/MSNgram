@@ -436,6 +436,12 @@ object NaConfig {
             ConfigItem.configTypeInt,
             0
         )
+    val avatarCorners =
+        addConfig(
+            "AvatarCorners",
+            ConfigItem.configTypeInt,
+            com.msngram.helper.AvatarCornersHelper.DEFAULT_PERCENT
+        )
     val disableGooeyAvatarAnimation =
         addConfig(
             "DisableGooeyAvatarAnimation",

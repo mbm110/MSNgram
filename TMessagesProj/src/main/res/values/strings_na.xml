@@ -129,4 +129,5 @@
     <string name="AdminActionsOnMentionLongPress">Admin Actions on Mention Long Press</string>
     <string name="DeleteMessagesWhenRemovingMembers">Delete Messages When Removing Members</string>
     <string name="BanOrDeleteMessages">Ban or Delete Messages</string>
+    <string name="AvatarCorners">Avatar Corners</string>
 </resources>

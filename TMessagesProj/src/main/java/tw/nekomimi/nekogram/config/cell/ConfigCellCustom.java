@@ -10,6 +10,7 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey, Wit
     public static final int CUSTOM_ITEM_EmojiSet = 996;
     public static final int CUSTOM_ITEM_Temperature = 995;
     public static final int CUSTOM_ITEM_StickerShape = 990;
+    public static final int CUSTOM_ITEM_AvatarCorners = 989;
 
     public final int type;
     public boolean enabled;
