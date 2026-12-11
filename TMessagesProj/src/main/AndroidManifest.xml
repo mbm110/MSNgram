@@ -134,12 +134,12 @@
         android:restoreAnyVersion="true"
         android:backupAgent=".BackupAgent"
         android:hardwareAccelerated="true"
-        android:icon="@mipmap/ic_launcher_nagram"
-        android:label="@string/NekoX"
+        android:icon="@mipmap/ic_launcher_msngram"
+        android:label="@string/AppName"
         android:largeHeap="true"
         android:manageSpaceActivity="org.telegram.ui.ExternalActionActivity"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:roundIcon="@mipmap/ic_launcher_nagram_round"
+        android:roundIcon="@mipmap/ic_launcher_msngram_round"
         android:supportsRtl="false"
         android:requestLegacyExternalStorage="true"
         android:hasFragileUserData="true"
@@ -171,8 +171,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GoogleIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_google"
-            android:roundIcon="@mipmap/ic_launcher_nagram_google_round"
+            android:icon="@mipmap/ic_launcher_msngram_google"
+            android:roundIcon="@mipmap/ic_launcher_msngram_google_round"
             android:exported="true">
 
             <intent-filter>
@@ -187,8 +187,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.ColorfulIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_colorful"
-            android:roundIcon="@mipmap/ic_launcher_nagram_colorful_round"
+            android:icon="@mipmap/ic_launcher_msngram_colorful"
+            android:roundIcon="@mipmap/ic_launcher_msngram_colorful_round"
             android:exported="true">
 
             <intent-filter>
@@ -202,8 +202,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.NielloIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_niello"
-            android:roundIcon="@mipmap/ic_launcher_nagram_niello_round"
+            android:icon="@mipmap/ic_launcher_msngram_round_niello"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round_niello_round"
             android:exported="true">
 
             <intent-filter>
@@ -218,8 +218,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.BlueIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_blue"
-            android:roundIcon="@mipmap/ic_launcher_nagram_blue_round"
+            android:icon="@mipmap/ic_launcher_msngram_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -234,8 +234,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.DarkBlueIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_darkblue"
-            android:roundIcon="@mipmap/ic_launcher_nagram_darkblue_round"
+            android:icon="@mipmap/ic_launcher_msngram_dark_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_dark_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -250,8 +250,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.BlurBlueIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_blurblue"
-            android:roundIcon="@mipmap/ic_launcher_nagram_blurblue_round"
+            android:icon="@mipmap/ic_launcher_msngram_blur_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_blur_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -266,8 +266,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.OutlineIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_outline"
-            android:roundIcon="@mipmap/ic_launcher_nagram_outline_round"
+            android:icon="@mipmap/ic_launcher_msngram"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round"
             android:exported="true">
 
             <intent-filter>
@@ -282,8 +282,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.BlockGoogleIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_blockgoogle"
-            android:roundIcon="@mipmap/ic_launcher_nagram_blockgoogle_round"
+            android:icon="@mipmap/ic_launcher_msngram_google"
+            android:roundIcon="@mipmap/ic_launcher_msngram_google_round"
             android:exported="true">
 
             <intent-filter>
@@ -299,8 +299,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GlassDefaultIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_classic"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_classic_round"
+            android:icon="@mipmap/ic_launcher_msngram"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round"
             android:exported="true">
 
             <intent-filter>
@@ -315,8 +315,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GlassGoogleIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_colorful"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_colorful_round"
+            android:icon="@mipmap/ic_launcher_msngram_colorful"
+            android:roundIcon="@mipmap/ic_launcher_msngram_colorful_round"
             android:exported="true">
 
             <intent-filter>
@@ -331,8 +331,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.DarkGreenIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_cyan"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_cyan_round"
+            android:icon="@mipmap/ic_launcher_msngram_blur_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_blur_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -346,8 +346,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GlassNielloIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_niello"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_niello_round"
+            android:icon="@mipmap/ic_launcher_msngram_round_niello"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round_niello_round"
             android:exported="true">
 
             <intent-filter>
@@ -362,8 +362,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GlassBlueIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_block"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_block_round"
+            android:icon="@mipmap/ic_launcher_msngram_dark_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_dark_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -378,8 +378,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GlassDarkBlueIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_blockblue"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_blockblue_round"
+            android:icon="@mipmap/ic_launcher_msngram_dark_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_dark_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -394,8 +394,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.GlassBlurBlueIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_blue"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_blue_round"
+            android:icon="@mipmap/ic_launcher_msngram_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -410,8 +410,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.BlackIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_black"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_black_round"
+            android:icon="@mipmap/ic_launcher_msngram"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round"
             android:exported="true">
 
             <intent-filter>
@@ -426,8 +426,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.BlockBlackIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_blockblack"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_blockblack_round"
+            android:icon="@mipmap/ic_launcher_msngram"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round"
             android:exported="true">
 
             <intent-filter>
@@ -442,8 +442,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.BlockPurpleIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram_glass_blockpurple"
-            android:roundIcon="@mipmap/ic_launcher_nagram_glass_blockpurple_round"
+            android:icon="@mipmap/ic_launcher_msngram_blue"
+            android:roundIcon="@mipmap/ic_launcher_msngram_blue_round"
             android:exported="true">
 
             <intent-filter>
@@ -460,8 +460,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.NeonIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram"
-            android:roundIcon="@mipmap/ic_launcher_nagram_round"
+            android:icon="@mipmap/ic_launcher_msngram"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round"
             android:exported="true">
 
             <intent-filter>
@@ -476,8 +476,8 @@
             android:enabled="false"
             android:name="org.telegram.messenger.PremiumIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
-            android:icon="@mipmap/ic_launcher_nagram"
-            android:roundIcon="@mipmap/ic_launcher_nagram_round"
+            android:icon="@mipmap/ic_launcher_msngram"
+            android:roundIcon="@mipmap/ic_launcher_msngram_round"
             android:exported="true">
 
             <intent-filter>
@@ -549,13 +549,13 @@
                 <data android:host="www.keepassdx.com" android:scheme="http" />
                 <data android:host="www.keepassdx.com" android:scheme="https" />
             </intent-filter>
-            <intent-filter android:icon="@mipmap/ic_launcher_nagram" android:roundIcon="@mipmap/ic_launcher_nagram_round" android:priority="1">
+            <intent-filter android:icon="@mipmap/ic_launcher_msngram" android:roundIcon="@mipmap/ic_launcher_msngram_round" android:priority="1">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tonsite" />
             </intent-filter>
-            <intent-filter android:icon="@mipmap/ic_launcher_nagram" android:roundIcon="@mipmap/ic_launcher_nagram_round" android:priority="1">
+            <intent-filter android:icon="@mipmap/ic_launcher_msngram" android:roundIcon="@mipmap/ic_launcher_msngram_round" android:priority="1">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -616,7 +616,7 @@
             android:stateNotNeeded="true"
             android:theme="@style/Theme.TMessages.Transparent"
             android:exported="true">
-            <intent-filter android:icon="@mipmap/ic_launcher_nagram" android:roundIcon="@mipmap/ic_launcher_nagram_round" android:priority="1">
+            <intent-filter android:icon="@mipmap/ic_launcher_msngram" android:roundIcon="@mipmap/ic_launcher_msngram_round" android:priority="1">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -629,7 +629,7 @@
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustPan"
             android:exported="true">
-            <intent-filter android:icon="@mipmap/ic_launcher_nagram" android:roundIcon="@mipmap/ic_launcher_nagram_round">
+            <intent-filter android:icon="@mipmap/ic_launcher_msngram" android:roundIcon="@mipmap/ic_launcher_msngram_round">
                 <action android:name="org.telegram.passport.AUTHORIZE"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
@@ -640,7 +640,7 @@
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustPan"
             android:exported="true">
-            <intent-filter android:icon="@mipmap/ic_launcher_nagram" android:roundIcon="@mipmap/ic_launcher_nagram_round">
+            <intent-filter android:icon="@mipmap/ic_launcher_msngram" android:roundIcon="@mipmap/ic_launcher_msngram_round">
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
             </intent-filter>
         </activity>
@@ -650,7 +650,7 @@
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustPan"
             android:exported="true">
-            <intent-filter android:icon="@mipmap/ic_launcher_nagram" android:roundIcon="@mipmap/ic_launcher_nagram_round">
+            <intent-filter android:icon="@mipmap/ic_launcher_msngram" android:roundIcon="@mipmap/ic_launcher_msngram_round">
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
             </intent-filter>
         </activity>
@@ -661,8 +661,8 @@
             android:windowSoftInputMode="adjustPan"
             android:exported="true">
             <intent-filter
-                android:icon="@mipmap/ic_launcher_nagram"
-                android:roundIcon="@mipmap/ic_launcher_nagram_round">
+                android:icon="@mipmap/ic_launcher_msngram"
+                android:roundIcon="@mipmap/ic_launcher_msngram_round">
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
