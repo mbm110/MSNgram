@@ -120,4 +120,9 @@
     <string name="StickerShapeRounded">Rounded</string>
     <string name="StickerShapeRoundedMsg">Message</string>
     <string name="DisableGooeyAvatarAnimation">Disable \"Gooey\" avatar animation</string>
+    <string name="DisableCommunityChatGrouping">Disable Community Chat Grouping</string>
+    <string name="CommunityAvatarTapAction">Community Avatar Tap Action</string>
+    <string name="CommunityAvatarTapActionCommunity">Always Open Community</string>
+    <string name="CommunityAvatarTapActionChat">Always Open Chat</string>
+    <string name="CommunityAvatarTapActionArrow">Open Community Only with the Bottom-Right Arrow</string>
 </resources>

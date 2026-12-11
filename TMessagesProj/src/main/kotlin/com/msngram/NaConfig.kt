@@ -442,6 +442,18 @@ object NaConfig {
             ConfigItem.configTypeBool,
             false
         )
+    val disableCommunityChatGrouping =
+        addConfig(
+            "DisableCommunityChatGrouping",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val communityAvatarTapAction =
+        addConfig(
+            "CommunityAvatarTapAction",
+            ConfigItem.configTypeInt,
+            1
+        )
     val ignoreBlockedReplies =
         addConfig(
             "IgnoreBlockedReplies",
