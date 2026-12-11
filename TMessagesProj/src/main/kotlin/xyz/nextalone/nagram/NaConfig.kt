@@ -1753,6 +1753,12 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
+    val enableSaveEditsHistory =
+        addConfig(
+            "EnableSaveEditsHistory",
+            ConfigItem.configTypeBool,
+            false
+        )
     // ---- end MSNgram ----
 
     init {

@@ -40,6 +40,9 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import com.radolyn.ayugram.messages.AyuMessagesController;
+import com.radolyn.ayugram.messages.AyuSavePreferences;
+import xyz.nextalone.nagram.NaConfig;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_bots;
@@ -16510,6 +16513,14 @@ public class MessagesStorage extends BaseController {
                                     if (oldMessage.out && !message.out) {
                                         message.out = oldMessage.out;
                                     }
+                                    // --- MSNgram: keep the previous version of an edited message
+                                    if (message.from_id != null && NaConfig.INSTANCE.getEnableSaveEditsHistory().Bool()
+                                            && (!oldMessage.message.equals(message.message) || !sameMedia)) {
+                                        AyuSavePreferences prefs = new AyuSavePreferences(oldMessage, currentAccount);
+                                        prefs.setDialogId(dialogId);
+                                        AyuMessagesController.getInstance().onMessageEdited(prefs, message);
+                                    }
+                                    // --- MSNgram end ---
                                     if (!sameMedia) {
                                         addFilesToDelete(oldMessage, filesToDelete, idsToDelete, namesToDelete, false);
                                     }
