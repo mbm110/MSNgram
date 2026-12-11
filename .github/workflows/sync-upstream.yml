@@ -27,9 +27,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  RESTORE_MISSING: '1'
   TARGET_BRANCH: ${{ inputs.target_branch || 'sync/nagram-13.2.2' }}
-  BASE_TAG: ${{ inputs.base_tag || '1255' }}
-  THEIRS_TAG: ${{ inputs.theirs_tag || '1258' }}
+  BASE_TAG: ${{ inputs.base_tag || '1258' }}
+  THEIRS_TAG: ${{ inputs.theirs_tag || '1261' }}
 
 jobs:
   sync:
@@ -82,6 +83,14 @@ jobs:
               rm -rf -- "$p"
             fi
           done < unmerged.txt
+
+          if [ "${RESTORE_MISSING}" = "1" ]; then
+            git ls-tree -r --name-only "$T" | sort > /tmp/theirs.txt
+            git ls-tree -r --name-only "$O" | sort > /tmp/ours.txt
+            comm -23 /tmp/theirs.txt /tmp/ours.txt | grep -E '^(TMessagesProj/src/|buildSrc/src/)' > /tmp/restore.txt || true
+            echo "restoring $(wc -l < /tmp/restore.txt) upstream files absent from our tree"
+            xargs -a /tmp/restore.txt -d '\n' -n 200 git checkout "$T" --
+          fi
 
           git add -A
           TREE=$(git write-tree)
