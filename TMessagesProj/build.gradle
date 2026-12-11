@@ -81,6 +81,9 @@ if (nativeTarget == 'SKIP') {
 }
 
 android {
+    buildFeatures {
+        aidl true
+    }
     defaultConfig.applicationId = APP_PACKAGE
 
     androidResources {
@@ -256,6 +259,9 @@ dependencies {
     compileOnly 'org.checkerframework:checker-qual:2.5.2'
     compileOnly 'org.checkerframework:checker-compat-qual:2.5.0'
     implementation 'com.google.firebase:firebase-messaging:25.1.2'
+    // Phone number verification backport used by 13.2 sources; credentials stay pinned by
+    // the messaging artifact above, which is why this is declared without a version.
+    implementation "com.google.firebase:firebase-pnv"
     implementation 'com.google.firebase:firebase-crashlytics:20.1.0'
     implementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
     implementation 'com.google.android.gms:play-services-maps:20.0.0'
