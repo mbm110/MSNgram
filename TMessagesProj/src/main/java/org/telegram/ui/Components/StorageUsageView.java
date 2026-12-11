@@ -14,11 +14,9 @@ import android.widget.TextView;
 import androidx.core.graphics.ColorUtils;
 
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
-import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.TextSettingsCell;
 import org.telegram.ui.Components.voip.CellFlickerDrawable;
 
@@ -130,7 +128,7 @@ public class StorageUsageView extends FrameLayout {
 
 
         calculatingTextView = new TextView(context);
-        ThemeBind.textColor(calculatingTextView, Theme.key_windowBackgroundWhiteGrayText);
+        calculatingTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
 
         String calculatingString = LocaleController.getString("CalculatingSize",R.string.CalculatingSize);
         int indexOfDots = calculatingString.indexOf("...");
@@ -146,19 +144,19 @@ public class StorageUsageView extends FrameLayout {
 
         telegramCacheTextView = new TextView(context);
         telegramCacheTextView.setCompoundDrawablePadding(AndroidUtilities.dp(6));
-        ThemeBind.textColor(telegramCacheTextView, Theme.key_windowBackgroundWhiteGrayText);
+        telegramCacheTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
 
         telegramDatabaseTextView = new TextView(context);
         telegramDatabaseTextView.setCompoundDrawablePadding(AndroidUtilities.dp(6));
-        ThemeBind.textColor(telegramDatabaseTextView, Theme.key_windowBackgroundWhiteGrayText);
+        telegramDatabaseTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
 
         freeSizeTextView = new TextView(context);
         freeSizeTextView.setCompoundDrawablePadding(AndroidUtilities.dp(6));
-        ThemeBind.textColor(freeSizeTextView, Theme.key_windowBackgroundWhiteGrayText);
+        freeSizeTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
 
         totlaSizeTextView = new TextView(context);
         totlaSizeTextView.setCompoundDrawablePadding(AndroidUtilities.dp(6));
-        ThemeBind.textColor(totlaSizeTextView, Theme.key_windowBackgroundWhiteGrayText);
+        totlaSizeTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
 
 
         lastProgressColor = Theme.getColor(Theme.key_player_progress);
@@ -182,7 +180,7 @@ public class StorageUsageView extends FrameLayout {
         divider = new View(getContext());
         linearLayout.addView(divider, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 21, 0, 0, 0));
         divider.getLayoutParams().height = 1;
-        ThemeBind.backgroundColor(divider, Theme.key_divider);
+        divider.setBackgroundColor(Theme.getColor(Theme.key_divider));
 
         textSettingsCell = new TextSettingsCell(getContext());
         linearLayout.addView(textSettingsCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
@@ -260,7 +258,7 @@ public class StorageUsageView extends FrameLayout {
             }
         }
 
-        ThemeBind.textColor(textSettingsCell.getTextView(), Theme.key_windowBackgroundWhiteBlackText);
+        textSettingsCell.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
 
         requestLayout();
     }
@@ -286,8 +284,8 @@ public class StorageUsageView extends FrameLayout {
             totlaSizeTextView.setCompoundDrawablePadding(AndroidUtilities.dp(6));
         }
 
-        ThemeBind.textColor(textSettingsCell.getTextView(), Theme.key_windowBackgroundWhiteBlackText);
-        ThemeBind.backgroundColor(divider, Theme.key_divider);
+        textSettingsCell.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
+        divider.setBackgroundColor(Theme.getColor(Theme.key_divider));
     }
 
     private class ProgressView extends View {
