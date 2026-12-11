@@ -112,4 +112,6 @@
     <string name="VideoPlayerDecoderHardware">HW Only</string>
     <string name="VideoPlayerDecoderPreferHW">Prefer HW</string>
     <string name="UserRestrictedBy">Restricted by %1$s</string>
+    <string name="IgnoreBlocked">Hide blocked users' messages</string>
+    <string name="IgnoreBlockedReplies">Also hide replies to blocked users</string>
 </resources>

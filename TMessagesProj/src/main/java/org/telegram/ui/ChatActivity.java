@@ -10281,6 +10281,9 @@ public class ChatActivity extends BaseFragment implements
         if (isBlockedUser(fromId) || AyuFilter.isBlockedChannel(fromId) || AyuFilter.isFiltered(message, null)) {
             return false;
         }
+        if (MessageHelper.isReplyToBlockedPeer(currentAccount, message)) {
+            return false;
+        }
         int type = getMessageType(message);
         return type >= MESSAGE_TYPE_MEDIA && type != MESSAGE_TYPE_SEND_ERROR_TEXT;
     }
@@ -24936,6 +24939,7 @@ public class ChatActivity extends BaseFragment implements
                             }
                         }
                     }
+                    hideLoadedRepliesToBlockedPeers(replyMessageOwners);
                 }
                 // AyuHistoryHook: fix replyMessage
                 if (NaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
@@ -26852,6 +26856,31 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
             }, 1000);
+        }
+    }
+
+    // na: a reply target can load after the reply is shown; re-bind those rows so replies to
+    // blocked users switch to the hidden view type
+    private void hideLoadedRepliesToBlockedPeers(LongSparseArray<SparseArray<ArrayList<MessageObject>>> replyMessageOwners) {
+        if (chatAdapter == null || !NekoConfig.ignoreBlocked.Bool() || !NaConfig.INSTANCE.getIgnoreBlockedReplies().Bool()) {
+            return;
+        }
+        final ArrayList<MessageObject> shownMessages = chatAdapter.getMessages();
+        for (int a = 0, N = replyMessageOwners.size(); a < N; a++) {
+            SparseArray<ArrayList<MessageObject>> sparseArray = replyMessageOwners.valueAt(a);
+            for (int c = 0, N3 = sparseArray.size(); c < N3; c++) {
+                ArrayList<MessageObject> owners = sparseArray.valueAt(c);
+                for (int b = 0, N2 = owners.size(); b < N2; b++) {
+                    MessageObject owner = owners.get(b);
+                    if (!MessageHelper.isReplyToBlockedPeer(currentAccount, owner)) {
+                        continue;
+                    }
+                    int index = shownMessages.indexOf(owner);
+                    if (index >= 0) {
+                        chatAdapter.notifyItemChanged(chatAdapter.messagesStartRow + index);
+                    }
+                }
+            }
         }
     }
 
@@ -40382,6 +40411,11 @@ public class ChatActivity extends BaseFragment implements
                         return -1000;
                     }
                 }
+                if (MessageHelper.isReplyToBlockedPeer(currentAccount, msg)) {
+                    return -1000;
+                }
+                // --- NaGram hook
+
                 return msg.contentType;
                 // Message filter end
             } else if (position == botInfoRow) {

@@ -1941,6 +1941,14 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public boolean isBlurred;
     public BotForumHelper.BotDraftAnimationsPool draftAnimationsPool;
 
+    // NekoX
+    private boolean needHideMessage() {
+        return currentMessageObject.messageOwner.hide ||
+                (MessagesController.getInstance(currentAccount).blockePeers.indexOfKey(currentMessageObject.getFromChatId()) >= 0 &&
+                        NekoConfig.ignoreBlocked.Bool() || tw.nekomimi.nekogram.helpers.MessageHelper.isReplyToBlockedPeer(currentAccount, currentMessageObject)) &&
+                        !(getParent() != null && getParent().getClass().getName().contains("ChannelAdminLogActivity"));
+    }
+
     public ChatMessageCell(Context context, int currentAccount) {
         this(context, currentAccount, false, null, null);
     }

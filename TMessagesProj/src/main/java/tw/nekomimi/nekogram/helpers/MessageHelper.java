@@ -116,6 +116,28 @@ public class MessageHelper extends BaseController {
         return localInstance;
     }
 
+    // na: hide replies to blocked users, one level only; own messages always stay visible
+    public static boolean isReplyToBlockedPeer(int currentAccount, MessageObject obj) {
+        if (obj == null || obj.messageOwner == null || obj.isOut
+                || !NekoConfig.ignoreBlocked.Bool()
+                || !NaConfig.INSTANCE.getIgnoreBlockedReplies().Bool()) {
+            return false;
+        }
+        final MessagesController controller = MessagesController.getInstance(currentAccount);
+        final MessageObject reply = obj.replyMessageObject;
+        if (reply != null && reply.messageOwner != null && !(reply.messageOwner instanceof TLRPC.TL_messageEmpty)) {
+            final long replyFrom = reply.getFromChatId();
+            if (replyFrom != 0 && controller.blockePeers.indexOfKey(replyFrom) >= 0) {
+                return true;
+            }
+        }
+        final TLRPC.TL_messageReplyHeader header = obj.messageOwner.reply_to;
+        if (header == null || header.reply_from == null || header.reply_from.from_id == null) {
+            return false;
+        }
+        return controller.blockePeers.indexOfKey(MessageObject.getPeerId(header.reply_from.from_id)) >= 0;
+    }
+
     public static String getPathToMessage(MessageObject messageObject) {
         return getPathToMessage(messageObject, UserConfig.selectedAccount);
     }
