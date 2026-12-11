@@ -412,7 +412,19 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
+<<<<<<< /root/.hermes/cache/scratch/tmpz2_nkd6i/o
     val disableChannelMuteButton =
+||||||| /root/.hermes/cache/scratch/tmpz2_nkd6i/b
+    val disablePreviewVideoSoundShortcut =
+=======
+    val ignoreBlockedReplies =
+        addConfig(
+            "IgnoreBlockedReplies",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val disablePreviewVideoSoundShortcut =
+>>>>>>> /root/.hermes/cache/scratch/tmpz2_nkd6i/t
         addConfig(
             "DisableChannelMuteButton",
             ConfigItem.configTypeBool,
@@ -1434,6 +1446,12 @@ object NaConfig {
             ConfigItem.configTypeString,
             ""
         )
+    val removeMessageTail =
+        addConfig(
+            "RemoveMessageTail",
+            ConfigItem.configTypeBool,
+            false
+        )
 
     val preferredTranslateTargetLangList = ArrayList<String>()
     fun updatePreferredTranslateTargetLangList() {
@@ -1523,6 +1541,13 @@ object NaConfig {
             llmApiUrl.setConfigString(normalizedLlmApiUrl)
         }
     }
+
+    val removeMessageTail =
+        addConfig(
+            "RemoveMessageTail",
+            ConfigItem.configTypeBool,
+            false
+        )
 
     private fun resetInvalidConfig(o: ConfigItem, e: RuntimeException) {
         val key = if (o is ConfigItemKeyLinked) o.keyLinked.key else o.key
