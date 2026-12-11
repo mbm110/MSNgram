@@ -97,12 +97,11 @@ jobs:
           if [ "${REVERT_LOCALES}" = "1" ]; then
             # Locale folders stay exactly as MsnGram shipped them: upstream's
             # per-locale catalogues collide key-by-key with our own files.
-            git checkout "$VALUES_BASE" -- 'TMessagesProj/src/main/res/values-*' 2>/dev/null || true
-            git ls-tree -r --name-only "$VALUES_BASE" | grep '/res/values-' | sort > /tmp/v_ours.txt
-            git ls-tree -r --name-only HEAD | grep '/res/values-' | sort > /tmp/v_now.txt
-            comm -13 /tmp/v_ours.txt /tmp/v_now.txt > /tmp/v_del.txt || true
-            echo "removing $(wc -l < /tmp/v_del.txt) upstream locale files"
-            xargs -a /tmp/v_del.txt -d '\n' -r -n 200 git rm -q -f --
+            git rm -q -r -f --ignore-unmatch --cached -- 'TMessagesProj/src/main/res/values-*' || true
+            rm -rf TMessagesProj/src/main/res/values-*
+            git checkout "$VALUES_BASE" -- 'TMessagesProj/src/main/res/values-*'
+            git ls-tree -r --name-only "$VALUES_BASE" | grep -c '/res/values-' > /tmp/v_count.txt
+            echo "locale files restored from our tree: $(cat /tmp/v_count.txt)"
           fi
 
           git add -A
