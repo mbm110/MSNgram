@@ -116,4 +116,7 @@
     <string name="ChannelBottomButton">Channel bottom button</string>
     <string name="HideChannelGiftButton">Hide channel gift button</string>
     <string name="DisableGlareEffects">Disable glare effects</string>
+    <string name="StickerShape">Sticker Shape</string>
+    <string name="StickerShapeRounded">Rounded</string>
+    <string name="StickerShapeRoundedMsg">Message</string>
 </resources>

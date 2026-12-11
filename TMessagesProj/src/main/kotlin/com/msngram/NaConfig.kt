@@ -430,6 +430,12 @@ object NaConfig {
             ConfigItem.configTypeBool,
             false
         )
+    val stickerShape =
+        addConfig(
+            "StickerShape",
+            ConfigItem.configTypeInt,
+            0
+        )
     val ignoreBlockedReplies =
         addConfig(
             "IgnoreBlockedReplies",

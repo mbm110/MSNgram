@@ -16,3 +16,9 @@ enum class ChannelBottomButton(val value: Int) {
     DISCUSSION(1),
     HIDDEN(2)
 }
+
+enum class StickerShape(val value: Int) {
+    DEFAULT(0),
+    ROUNDED(1),
+    MESSAGE(2)
+}

@@ -66,6 +66,7 @@ import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
 import tw.nekomimi.nekogram.ui.PopupBuilder;
 import tw.nekomimi.nekogram.ui.cells.EmojiSetCell;
 import tw.nekomimi.nekogram.ui.cells.StickerSizePreviewMessagesCell;
+import tw.nekomimi.nekogram.settings.cell.StickerShapeCell;
 import com.msngram.NaConfig;
 import com.msngram.helper.DoubleTap;
 
@@ -97,6 +98,11 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
     private final AbstractConfigCell hideTimeForStickerRow = cellGroup.appendCell(new ConfigCellTextCheck(NekoConfig.hideTimeForSticker));
     private final AbstractConfigCell disableReplyBackgroundRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getMessageColoredBackground()));
     private final AbstractConfigCell dividerStickerSize = cellGroup.appendCell(new ConfigCellDivider());
+
+    // Sticker Shape
+    private final AbstractConfigCell headerStickerShape = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.StickerShape)));
+    private final AbstractConfigCell stickerShapeRow = cellGroup.appendCell(new ConfigCellCustom("StickerShape", NaConfig.INSTANCE.getStickerShape(), ConfigCellCustom.CUSTOM_ITEM_StickerShape, true));
+    private final AbstractConfigCell dividerStickerShape = cellGroup.appendCell(new ConfigCellDivider());
 
     // Chats
     private final AbstractConfigCell headerChats = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Chat)));
@@ -492,6 +498,7 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
     private ListAdapter listAdapter;
     private ActionBarMenuItem menuItem;
     private StickerSizeCell stickerSizeCell;
+    private StickerShapeCell stickerShapeCell;
 
     public NekoChatSettingsActivity() {
         if (NaConfig.INSTANCE.getUseEditedIcon().Bool()) {
@@ -592,6 +599,9 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                         listAdapter.notifyItemRemoved(index);
                     }
                 }
+            } else if (key.equals(NaConfig.INSTANCE.getStickerShape().getKey())) {
+                if (stickerSizeCell != null) stickerSizeCell.invalidate();
+                if (stickerShapeCell != null) stickerShapeCell.updateSelection();
             } else if (key.equals("PremiumElements") || key.equals("DisableSwipeToNext")) {
                 addRowsToMap(cellGroup);
             }
@@ -812,6 +822,8 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                 } else if (position == cellGroup.rows.indexOf(transcribeProviderOpenAiRow)) {
                     textCell.setTextAndValue(getString(R.string.TranscribeProviderOpenAI), "", true);
                 }
+            } else if (holder.itemView instanceof StickerShapeCell shapeCell) {
+                shapeCell.updateSelection();
             } else if (holder.itemView instanceof EmojiSetCell v1) {
                 v1.setData(EmojiHelper.getInstance().getCurrentEmojiPackInfo(), false, true);
             }
@@ -823,6 +835,13 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
             switch (viewType) {
                 case ConfigCellCustom.CUSTOM_ITEM_StickerSize:
                     view = stickerSizeCell = new StickerSizeCell(mContext);
+                    break;
+                case ConfigCellCustom.CUSTOM_ITEM_StickerShape:
+                    view = stickerShapeCell = new StickerShapeCell(mContext, () -> {
+                        if (stickerSizeCell != null) {
+                            stickerSizeCell.invalidate();
+                        }
+                    }, null);
                     break;
                 case ConfigCellCustom.CUSTOM_ITEM_EmojiSet:
                     view = new EmojiSetCell(mContext, false);

@@ -2,18 +2,27 @@ package tw.nekomimi.nekogram.config.cell;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-public class ConfigCellCustom extends AbstractConfigCell implements WithKey {
+import tw.nekomimi.nekogram.config.ConfigItem;
+
+public class ConfigCellCustom extends AbstractConfigCell implements WithKey, WithBindConfig {
     public static final int CUSTOM_ITEM_StickerSize = 998;
     public static final int CUSTOM_ITEM_CharBlurAlpha = 997;
     public static final int CUSTOM_ITEM_EmojiSet = 996;
     public static final int CUSTOM_ITEM_Temperature = 995;
+    public static final int CUSTOM_ITEM_StickerShape = 990;
 
     public final int type;
     public boolean enabled;
     private final String key;
+    private final ConfigItem bindConfig;
 
     public ConfigCellCustom(String key, int type, boolean enabled) {
+        this(key, null, type, enabled);
+    }
+
+    public ConfigCellCustom(String key, ConfigItem bindConfig, int type, boolean enabled) {
         this.key = key;
+        this.bindConfig = bindConfig;
         this.type = type;
         this.enabled = enabled;
     }
@@ -24,6 +33,11 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey {
 
     public String getKey() {
         return this.key;
+    }
+
+    @Override
+    public ConfigItem getBindConfig() {
+        return bindConfig;
     }
 
     public boolean isEnabled() {
