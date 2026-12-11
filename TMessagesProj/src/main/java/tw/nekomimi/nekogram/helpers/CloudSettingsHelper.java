@@ -211,6 +211,16 @@ public class CloudSettingsHelper {
             });
         });
 
+        MiniCheckBoxCell backupThemeCheck = new MiniCheckBoxCell(context, 8, resourcesProvider);
+        backupThemeCheck.setTextAndValueAndCheck(LocaleController.getString(R.string.BackupThemeData), null, backupThemeData);
+        backupThemeCheck.setOnClickListener(v -> {
+            backupThemeData = !backupThemeData;
+            preferences.edit().putBoolean("backup_theme_data", backupThemeData).apply();
+            backupThemeCheck.setChecked(backupThemeData);
+            doAutoSync();
+        });
+        linearLayout.addView(backupThemeCheck, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 8, 8, 8, 0));
+
         MiniCheckBoxCell autoSyncCheck = new MiniCheckBoxCell(context, 8, resourcesProvider);
         autoSyncCheck.setTextAndValueAndCheck(getString(R.string.CloudConfigAutoSync), getString(R.string.CloudConfigAutoSyncDesc), autoSync);
         autoSyncCheck.setOnClickListener(view13 -> {
@@ -460,7 +470,12 @@ public class CloudSettingsHelper {
 
         public void setTextAndValueAndCheck(String text, String value, boolean checked) {
             textView.setText(text);
-            valueTextView.setText(value);
+            if (TextUtils.isEmpty(value)) {
+                valueTextView.setVisibility(GONE);
+            } else {
+                valueTextView.setVisibility(VISIBLE);
+                valueTextView.setText(value);
+            }
             checkBox.setChecked(checked, false);
         }
 

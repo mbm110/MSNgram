@@ -412,9 +412,21 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
-    val disableChannelMuteButton =
+    val channelBottomButton =
         addConfig(
-            "DisableChannelMuteButton",
+            "ChannelBottomButton",
+            ConfigItem.configTypeInt,
+            ChannelBottomButton.MUTE.value
+        )
+    val hideChannelGiftButton =
+        addConfig(
+            "HideChannelGiftButton",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val ignoreBlockedReplies =
+        addConfig(
+            "IgnoreBlockedReplies",
             ConfigItem.configTypeBool,
             false
         )
@@ -1427,6 +1439,12 @@ object NaConfig {
             "DeepLTranslateKey",
             ConfigItem.configTypeString,
             ""
+        )
+    val removeMessageTail =
+        addConfig(
+            "RemoveMessageTail",
+            ConfigItem.configTypeBool,
+            false
         )
 
     val preferredTranslateTargetLangList = ArrayList<String>()

@@ -8,6 +8,7 @@ import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -21,6 +22,9 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.Emoji;
@@ -31,16 +35,24 @@ import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.MenuOverlayHost;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuOverlay;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AvatarDrawable;
 import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
+import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TopicsFragment;
+import org.telegram.utils.glass.source.GlassSourceCrossfade;
 
 import java.util.LinkedList;
 import java.util.concurrent.atomic.AtomicReference;
@@ -89,10 +101,9 @@ public class BackButtonMenuRecent {
         AtomicReference<ActionBarPopupWindow> scrimPopupWindowRef = new AtomicReference<>();
 
         FrameLayout headerView = new FrameLayout(context);
-        headerView.setBackgroundColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground));
 
         TextView titleTextView = new TextView(context);
-        titleTextView.setTextColor(Theme.getColor(Theme.key_dialogTextBlue));
+        titleTextView.setTextColor(Theme.getColor(Theme.key_dialogTextBlue, resourcesProvider));
         titleTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         titleTextView.setText(getString(R.string.RecentChats));
         titleTextView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
@@ -100,7 +111,7 @@ public class BackButtonMenuRecent {
 
         ImageView clearImageView = new ImageView(context);
         clearImageView.setScaleType(ImageView.ScaleType.CENTER);
-        clearImageView.setColorFilter(Theme.getColor(Theme.key_actionBarDefaultSubmenuItemIcon));
+        clearImageView.setColorFilter(Theme.getColor(Theme.key_actionBarDefaultSubmenuItemIcon, resourcesProvider));
         clearImageView.setImageResource(R.drawable.msg_close);
         clearImageView.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector)));
         clearImageView.setOnClickListener(e2 -> new AlertDialog.Builder(context, fragment.getResourceProvider())
@@ -143,7 +154,7 @@ public class BackButtonMenuRecent {
             TextView titleView = new TextView(context);
             titleView.setLines(1);
             titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
-            titleView.setTextColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuItem));
+            titleView.setTextColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuItem, resourcesProvider));
             titleView.setEllipsize(TextUtils.TruncateAt.END);
             cell.addView(titleView, LayoutHelper.createFrameRelatively(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL, 59, 0, 12, 0));
 
@@ -179,11 +190,9 @@ public class BackButtonMenuRecent {
                 titleView.setText(Emoji.replaceEmoji(name, titleView.getPaint().getFontMetricsInt(), false));
             }
 
-            cell.setBackground(Theme.getSelectorDrawable(Theme.getColor(Theme.key_listSelector), false));
+            cell.setBackground(Theme.getSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), false));
             cell.setOnClickListener(e2 -> {
-                if (scrimPopupWindowRef.get() != null) {
-                    scrimPopupWindowRef.getAndSet(null).dismiss();
-                }
+                closeMenu.run();
                 Bundle bundle = new Bundle();
                 if (dialogId < 0) {
                     bundle.putLong("chat_id", -dialogId);
@@ -198,9 +207,7 @@ public class BackButtonMenuRecent {
                 }
             });
             cell.setOnLongClickListener(e2 -> {
-                if (scrimPopupWindowRef.get() != null) {
-                    scrimPopupWindowRef.getAndSet(null).dismiss();
-                }
+                closeMenu.run();
                 Bundle bundle = new Bundle();
                 if (dialogId < 0) {
                     bundle.putLong("chat_id", -dialogId);
@@ -212,6 +219,8 @@ public class BackButtonMenuRecent {
             });
             layout.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
         }
+        return layout;
+    }
 
         ActionBarPopupWindow scrimPopupWindow = new ActionBarPopupWindow(layout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT);
         scrimPopupWindowRef.set(scrimPopupWindow);

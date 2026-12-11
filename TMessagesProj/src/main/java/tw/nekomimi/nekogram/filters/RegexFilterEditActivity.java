@@ -13,33 +13,44 @@ import android.text.method.LinkMovementMethod;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.ActionBar;
-import org.telegram.ui.ActionBar.ActionBarMenu;
-import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.SimpleActionBarMenu;
 import org.telegram.ui.ActionBar.Theme;
-import org.telegram.ui.ActionBar.ThemeDescription;
+import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.TextCheckCell;
+import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.RecyclerListView;
 
-import java.util.ArrayList;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 import tw.nekomimi.nekogram.utils.LocaleUtil;
 
 
-public class RegexFilterEditActivity extends BaseFragment {
+/**
+ * 正则过滤器编辑页。
+ * <p>
+ * 继承 {@link BaseNekoSettingsActivity} 使用 RecyclerListView 承载内容，
+ * 正则过长时整页可以滚动，而不是像之前那样被固定高度的 LinearLayout 截断。
+ */
+public class RegexFilterEditActivity extends BaseNekoSettingsActivity {
 
-    private final static int done_button = 1;
+    private static final int done_button = 1;
+
+    private static final int TYPE_REGEX_INPUT = 100;
 
     private final int filterIdx;
     private final AyuFilter.FilterModel filterModel;
@@ -50,10 +61,8 @@ public class RegexFilterEditActivity extends BaseFragment {
     private boolean caseInsensitive;
     private boolean addToSharedFilters;
 
-    private EditTextBoldCursor editField;
     private View doneButton;
-    private TextView helpTextView;
-    private TextView errorTextView;
+    private EditTextBoldCursor regexField;
 
     private TextCheckCell caseInsensitiveButtonView;
     private TextCheckCell addToSharedFiltersButtonView;
@@ -173,10 +182,8 @@ public class RegexFilterEditActivity extends BaseFragment {
         ActionBarMenu menu = actionBar.createMenu();
         doneButton = menu.addItemWithWidth(done_button, R.drawable.ic_ab_done, dp(56));
 
-        fragmentView = new LinearLayout(context);
-        LinearLayout linearLayout = (LinearLayout) fragmentView;
-        linearLayout.setOrientation(LinearLayout.VERTICAL);
-        fragmentView.setOnTouchListener((v, event) -> true);
+        return root;
+    }
 
         editField = new EditTextBoldCursor(context);
         editField.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
@@ -201,13 +208,14 @@ public class RegexFilterEditActivity extends BaseFragment {
 
             @Override
             public void afterTextChanged(Editable s) {
-                doneButton.setEnabled(!TextUtils.isEmpty(s));
-
-                if (errorTextView != null) {
-                    errorTextView.setText("");
-                }
+                regexDraft = s.toString();
+                updateDoneEnabled();
+                clearError();
             }
         });
+        wrapper.addView(regexField, LayoutHelper.createFrame(
+                LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT,
+                (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP, 21, 12, 21, 12));
 
         if (filterModel != null) {
             editField.setText(filterModel.regex);
