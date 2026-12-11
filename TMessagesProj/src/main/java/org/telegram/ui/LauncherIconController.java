@@ -68,6 +68,25 @@ public class LauncherIconController {
         return migrated;
     }
 
+    private static boolean migrateRemovedIcons() {
+        Context ctx = ApplicationLoader.applicationContext;
+        PackageManager pm = ctx.getPackageManager();
+        boolean migrated = false;
+        for (String key : REMOVED_ICON_KEYS) {
+            ComponentName component = new ComponentName(ctx.getPackageName(), "org.telegram.messenger." + key);
+            if (pm.getComponentEnabledSetting(component) != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
+                continue;
+            }
+            if (!migrated) {
+                // Enable the default icon before disabling the old alias so a launcher entry always exists.
+                setIcon(LauncherIcon.DEFAULT);
+                migrated = true;
+            }
+            pm.setComponentEnabledSetting(component, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+        }
+        return migrated;
+    }
+
     public static boolean isEnabled(LauncherIcon icon) {
         Context ctx = ApplicationLoader.applicationContext;
         int i = ctx.getPackageManager().getComponentEnabledSetting(icon.getComponentName(ctx));

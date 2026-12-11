@@ -116,6 +116,11 @@ public class CommunityRequestsCell extends LinearLayout implements Theme.Colorab
         colors.add(Theme.key_windowBackgroundWhiteBlackText);
         colors.add(Theme.key_chats_unreadCounter);
     }
+    @Override
+    public void addColorKeys(HashSet<Integer> colors) {
+        colors.add(Theme.key_windowBackgroundWhiteBlackText);
+        colors.add(Theme.key_chats_unreadCounter);
+    }
 
     public void set(
             int iconColorTop, int iconColorBottom, int icon,

@@ -6294,6 +6294,12 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
             videosEnabled = true;
         }
 
+        if (isStickerMode) {
+            // the picked photo is only the source of a new sticker and is never sent to the chat
+            photosEnabled = true;
+            videosEnabled = true;
+        }
+
         if (restrictEphemeralMessageTypes) {
             pollsEnabled = false;
             todoEnabled = false;

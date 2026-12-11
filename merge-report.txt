@@ -1,4 +1,4 @@
-8940cc02812244690477105db46999bfabe77883
+9736b5ddf10dbc8dc61f43aa352f5c9e9415de8b
 .github/workflows/debug.yml
 .github/workflows/pr.yml
 .github/workflows/release.yml
@@ -152,95 +152,38 @@ TMessagesProj/src/main/java/org/telegram/ui/TwoStepVerificationSetupActivity.jav
 TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
 TMessagesProj/src/main/java/org/telegram/ui/web/BotWebViewContainer.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/BackButtonMenuRecent.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/ChatHistoryActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/DatacenterActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/DialogConfig.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellCustom.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellSelectBox.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/AyuFilter.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/CloudSettingsHelper.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/ExtendedHelper.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/menu/forum/CustomForumTabsPopupWrapper.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/parts/MessageTransText.kt
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoXSettingsActivity.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/MessagesPreviewCell.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAccountSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoChatSettingsActivity.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoDebugSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoGeneralSettingsActivity.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoLLMSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoSettingsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/TranslationEntities.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/Translator.kt
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/popupwrapper/ShareTargetPopupWrapper.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/LLMTranslator.kt
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/BottomBuilder.kt
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/InlineBotRulesEditActivity.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/JsonTextSettingsCell.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/MessageDetailsActivity.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/PopupBuilder.kt
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterEditActivity.java
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterPopup.java
 TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/AlertUtil.kt
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/EnvUtil.kt
-TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/TelegramUtil.java
-TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogActivity.java
-TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogCell.java
-TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogDetailActivity.java
-TMessagesProj/src/main/kotlin/com/msngram/NaConfig.kt
-TMessagesProj/src/main/kotlin/com/msngram/helper/AvatarCornersHelper.kt
-TMessagesProj/src/main/kotlin/com/msngram/helper/PhotoViewerHelper.kt
-TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt
-TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt
+TMessagesProj/src/main/res/drawable-v24/ic_launcher_msngram_neon_background.xml
 TMessagesProj/src/main/res/drawable/ic_launcher_msngram_darkgreen_background.xml
 TMessagesProj/src/main/res/drawable/ic_launcher_msngram_round_niello_background.xml
-TMessagesProj/src/main/res/drawable/ic_launcher_nagram_background.xml
-TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_background.xml
-TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_foreground.xml
-TMessagesProj/src/main/res/drawable/ic_launcher_nagram_colorful_background.xml
-TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_background.xml
-TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_foreground.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful_round.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google_round.xml
-TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_round.xml
 TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
-TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml
-TMessagesProj/src/main/res/values-bn-rBD/strings_na.xml
-TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml
-TMessagesProj/src/main/res/values-da-rDK/strings_na.xml
-TMessagesProj/src/main/res/values-de-rDE/strings_na.xml
-TMessagesProj/src/main/res/values-el-rGR/strings_na.xml
 TMessagesProj/src/main/res/values-es-rES/strings_na.xml
 TMessagesProj/src/main/res/values-fa-rIR/strings_na.xml
-TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml
-TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml
-TMessagesProj/src/main/res/values-hi-rIN/strings_na.xml
 TMessagesProj/src/main/res/values-in-rID/strings_na.xml
 TMessagesProj/src/main/res/values-it-rIT/strings_na.xml
 TMessagesProj/src/main/res/values-ja-rJP/strings_na.xml
-TMessagesProj/src/main/res/values-ms-rMY/strings_na.xml
-TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml
-TMessagesProj/src/main/res/values-no-rNO/strings_na.xml
 TMessagesProj/src/main/res/values-pl-rPL/strings_na.xml
 TMessagesProj/src/main/res/values-pt-rBR/strings_na.xml
-TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml
-TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml
 TMessagesProj/src/main/res/values-ru-rRU/strings_na.xml
 TMessagesProj/src/main/res/values-ru-rRU/strings_neko.xml
-TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml
 TMessagesProj/src/main/res/values-tr-rTR/strings_na.xml
 TMessagesProj/src/main/res/values-uk-rUA/strings_na.xml
-TMessagesProj/src/main/res/values-uz-rUZ/strings_na.xml
 TMessagesProj/src/main/res/values-vi-rVN/strings_na.xml
 TMessagesProj/src/main/res/values-zh-rCN/strings_na.xml
 TMessagesProj/src/main/res/values-zh-rTW/strings_na.xml
@@ -249,7 +192,6 @@ TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml
 TMessagesProj/src/main/res/values/strings_na.xml
 TMessagesProj/src/main/res/xml/auth.xml
 TMessagesProj/src/main/res/xml/contacts.xml
-TMessagesProj/src/test/java/tw/nekomimi/nekogram/transtale/source/LLMTranslatorTest.kt
 TMessagesProj_App/build.gradle
 TMessagesProj_AppHockeyApp/build.gradle
 TMessagesProj_AppHuawei/build.gradle
@@ -267,13 +209,9 @@ TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated
 TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt
 TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt
 build.gradle
-buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt
-buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt
-buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt
-buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt
 gradle.properties
 
-CONFLICT (modify/delete): .github/workflows/debug.yml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of .github/workflows/debug.yml left in tree.
+CONFLICT (modify/delete): .github/workflows/debug.yml deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of .github/workflows/debug.yml left in tree.
 Auto-merging .github/workflows/pr.yml
 CONFLICT (content): Merge conflict in .github/workflows/pr.yml
 Auto-merging .github/workflows/release.yml
@@ -292,7 +230,6 @@ CONFLICT (content): Merge conflict in TMessagesProj/src/main/AndroidManifest.xml
 Auto-merging TMessagesProj/src/main/java/androidx/recyclerview/widget/RecyclerView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
-Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
@@ -343,7 +280,7 @@ Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/camera/Camera2Session.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/car/HomeScreen.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/car/HomeScreen.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/java/org/telegram/messenger/pip/source/PipSourcePlaceholder.java left in tree.
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/utils/BitmapsCache.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/messenger/utils/Choreographer60FpsContent.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/messenger/utils/Choreographer60FpsContent.java
@@ -419,8 +356,8 @@ Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateUserCe
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/GroupCreateUserCell.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/HeaderCell.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/LanguageCell.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationLoadingCell.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/java/org/telegram/ui/Cells/LocationPoweredCell.java left in tree.
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatTextCell.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Cells/ManageChatUserCell.java
@@ -576,7 +513,7 @@ Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookSha
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/ui/Components/PhonebookShareAlert.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoFilterView.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PhotoViewerCaptionEnterView.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java left in tree.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/java/org/telegram/ui/Components/PipVideoOverlay.java left in tree.
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/PopupSwipeBackLayout.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/LimitPreviewView.java
@@ -816,7 +753,6 @@ CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/org/telegram/u
 Auto-merging TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/BackButtonMenuRecent.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/BackButtonMenuRecent.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ChatHistoryActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ChatHistoryActivity.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/DatacenterActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/DatacenterActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/DialogConfig.java
@@ -825,135 +761,70 @@ Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/Config
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellCustom.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellSelectBox.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/config/cell/ConfigCellSelectBox.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/AyuFilter.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/AyuFilter.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/CloudSettingsHelper.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/CloudSettingsHelper.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/ExtendedHelper.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/helpers/remote/ExtendedHelper.java left in tree.
-Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/menu/forum/CustomForumTabsPopupWrapper.java
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/menu/forum/CustomForumTabsPopupWrapper.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/parts/MessageTransText.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/parts/MessageTransText.kt left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoSettingsActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoXSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/BaseNekoXSettingsActivity.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/MessagesPreviewCell.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/MessagesPreviewCell.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAccountSettingsActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAccountSettingsActivity.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoChatSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoChatSettingsActivity.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoDebugSettingsActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoDebugSettingsActivity.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoEmojiSettingsActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoGeneralSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoGeneralSettingsActivity.java
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoLLMSettingsActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoLLMSettingsActivity.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoSettingsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoSettingsActivity.java
-CONFLICT (rename/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/CustomElementHandler.java renamed to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java left in tree.
-CONFLICT (rename/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/HTMLTagAttributesHandler.java renamed to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java left in tree.
-CONFLICT (file location): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/TranslationEntities.java added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/TranslationEntities.java.
-CONFLICT (file location): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/YandexTranslator.kt added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt.
-Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt
-CONFLICT (add/add): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/source/YandexTranslator.kt
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/Translator.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/Translator.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/popupwrapper/ShareTargetPopupWrapper.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/popupwrapper/ShareTargetPopupWrapper.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/LLMTranslator.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/source/LLMTranslator.kt left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/CustomElementHandler.java renamed to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/CustomElementHandler.java left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/transtale/html/HTMLTagAttributesHandler.java renamed to TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
+CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/java/tw/nekomimi/nekogram/translate/HTMLTagAttributesHandler.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/BottomBuilder.kt
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/BottomBuilder.kt
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/InlineBotRulesEditActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/InlineBotRulesEditActivity.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/JsonTextSettingsCell.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/JsonTextSettingsCell.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/MessageDetailsActivity.java
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/MessageDetailsActivity.java
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/PopupBuilder.kt
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/PopupBuilder.kt
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterEditActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterEditActivity.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterPopup.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/ui/RegexFilterPopup.java left in tree.
 Auto-merging TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/AlertUtil.kt
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/AlertUtil.kt
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/EnvUtil.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/EnvUtil.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/TelegramUtil.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/TelegramUtil.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogActivity.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogCell.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogCell.java left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogDetailActivity.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/java/xyz/nextalone/nagram/network/NetworkLogDetailActivity.java left in tree.
-Auto-merging TMessagesProj/src/main/kotlin/com/msngram/NaConfig.kt
-CONFLICT (content): Merge conflict in TMessagesProj/src/main/kotlin/com/msngram/NaConfig.kt
-CONFLICT (file location): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/AvatarCornersHelper.kt added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/kotlin/com/msngram/helper/AvatarCornersHelper.kt.
-CONFLICT (file location): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/PhotoViewerHelper.kt added in 364d50b520fd50abce318ae7c41f3c5328f2ec0e inside a directory that was renamed in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, suggesting it should perhaps be moved to TMessagesProj/src/main/kotlin/com/msngram/helper/PhotoViewerHelper.kt.
-CONFLICT (modify/delete): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/Enum.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/helper/MessageHelper.kt left in tree.
-CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_darkgreen_background.xml renamed to TMessagesProj/src/main/res/drawable/ic_launcher_msngram_darkgreen_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
-CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_round_niello_background.xml renamed to TMessagesProj/src/main/res/drawable/ic_launcher_msngram_round_niello_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_background.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_background.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_foreground.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_blue_foreground.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_colorful_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_colorful_background.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_background.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_background.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_foreground.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/drawable/ic_launcher_nagram_google_foreground.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram.xml left in tree.
-CONFLICT (rename involved in collision): rename of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue_round.xml -> TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blockgoogle.xml has content conflicts AND collides with another path; this may result in nested conflict markers.
-CONFLICT (rename involved in collision): rename of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue.xml -> TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blockgoogle_round.xml has content conflicts AND collides with another path; this may result in nested conflict markers.
-Auto-merging TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue.xml
-Auto-merging TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blue_round.xml
-CONFLICT (rename/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_block_round.xml renamed to TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml in 364d50b520fd50abce318ae7c41f3c5328f2ec0e, but deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue.xml left in tree.
-CONFLICT (rename/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_block_round_round.xml renamed to TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml in 364d50b520fd50abce318ae7c41f3c5328f2ec0e, but deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_blurblue_round.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_colorful_round.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_google_round.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_round.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/mipmap-anydpi-v26/ic_launcher_nagram_round.xml left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/nagram_neon_background.xml renamed to TMessagesProj/src/main/res/drawable-v24/ic_launcher_msngram_neon_background.xml in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/drawable-v24/ic_launcher_msngram_neon_background.xml deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/res/drawable-v24/ic_launcher_msngram_neon_background.xml left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_darkgreen_background.xml renamed to TMessagesProj/src/main/res/drawable/ic_launcher_msngram_darkgreen_background.xml in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/drawable/ic_launcher_nagram_round_niello_background.xml renamed to TMessagesProj/src/main/res/drawable/ic_launcher_msngram_round_niello_background.xml in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
 Auto-merging TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/raw/liquid_glass_shader.agsl
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-ar-rSA/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-bn-rBD/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-bn-rBD/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-cs-rCZ/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-da-rDK/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-da-rDK/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-de-rDE/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-de-rDE/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-el-rGR/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-el-rGR/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-es-rES/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-es-rES/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-fa-rIR/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-fa-rIR/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-fi-rFI/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-fr-rFR/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-hi-rIN/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-hi-rIN/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-in-rID/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-in-rID/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-it-rIT/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-it-rIT/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-ja-rJP/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ja-rJP/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ms-rMY/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-ms-rMY/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-nl-rNL/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-no-rNO/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-no-rNO/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-pl-rPL/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-pl-rPL/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-pt-rBR/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-pt-rBR/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-pt-rPT/strings_na.xml left in tree.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-ro-rRO/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-ru-rRU/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ru-rRU/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-ru-rRU/strings_neko.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-ru-rRU/strings_neko.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-sv-rSE/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-tr-rTR/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-tr-rTR/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-uk-rUA/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-uk-rUA/strings_na.xml
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values-uz-rUZ/strings_na.xml deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/main/res/values-uz-rUZ/strings_na.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values-vi-rVN/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-vi-rVN/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-zh-rCN/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-zh-rCN/strings_na.xml
 Auto-merging TMessagesProj/src/main/res/values-zh-rTW/strings_na.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/values-zh-rTW/strings_na.xml
-CONFLICT (rename/delete): TMessagesProj/src/main/res/values/ic_launcher_nagram_block_round_background.xml renamed to TMessagesProj/src/main/res/values/ic_launcher_msngram_block_round_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
-CONFLICT (rename/delete): TMessagesProj/src/main/res/values/ic_launcher_nagram_round_blue_background.xml renamed to TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml in ae27487179e2ae334acb7d01aea9a4e7e1f1476d, but deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.
-CONFLICT (modify/delete): TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml deleted in 364d50b520fd50abce318ae7c41f3c5328f2ec0e and modified in ae27487179e2ae334acb7d01aea9a4e7e1f1476d.  Version ae27487179e2ae334acb7d01aea9a4e7e1f1476d of TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml left in tree.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/values/ic_launcher_nagram_block_round_background.xml renamed to TMessagesProj/src/main/res/values/ic_launcher_msngram_block_round_background.xml in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
+CONFLICT (rename/delete): TMessagesProj/src/main/res/values/ic_launcher_nagram_round_blue_background.xml renamed to TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72, but deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8.
+CONFLICT (modify/delete): TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml deleted in 69b69a94981c038a3fe7e35f795958f1303d2cd8 and modified in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72.  Version 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 of TMessagesProj/src/main/res/values/ic_launcher_msngram_round_blue_background.xml left in tree.
 Auto-merging TMessagesProj/src/main/res/values/ids.xml
 Auto-merging TMessagesProj/src/main/res/values/strings.xml
 Auto-merging TMessagesProj/src/main/res/values/strings_na.xml
@@ -962,28 +833,23 @@ Auto-merging TMessagesProj/src/main/res/xml/auth.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/xml/auth.xml
 Auto-merging TMessagesProj/src/main/res/xml/contacts.xml
 CONFLICT (content): Merge conflict in TMessagesProj/src/main/res/xml/contacts.xml
-CONFLICT (modify/delete): TMessagesProj/src/test/java/tw/nekomimi/nekogram/transtale/source/LLMTranslatorTest.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj/src/test/java/tw/nekomimi/nekogram/transtale/source/LLMTranslatorTest.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_App/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_App/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppHockeyApp/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppHockeyApp/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppHuawei/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppHuawei/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppStandalone/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppStandalone/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/build.gradle deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/build.gradle left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt left in tree.
-CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_App/build.gradle deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_App/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppHockeyApp/build.gradle deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppHockeyApp/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppHuawei/build.gradle deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppHuawei/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppHuawei/src/main/java/org/telegram/messenger/HuaweiLocationProvider.java left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppStandalone/build.gradle deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppStandalone/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppStandalone/src/main/java/org/telegram/messenger/SMSJobsNotification.java left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/build.gradle deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/build.gradle left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/not_linked_classes.txt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_BotInlineMessage.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Chat.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Config.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_InputMedia.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_MessageMedia.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_Update.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/model/generated/TlGen_User.kt left in tree.
+CONFLICT (modify/delete): TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt deleted in 3d1fa05e1b261ccb0bcad2667e49d7ca82d0ca72 and modified in 69b69a94981c038a3fe7e35f795958f1303d2cd8.  Version 69b69a94981c038a3fe7e35f795958f1303d2cd8 of TMessagesProj_AppTests/src/androidTest/kotlin/org/telegram/tgnet/test/generated/Test_All.kt left in tree.
 Auto-merging build.gradle
 CONFLICT (content): Merge conflict in build.gradle
-CONFLICT (modify/delete): buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt left in tree.
-CONFLICT (modify/delete): buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeCodeGen.kt left in tree.
-CONFLICT (modify/delete): buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeJsonParser.kt left in tree.
-CONFLICT (modify/delete): buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt deleted in ae27487179e2ae334acb7d01aea9a4e7e1f1476d and modified in 364d50b520fd50abce318ae7c41f3c5328f2ec0e.  Version 364d50b520fd50abce318ae7c41f3c5328f2ec0e of buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaParamType.kt left in tree.
 Auto-merging gradle.properties
 CONFLICT (content): Merge conflict in gradle.properties

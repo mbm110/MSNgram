@@ -20,6 +20,8 @@
     <string name="ShowRPCError">显示 RPC 错误</string>
     <string name="ShowPremiumStickersAnimation">显示 Premium 贴纸动画</string>
     <string name="AppIconColorful">缤纷</string>
+    <string name="AppIconDarkGreen">深翠</string>
+    <string name="AppIconNeon">霓虹</string>
     <string name="AppIconNiello">黑金</string>
     <string name="AppIconBlue">几何</string>
     <string name="AppIconDarkBlue">几何蓝</string>
