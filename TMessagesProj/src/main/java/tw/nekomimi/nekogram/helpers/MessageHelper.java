@@ -48,6 +48,7 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessageSuggestionParams;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessageChatArguments;
@@ -1496,5 +1497,19 @@ public class MessageHelper extends BaseController {
         SendMessageChatArguments.Builder builder = new SendMessageChatArguments.Builder();
         builder.setQuickReplyShortcut(quickReplyShortcut, quickReplyShortcutId);
         return builder.build();
+    }
+
+    // na: open a wallet address in the TON explorer configured by the server
+    public static void openWalletInExplorer(android.content.Context context, int currentAccount, String address) {
+        if (context == null || android.text.TextUtils.isEmpty(address)) {
+            return;
+        }
+        String baseUrl = MessagesController.getInstance(currentAccount).tonBlockchainExplorerUrl;
+        if (android.text.TextUtils.isEmpty(baseUrl)) {
+            baseUrl = "https://gram.org/";
+        } else if (!baseUrl.endsWith("/")) {
+            baseUrl += "/";
+        }
+        Browser.openUrl(context, baseUrl + "address/" + android.net.Uri.encode(address));
     }
 }
