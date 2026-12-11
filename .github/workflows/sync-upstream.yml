@@ -52,6 +52,8 @@ jobs:
           git config user.name "msngram-sync"
           git config user.email "sync@msngram.local"
           git remote add upstream https://github.com/NextAlone/Nagram.git
+          git fetch -q --depth=1 origin migrate/msngram-full-13.1.1:refs/remotes/origin/msngram-base
+          git cat-file -e "${VALUES_BASE}^{tree}" || { echo "missing values base tree"; exit 1; }
           git fetch --no-tags upstream "refs/tags/${BASE_TAG}:refs/tags/${BASE_TAG}" "refs/tags/${THEIRS_TAG}:refs/tags/${THEIRS_TAG}"
           O=$(git rev-parse HEAD)
           B=$(git rev-parse "refs/tags/${BASE_TAG}")
