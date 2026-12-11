@@ -428,6 +428,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
                 if (viewType == VIEW_TYPE_CHECKRIPPLE) {
                     cell.setDrawCheckRipple(true);
                     cell.setColors(Theme.key_windowBackgroundCheckText, Theme.key_switchTrackBlue, Theme.key_switchTrackBlueChecked, Theme.key_switchTrackBlueThumb, Theme.key_switchTrackBlueThumbChecked);
+                    cell.getCheckBox().setSeparateTrackColorKey(Theme.key_windowBackgroundWhite);
                     cell.setTypeface(AndroidUtilities.bold());
                     cell.setHeight(56);
                 }
@@ -1101,11 +1102,15 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
 
     public void updateReorder(RecyclerView.ViewHolder holder, boolean allowReorder) {
         if (holder == null) return;
+        final int position = holder.getAdapterPosition();
+        if (position == RecyclerView.NO_POSITION) return;
         final int viewType = holder.getItemViewType();
         if (viewType >= UItem.factoryViewTypeStartsWith) {
             UItem.UItemFactory<?> factory = UItem.findFactory(viewType);
             if (factory != null) {
-                factory.attachedView(listView, holder.itemView, getItem(holder.getAdapterPosition()));
+                UItem item = getItem(position);
+                if (item == null) return;
+                factory.attachedView(listView, holder.itemView, item);
             }
         } else {
             switch (viewType) {

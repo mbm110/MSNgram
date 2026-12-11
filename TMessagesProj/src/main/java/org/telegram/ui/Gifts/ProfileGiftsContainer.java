@@ -117,7 +117,7 @@ import java.util.Objects;
 
 import me.vkryl.android.animator.BoolAnimator;
 
-import xyz.nextalone.nagram.NaConfig;
+import tw.nekomimi.nekogram.NekoConfig;
 
 public class ProfileGiftsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1254,7 +1254,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                                     bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("GiftCollectionSharedToManyChats", dids.size(), dids.size()))).hideAfterBottomSheet(false).show();
                                 }
                                 try {
-                                    performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                                    if (!NekoConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                                 } catch (Exception ignored) {}
                             }
                         }
@@ -1706,9 +1706,6 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         } else {
             if (page.list != null && page.list.totalCount > 0) return page.list.totalCount;
         }
-        if (NaConfig.INSTANCE.getDisableGifts().Bool()) {
-            return 0;
-        }
         if (dialogId >= 0) {
             final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(dialogId);
             return userFull != null ? userFull.stargifts_count : 0;
@@ -2053,7 +2050,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     s.delete(MAX_LENGTH, s.length());
                     AndroidUtilities.shakeView(editText);
                     try {
-                        editText.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                        if (!NekoConfig.disableVibration.Bool()) editText.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                     } catch (Exception ignore) {}
                     ignoreTextChange = false;
                 }

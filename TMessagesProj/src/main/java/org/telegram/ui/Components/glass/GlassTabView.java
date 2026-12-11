@@ -16,8 +16,6 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
@@ -516,6 +514,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     @Override
     public float measureTextWidth() {
+        if (textView.getVisibility() != VISIBLE) {
+            return 0;
+        }
         return defaultTextPaint.measureText(textView.getText().toString());
     }
 
@@ -677,22 +678,30 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     }
 
-    public void enableTextFreeMode() {
-        textView.setVisibility(View.GONE);
-        // 调整图标位置到中心
-        ViewGroup.LayoutParams iconParams = imageView.getLayoutParams();
-        if (iconParams instanceof FrameLayout.LayoutParams) {
-            ((FrameLayout.LayoutParams) iconParams).gravity = Gravity.CENTER;
-            ((FrameLayout.LayoutParams) iconParams).topMargin = 0;
-            imageView.setLayoutParams(iconParams);
+    public void setMainTabsCompact(boolean compact) {
+        if (textView.getVisibility() == (compact ? GONE : VISIBLE)) {
+            return;
         }
+
+        textView.setVisibility(compact ? GONE : VISIBLE);
+
+        if (compact) {
+            setContentDescription(textView.getText());
+        } else {
+            setContentDescription(null);
+        }
+
         if (backupImageView != null) {
-            ViewGroup.LayoutParams iconParams2 = backupImageView.getLayoutParams();
-            if (iconParams2 instanceof FrameLayout.LayoutParams) {
-                ((FrameLayout.LayoutParams) iconParams2).gravity = Gravity.CENTER;
-                ((FrameLayout.LayoutParams) iconParams2).topMargin = 0;
-                backupImageView.setLayoutParams(iconParams2);
-            }
+            backupImageView.setLayoutParams(compact ?
+                    LayoutHelper.createFrame(22, 22, Gravity.CENTER) :
+                    LayoutHelper.createFrame(22, 22, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 5, 0, 0));
+        } else {
+            imageView.setLayoutParams(compact ?
+                    LayoutHelper.createFrame(24, 24, Gravity.CENTER) :
+                    LayoutHelper.createFrame(24, 24, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 4, 0, 0));
         }
+
+        requestLayout();
+        invalidate();
     }
 }

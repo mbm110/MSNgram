@@ -1,5 +1,7 @@
 package tw.nekomimi.nekogram.settings;
 
+import static org.telegram.messenger.LocaleController.getString;
+
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.Context;
@@ -32,7 +34,6 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BackDrawable;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.CreationTextCell;
-import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Components.BulletinFactory;
@@ -51,6 +52,8 @@ import java.util.Objects;
 
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
+import tw.nekomimi.nekogram.ui.cells.EmojiSetCell;
+import tw.nekomimi.nekogram.ui.cells.HeaderCell;
 
 public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implements EmojiHelper.EmojiPackLoadListener, EmojiHelper.EmojiPacksLoadedListener, ChatAttachAlertDocumentLayout.DocumentSelectActivityDelegate {
 
@@ -187,7 +190,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
 
     @Override
     protected String getActionBarTitle() {
-        return LocaleController.getString("EmojiSets", R.string.EmojiSets);
+        return getString(R.string.EmojiSets);
     }
 
     @Override
@@ -236,7 +239,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
     }
 
     @Override
-    public void didSelectFiles(ArrayList<String> files, String caption, ArrayList<TLRPC.MessageEntity> captionEntities, ArrayList<MessageObject> fmessages, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia, long payStars) {
+    public void didSelectFiles(ArrayList<String> files, String caption, ArrayList<TLRPC.MessageEntity> captionEntities, ArrayList<MessageObject> fMessages, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia, long payStars) {
         ArrayList<File> filesToUpload = new ArrayList<>();
         for (String file : files) {
             File f = new File(file);
@@ -401,7 +404,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
     @Override
     public boolean onBackPressed(boolean invoked) {
         if (listAdapter.hasSelected()) {
-            if (invoked) listAdapter.clearSelected();
+            listAdapter.clearSelected();
             return false;
         }
         return super.onBackPressed(invoked);
@@ -415,7 +418,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
         }
 
         @Override
-        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean partial, boolean divider) {
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, boolean partial) {
             switch (holder.getItemViewType()) {
                 case TYPE_CHECK: {
                     TextCheckCell textCheckCell = (TextCheckCell) holder.itemView;
@@ -423,7 +426,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                         if (partial) {
                             textCheckCell.setChecked(NekoConfig.useSystemEmoji.Bool());
                         } else {
-                            textCheckCell.setTextAndCheck(LocaleController.getString(R.string.EmojiUseDefault), NekoConfig.useSystemEmoji.Bool(), divider);
+                            textCheckCell.setTextAndCheck(getString(R.string.EmojiUseDefault), NekoConfig.useSystemEmoji.Bool(), false);
                         }
                     }
                     break;
@@ -431,11 +434,11 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                 case TYPE_HEADER: {
                     HeaderCell headerViewHolder = (HeaderCell) holder.itemView;
                     if (position == emojiPackRow) {
-                        headerViewHolder.setText(LocaleController.getString("EmojiSets", R.string.EmojiSets));
+                        headerViewHolder.setText(getString(R.string.EmojiSets));
                     } else if (position == generalRow) {
-                        headerViewHolder.setText(LocaleController.getString("General", R.string.General));
+                        headerViewHolder.setText(getString(R.string.General));
                     } else if (position == useCustomEmojiRow) {
-                        headerViewHolder.setText(LocaleController.getString("MyEmojiSets", R.string.MyEmojiSets));
+                        headerViewHolder.setText(getString(R.string.MyEmojiSets));
                     }
                     break;
                 }
@@ -443,10 +446,10 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
                     if (position == emojiPack2Row) {
                         cell.setBackground(Theme.getThemedDrawable(mContext, R.drawable.greydivider_bottom, Theme.key_windowBackgroundGrayShadow));
-                        cell.setText(LocaleController.getString("EmojiSetHint", R.string.EmojiSetHint));
+                        cell.setText(getString(R.string.EmojiSetHint));
                     } else if (position == useSystemEmoji2Row) {
                         cell.setBackground(Theme.getThemedDrawable(mContext, R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
-                        cell.setText(LocaleController.getString("CustomEmojiSetHint", R.string.CustomEmojiSetHint));
+                        cell.setText(getString(R.string.CustomEmojiSetHint));
                     }
                     break;
                 }
@@ -461,7 +464,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                     emojiPackSetCell.setSelected(selectedItems.get(position, false), partial);
                     if (emojiPackInfo != null) {
                         emojiPackSetCell.setChecked(!hasSelected() && emojiPackInfo.getPackId().equals(EmojiHelper.getInstance().getSelectedEmojiPackId()) && !NekoConfig.useSystemEmoji.Bool(), partial);
-                        emojiPackSetCell.setData(emojiPackInfo, partial, divider);
+                        emojiPackSetCell.setData(emojiPackInfo, partial, position != emojiPacksEndRow - 1);
                     }
                     break;
                 }
@@ -473,7 +476,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                         drawable1.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_switchTrackChecked), PorterDuff.Mode.MULTIPLY));
                         drawable2.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_checkboxCheck), PorterDuff.Mode.MULTIPLY));
                         CombinedDrawable combinedDrawable = new CombinedDrawable(drawable1, drawable2);
-                        creationTextCell.setTextAndIcon(LocaleController.getString("AddEmojiSet", R.string.AddEmojiSet), combinedDrawable, divider);
+                        creationTextCell.setTextAndIcon(getString(R.string.AddEmojiSet), combinedDrawable, false);
                     }
                     break;
                 }
@@ -570,12 +573,12 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                         uriList.add(FileProvider.getUriForFile(mContext, ApplicationLoader.getApplicationId() + ".provider", new File(packTmp.getFileLocation())));
                     }
                     intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uriList);
-                    mContext.startActivity(Intent.createChooser(intent, LocaleController.getString("ShareFile", R.string.ShareFile)));
+                    mContext.startActivity(Intent.createChooser(intent, getString(R.string.ShareFile)));
                 } else {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                    builder.setTitle(LocaleController.formatString("DeleteStickerSetsAlertTitle", R.string.DeleteStickerSetsAlertTitle, LocaleController.formatString("DeleteEmojiSets", R.string.DeleteEmojiSets, count)));
-                    builder.setMessage(LocaleController.getString("DeleteEmojiSetsMessage", R.string.DeleteEmojiSetsMessage));
-                    builder.setPositiveButton(LocaleController.getString("Delete", R.string.Delete), (dialog, which1) -> {
+                    builder.setTitle(LocaleController.formatString(R.string.DeleteStickerSetsAlertTitle, LocaleController.formatString(R.string.DeleteEmojiSets, count)));
+                    builder.setMessage(getString(R.string.DeleteEmojiSetsMessage));
+                    builder.setPositiveButton(getString(R.string.Delete), (dialog, which1) -> {
                         AlertDialog progressDialog = new AlertDialog(getParentActivity(), 3);
                         Utilities.globalQueue.postRunnable(() -> {
                             for (int i = 0, size = stickerSetList.size(); i < size; i++) {
@@ -591,7 +594,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                         progressDialog.setCanCancel(false);
                         progressDialog.showDelayed(300);
                     });
-                    builder.setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null);
+                    builder.setNegativeButton(getString(R.string.Cancel), null);
                     AlertDialog dialog = builder.create();
                     showDialog(dialog);
                     dialog.redPositive();
@@ -604,7 +607,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                     intent.setType("font/ttf");
                     Uri uri = FileProvider.getUriForFile(mContext, ApplicationLoader.getApplicationId() + ".provider", new File(pack.getFileLocation()));
                     intent.putExtra(Intent.EXTRA_STREAM, uri);
-                    mContext.startActivity(Intent.createChooser(intent, LocaleController.getString("ShareFile", R.string.ShareFile)));
+                    mContext.startActivity(Intent.createChooser(intent, getString(R.string.ShareFile)));
                     clearSelected();
                 } else {
                     EmojiHelper.getInstance().cancelableDelete(NekoEmojiSettingsActivity.this, pack, new EmojiHelper.OnBulletinAction() {

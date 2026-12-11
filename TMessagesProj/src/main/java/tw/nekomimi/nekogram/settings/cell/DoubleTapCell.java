@@ -29,8 +29,8 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.Easings;
 import org.telegram.ui.Components.LayoutHelper;
 
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.helper.DoubleTap;
+import com.msngram.NaConfig;
+import com.msngram.helper.DoubleTap;
 
 public class DoubleTapCell extends LinearLayout {
 
@@ -187,6 +187,10 @@ public class DoubleTapCell extends LinearLayout {
                 return R.drawable.msg_repeat;
             case DoubleTap.DOUBLE_TAP_ACTION_EDIT:
                 return R.drawable.msg_edit;
+            case DoubleTap.DOUBLE_TAP_ACTION_DELETE:
+                return R.drawable.msg_delete;
+            case DoubleTap.DOUBLE_TAP_ACTION_TRANSLATE_LLM:
+                return R.drawable.msg_translate;
             case DoubleTap.DOUBLE_TAP_ACTION_NONE:
             default:
                 return R.drawable.msg_block2;
@@ -276,8 +280,8 @@ public class DoubleTapCell extends LinearLayout {
                     @Override
                     public void onAnimationEnd(Animator animation) {
                         actionIcon[bubbleIndex] = getActionIcon(bubbleIndex == 0
-                                ? NaConfig.INSTANCE.getDoubleTapActionIncoming().Int()
-                                : NaConfig.INSTANCE.getDoubleTapActionOutgoing().Int());
+                                ? NaConfig.INSTANCE.getDoubleTapAction().Int()
+                                : NaConfig.INSTANCE.getDoubleTapActionOut().Int());
                         ValueAnimator popIn = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
                         popIn.setInterpolator(Easings.easeInOutQuad);
                         popIn.addUpdateListener(anim -> {
@@ -328,8 +332,8 @@ public class DoubleTapCell extends LinearLayout {
                 }
                 iconChangingProgress[bubbleIndex] = 1.0f;
                 actionIcon[bubbleIndex] = getActionIcon(bubbleIndex == 0
-                        ? NaConfig.INSTANCE.getDoubleTapActionIncoming().Int()
-                        : NaConfig.INSTANCE.getDoubleTapActionOutgoing().Int());
+                        ? NaConfig.INSTANCE.getDoubleTapAction().Int()
+                        : NaConfig.INSTANCE.getDoubleTapActionOut().Int());
                 invalidate();
             }
         }

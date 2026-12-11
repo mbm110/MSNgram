@@ -109,7 +109,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import xyz.nextalone.nagram.NaConfig;
+import com.msngram.NaConfig;
 
 @SuppressLint("NewApi")
 @OptIn(markerClass = UnstableApi.class)
@@ -233,15 +233,11 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     }
 
     private int getPlayerExtensionRendererMode() {
-        switch (NaConfig.INSTANCE.getPlayerDecoder().Int()) {
-            case 0:
-                return DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER;
-            case 1:
-                return DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF;
-            case 2:
-            default:
-                return DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON;
-        }
+        return switch (NaConfig.INSTANCE.getPlayerDecoder().Int()) {
+            case 0 -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF;
+            case 1 -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON;
+            default -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER;
+        };
     }
 
     private void ensurePlayerCreated() {
@@ -269,7 +265,6 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
                 factory = new DefaultRenderersFactory(ApplicationLoader.applicationContext);
             }
             factory.setExtensionRendererMode(getPlayerExtensionRendererMode());
-            // factory.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER);
             ExoPlayer.Builder builder = new ExoPlayer.Builder(ApplicationLoader.applicationContext).setRenderersFactory(factory)
                     .setTrackSelector(trackSelector)
                     .setLoadControl(loadControl);
@@ -986,9 +981,10 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     }
 
     public static VideoUri getQualityForPlayer(ArrayList<Quality> qualities) {
-        final Quality preferred = getDefaultSavedQuality(qualities);
-        if (preferred != null) return preferred.getDownloadUri();
-
+        final Quality defaultQuality = getDefaultSavedQuality(qualities);
+        if (defaultQuality != null) {
+            return defaultQuality.getDownloadUri();
+        }
         for (final Quality q : qualities) {
             for (final VideoUri v : q.uris) {
                 if (v.original && v.isCached())

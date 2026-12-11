@@ -1,45 +1,26 @@
 package tw.nekomimi.nekogram.helpers;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.SparseArray;
-
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BaseController;
-import org.telegram.messenger.ChatObject;
-import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.browser.Browser;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog;
-import org.telegram.ui.ActionBar.BaseFragment;
-import org.telegram.ui.ChatActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TopicsFragment;
-
-import java.util.HashMap;
-import java.util.Locale;
 
 public class UserHelper extends BaseController {
 
-    private static final SparseArray<UserHelper> Instance = new SparseArray<>();
+    private static final UserHelper[] Instance = new UserHelper[UserConfig.MAX_ACCOUNT_COUNT];
 
     public UserHelper(int num) {
         super(num);
     }
 
     public static UserHelper getInstance(int num) {
-        UserHelper localInstance = Instance.get(num);
+        UserHelper localInstance = Instance[num];
         if (localInstance == null) {
             synchronized (UserHelper.class) {
-                localInstance = Instance.get(num);
+                localInstance = Instance[num];
                 if (localInstance == null) {
-                    Instance.put(num, localInstance = new UserHelper(num));
+                    Instance[num] = localInstance = new UserHelper(num);
                 }
             }
         }

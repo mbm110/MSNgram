@@ -114,6 +114,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import tw.nekomimi.nekogram.NekoConfig;
+
 public class StoryPrivacyBottomSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
     private ViewPagerFixed viewPager;
@@ -359,7 +361,7 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
 //                            AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
 //                            BotWebViewVibrationEffect.APP_ERROR.vibrate();
                             try {
-                                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                                if (!NekoConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                             } catch (Throwable ignore) {}
                             new AlertDialog.Builder(getContext(), resourcesProvider)
                                 .setTitle(getString(R.string.GroupTooLarge))
@@ -759,13 +761,13 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
             if (!nonContactsUsers.isEmpty()) {
                 if (groupUsers.isEmpty()) {
                     new AlertDialog.Builder(getContext(), resourcesProvider)
-                        .setMessage("All group members are not in your contact list.")
-                        .setNegativeButton("Cancel", null)
+                        .setMessage(getString(R.string.StoryPrivacyGroupNoContacts))
+                        .setNegativeButton(getString(R.string.Cancel), null)
                         .show();
                 } else {
                     new AlertDialog.Builder(getContext(), resourcesProvider)
-                        .setMessage(nonContactsUsers.size() + " members are not in your contact list")
-                        .setPositiveButton("Add " + groupUsers.size() + " contacts", (di, a) -> {
+                        .setMessage(LocaleController.formatPluralString("StoryPrivacyGroupNonContacts", nonContactsUsers.size()))
+                        .setPositiveButton(LocaleController.formatPluralString("StoryPrivacyGroupAddContacts", groupUsers.size()), (di, a) -> {
                             selectedUsersByGroup.put(id, groupUsers);
                             for (long userId : groupUsers) {
                                 changelog.put(userId, true);
@@ -776,7 +778,7 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
                             di.dismiss();
                             searchField.scrollToBottom();
                         })
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(getString(R.string.Cancel), null)
                         .show();
                 }
             } else {

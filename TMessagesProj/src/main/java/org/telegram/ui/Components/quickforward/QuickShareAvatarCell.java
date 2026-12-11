@@ -27,6 +27,9 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.AvatarDrawable;
 
+import tw.nekomimi.nekogram.ui.icons.IconsResources;
+import com.msngram.NaConfig;
+
 class QuickShareAvatarCell implements ValueAnimator.AnimatorUpdateListener {
     private static final long DURATION = 180L;
 
@@ -125,6 +128,11 @@ class QuickShareAvatarCell implements ValueAnimator.AnimatorUpdateListener {
         }
         if (blurredAvatarDrawable != null) {
             blurredAvatarDrawable.recycle();
+        }
+        if (NaConfig.INSTANCE.getIconReplacements().Int() == IconsResources.ICON_REPLACE_SOLAR) {
+            if (imageReceiver != null) {
+                imageReceiver.onDetachedFromWindow();
+            }
         }
     }
 

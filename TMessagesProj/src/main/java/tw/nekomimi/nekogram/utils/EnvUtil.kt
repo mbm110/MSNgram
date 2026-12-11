@@ -29,8 +29,8 @@ object EnvUtil {
     val availableDirectories
         get() = LinkedList<File>().apply {
 
-            add(File(ApplicationLoader.getDataDirFixed(), "files/media"))
-            add(File(ApplicationLoader.getDataDirFixed(), "cache/media"))
+            add(File(ApplicationLoader.getFilesDirFixed(), "files/media"))
+            add(File(ApplicationLoader.getFilesDirFixed(), "cache/media"))
 
             rootDirectories.forEach {
 

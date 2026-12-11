@@ -209,8 +209,13 @@ public class LinkManager {
         if ("oauth".equalsIgnoreCase(first))
             return handleOAuth(uri, uri.getQueryParameter("token"));
 
-        if ("settings".equalsIgnoreCase(first))
+        if ("settings".equalsIgnoreCase(first)) {
+            final String url = uri.toString();
+            if (url.contains("?enablelogs") || url.contains("?sendlogs") || url.contains("?disablelogs")) {
+                return false;
+            }
             return handleSettings(segments.subList(1, segments.size()));
+        }
 
         if ("chats".equalsIgnoreCase(first)) {
             if ("search".equalsIgnoreCase(second)) {
@@ -802,7 +807,7 @@ public class LinkManager {
                 }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin));
                 return true;
             }
-            if (!TextUtils.isEmpty(third) && "passkey".equalsIgnoreCase(second)) {
+            if (!TextUtils.isEmpty(third) && "passkey".equalsIgnoreCase(second) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 init();
                 setRequestId(getConnectionsManager().sendRequestTyped(new TL_account.getPasskeys(), AndroidUtilities::runOnUIThread, (passkeys, error) -> {
                     done();
@@ -1618,7 +1623,7 @@ public class LinkManager {
 
     private boolean canOpenTonConnectTransaction() {
         return !tonConnectCancelled && !activity.isFinishing() && !activity.isDestroyed()
-                && LaunchActivity.isResumed() && !SharedConfig.appLocked
+                && LaunchActivity.isResumed && !SharedConfig.appLocked
                 && !SharedConfig.isWaitingForPasscodeEnter
                 && UserConfig.selectedAccount == currentAccount;
     }

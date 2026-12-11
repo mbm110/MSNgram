@@ -4,7 +4,6 @@ import static org.telegram.messenger.LocaleController.getString;
 
 import android.Manifest;
 import android.content.ActivityNotFoundException;
-import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -219,7 +218,6 @@ public class QrShareActivity extends BaseFragment {
         if (uri != null) {
             intent.setType("image/*");
             intent.putExtra(Intent.EXTRA_STREAM, uri);
-            intent.setClipData(ClipData.newRawUri(null, uri));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         } else if (!TextUtils.isEmpty(link)) {
             // no image (not laid out yet): the link as text

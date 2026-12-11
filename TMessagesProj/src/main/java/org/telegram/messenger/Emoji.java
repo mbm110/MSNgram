@@ -48,7 +48,6 @@ import java.util.Objects;
 
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
-import xyz.nextalone.nagram.NaConfig;
 
 public class Emoji {
 
@@ -149,7 +148,7 @@ public class Emoji {
             }
             loadingEmoji[page][page2] = true;
             Utilities.globalQueue.postRunnable(() -> {
-                Bitmap bitmap;
+                Bitmap bitmap = null;
                 if (NekoConfig.useSystemEmoji.Bool() || isSelectedEmojiPack) {
                     int emojiSize = 66;
                     bitmap = Bitmap.createBitmap(emojiSize, emojiSize, Bitmap.Config.ARGB_8888);
@@ -163,13 +162,12 @@ public class Emoji {
                             emojiSize
                     );
                 } else {
-                    bitmap = null;
-                    try {
-                        final EmojiPack emojiPack = EmojiPack.getInstance();
-                        bitmap = emojiPack.getEmoji(page, page2);
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
+                try {
+                    final EmojiPack emojiPack = EmojiPack.getInstance();
+                    bitmap = emojiPack.getEmoji(page, page2);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
                 }
                 if (bitmap != null) {
                     emojiBmp[page][page2] = bitmap;
@@ -648,9 +646,10 @@ public class Emoji {
         } else {
             s = Spannable.Factory.getInstance().newSpannable(cs);
         }
+        boolean replacedAppleLogo = EmojiHelper.replaceAppleLogo(s, fontMetrics);
         ArrayList<EmojiSpanRange> emojis = parseEmojis(s, emojiOnly);
         if (emojis.isEmpty()) {
-            return cs;
+            return replacedAppleLogo ? s : cs;
         }
 
         AnimatedEmojiSpan[] animatedEmojiSpans = s.getSpans(0, s.length(), AnimatedEmojiSpan.class);
@@ -697,10 +696,8 @@ public class Emoji {
             } catch (Exception e) {
                 FileLog.e(e);
             }
-            if (!NaConfig.INSTANCE.getDisableEmojiDrawLimit().Bool()) {
-                if ((Build.VERSION.SDK_INT < 23 || Build.VERSION.SDK_INT >= 29)/* && !BuildVars.DEBUG_PRIVATE_VERSION*/ && (i + 1) >= limitCount) {
-                    break;
-                }
+            if ((Build.VERSION.SDK_INT < 23 || Build.VERSION.SDK_INT >= 29)/* && !BuildVars.DEBUG_PRIVATE_VERSION*/ && (i + 1) >= limitCount) {
+                break;
             }
         }
         return s;
@@ -715,14 +712,12 @@ public class Emoji {
     }
 
     public static CharSequence replaceWithRestrictedEmoji(CharSequence cs, Paint.FontMetricsInt fontMetrics, int cacheType, Runnable update) {
-        if (NekoConfig.useSystemEmoji.Bool() || cs == null || cs.length() == 0) {
+        if (cs == null || cs.length() == 0) {
             return cs;
         }
-
-        final int currentAccount = UserConfig.selectedAccount;
-        TLRPC.InputStickerSet inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
-        inputStickerSet.short_name = "RestrictedEmoji";
-        TLRPC.TL_messages_stickerSet set = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, true, update == null ? null : s -> update.run());
+        if (NekoConfig.useSystemEmoji.Bool() && !EmojiHelper.containsAppleLogo(cs)) {
+            return cs;
+        }
 
         Spannable s;
         if (cs instanceof Spannable) {
@@ -730,9 +725,17 @@ public class Emoji {
         } else {
             s = Spannable.Factory.getInstance().newSpannable(cs.toString());
         }
+        boolean replacedAppleLogo = EmojiHelper.replaceAppleLogo(s, fontMetrics);
+        if (NekoConfig.useSystemEmoji.Bool()) {
+            return replacedAppleLogo ? s : cs;
+        }
+        final int currentAccount = UserConfig.selectedAccount;
+        TLRPC.InputStickerSet inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
+        inputStickerSet.short_name = "RestrictedEmoji";
+        TLRPC.TL_messages_stickerSet set = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, true, update == null ? null : s1 -> update.run());
         ArrayList<EmojiSpanRange> emojis = parseEmojis(s, null);
         if (emojis.isEmpty()) {
-            return cs;
+            return replacedAppleLogo ? s : cs;
         }
 
         AnimatedEmojiSpan[] animatedEmojiSpans = s.getSpans(0, s.length(), AnimatedEmojiSpan.class);

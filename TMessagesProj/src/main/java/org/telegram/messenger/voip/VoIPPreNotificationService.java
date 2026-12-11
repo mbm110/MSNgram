@@ -134,7 +134,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
 
 //    public static VoIPPreNotificationService instance;
 
-    private static Notification makeNotification(Context context, int account, long user_id, long call_id, boolean video, boolean callStyle) {
+    private static Notification makeNotification(Context context, int account, long user_id, long call_id, boolean video) {
         if (Build.VERSION.SDK_INT < 33) return null;
 
         final TLRPC.User user = MessagesController.getInstance(account).getUser(user_id);
@@ -265,19 +265,12 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
             //java.lang.IllegalArgumentException: person must have a non-empty a name
             personName = "___";
         }
-        if (callStyle) {
-            Person person = new Person.Builder()
-                    .setName(personName)
-                    .setIcon(Icon.createWithAdaptiveBitmap(avatar)).build();
-            Notification.CallStyle notificationStyle = Notification.CallStyle.forIncomingCall(person, endPendingIntent, answerPendingIntent);
+        Person person = new Person.Builder()
+                .setName(personName)
+                .setIcon(Icon.createWithAdaptiveBitmap(avatar)).build();
+        Notification.CallStyle notificationStyle = Notification.CallStyle.forIncomingCall(person, endPendingIntent, answerPendingIntent);
 
-            builder.setStyle(notificationStyle);
-        } else {
-            builder.setContentText(personName);
-            builder.setLargeIcon(avatar);
-            builder.addAction(R.drawable.ic_call_end_white_24dp, endTitle, endPendingIntent);
-            builder.addAction(R.drawable.call, answerTitle, answerPendingIntent);
-        }
+        builder.setStyle(notificationStyle);
         return builder.build();
     }
 
@@ -428,13 +421,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
             pendingCall = call;
 
             final NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-            try {
-                nm.notify(VoIPService.ID_INCOMING_CALL_PRENOTIFICATION, makeNotification(context, account, user_id, call.id, video, true));
-            } catch (IllegalArgumentException e) {
-                // the system drops fullScreenIntent when the app is not allowed to use it and then rejects CallStyle
-                FileLog.e(e);
-                nm.notify(VoIPService.ID_INCOMING_CALL_PRENOTIFICATION, makeNotification(context, account, user_id, call.id, video, false));
-            }
+            nm.notify(VoIPService.ID_INCOMING_CALL_PRENOTIFICATION, makeNotification(context, account, user_id, call.id, video));
             startRinging(context, account, user_id);
         });
     }

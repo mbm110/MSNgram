@@ -1,80 +1,65 @@
 package tw.nekomimi.nekogram.parts
 
 import android.content.Context
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import tw.nekomimi.nekogram.transtale.TranslateDb
-import tw.nekomimi.nekogram.transtale.Translator
-import tw.nekomimi.nekogram.transtale.code2Locale
+import kotlinx.coroutines.withContext
+import tw.nekomimi.nekogram.NekoConfig
+import tw.nekomimi.nekogram.helpers.MessageHelper
+import tw.nekomimi.nekogram.translate.Translator
+import tw.nekomimi.nekogram.translate.code2Locale
 import tw.nekomimi.nekogram.utils.AlertUtil
-import tw.nekomimi.nekogram.utils.UIUtil
 import tw.nekomimi.nekogram.utils.uDismiss
+import com.msngram.NaConfig
 import java.util.concurrent.atomic.AtomicBoolean
 
-fun startTrans(ctx: Context, text: String) {
+@JvmOverloads
+fun startTrans(
+    ctx: Context,
+    text: String,
+    toLang: String = NekoConfig.translateToLang.String(),
+    provider: Int = 0
+) {
 
     val dialog = AlertUtil.showProgress(ctx)
-
     val canceled = AtomicBoolean(false)
-
-    dialog.setOnCancelListener {
-
-        canceled.set(true)
-
-    }
+    val finalToLang = toLang.code2Locale
+    val finalProvider = provider.takeIf { it != 0 } ?: NekoConfig.translationProvider.Int()
+    val appendOriginal = MessageHelper.shouldKeepOriginalForManualTranslation(NaConfig.translatorMode.Int())
+    val job = Job()
 
     dialog.show()
-
-    fun update(message: String) {
-
-        UIUtil.runOnUIThread(Runnable { dialog.setMessage(message) })
-
+    dialog.setOnCancelListener {
+        canceled.set(true)
+        job.cancel()
     }
 
-    GlobalScope.launch(Dispatchers.IO) {
-
-        val target = TranslateDb.currentTarget()
-
-        if (target.contains(text)) {
-
-            dialog.uDismiss()
-
-            AlertUtil.showCopyAlert(ctx, target.query(text) ?: "")
-
-            return@launch
-
-        }
-
+    val scope = CoroutineScope(Dispatchers.IO + job)
+    scope.launch {
         runCatching {
-
-            val result = Translator.translate(target.code.code2Locale, text)
-
+            val result = Translator.translate(finalToLang, text, finalProvider)
             if (!canceled.get()) {
-
-                dialog.uDismiss()
-
-                AlertUtil.showCopyAlert(ctx, result)
-
-            }
-
-        }.onFailure {
-
-            dialog.uDismiss()
-
-            if (!canceled.get()) {
-
-                AlertUtil.showTransFailedDialog(ctx, it is UnsupportedOperationException, it.message
-                        ?: it.javaClass.simpleName) {
-
-                    startTrans(ctx, text)
-
+                withContext(Dispatchers.Main) {
+                    dialog.uDismiss()
+                    val finalText = MessageHelper.buildTranslatedDisplayText(text, result, appendOriginal)
+                    AlertUtil.showCopyAlert(ctx, finalText)
                 }
-
             }
-
+        }.onFailure { e ->
+            scope.cancel()
+            withContext(Dispatchers.Main) {
+                dialog.uDismiss()
+                if (!canceled.get()) {
+                    AlertUtil.showTransFailedDialog(
+                        ctx, e is UnsupportedOperationException, e.message ?: e.javaClass.simpleName
+                    ) {
+                        startTrans(ctx, text, toLang, finalProvider)
+                    }
+                }
+            }
         }
-
     }
-
 }

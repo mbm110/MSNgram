@@ -29,7 +29,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.function.Function;
+
+import com.radolyn.ayugram.utils.AyuFileLocation;
 
 public class FileLoader extends BaseController {
 
@@ -224,30 +225,20 @@ public class FileLoader extends BaseController {
     private String forceLoadingFile;
 
     private static SparseArray<File> mediaDirs = null;
-
-    public static Function<Integer, FileLoaderDelegate> delegateFactory;
     private FileLoaderDelegate delegate = null;
-
-    private FileLoaderDelegate getDelegate() {
-        if (delegate != null) return delegate;
-        if (delegateFactory != null) {
-            delegate = delegateFactory.apply(currentAccount);
-        }
-        return delegate;
-    }
 
     private int lastReferenceId;
     private final ConcurrentHashMap<Integer, Object> parentObjectReferences = new ConcurrentHashMap<>();
 
-    private static SparseArray<FileLoader> Instance = new SparseArray<>();
+    private static final FileLoader[] Instance = new FileLoader[UserConfig.MAX_ACCOUNT_COUNT];
 
     public static FileLoader getInstance(int num) {
-        FileLoader localInstance = Instance.get(num);
+        FileLoader localInstance = Instance[num];
         if (localInstance == null) {
             synchronized (FileLoader.class) {
-                localInstance = Instance.get(num);
+                localInstance = Instance[num];
                 if (localInstance == null) {
-                    Instance.put(num, localInstance = new FileLoader(num));
+                    Instance[num] = localInstance = new FileLoader(num);
                 }
             }
         }
@@ -434,7 +425,7 @@ public class FileLoader extends BaseController {
                 }
             }
             FileUploadOperation operation = new FileUploadOperation(currentAccount, location, encrypted, esimated, type);
-            if (getDelegate() != null && estimatedSize != 0) {
+            if (delegate != null && estimatedSize != 0) {
                 delegate.fileUploadProgressChanged(operation, location, 0, estimatedSize, encrypted);
             }
             if (encrypted) {
@@ -473,7 +464,7 @@ public class FileLoader extends BaseController {
                                 }
                             }
                         }
-                        if (getDelegate() != null) {
+                        if (delegate != null) {
                             delegate.fileDidUploaded(location, inputFile, inputEncryptedFile, key, iv, operation.getTotalFileSize());
                         }
                     });
@@ -487,7 +478,7 @@ public class FileLoader extends BaseController {
                         } else {
                             uploadOperationPaths.remove(location);
                         }
-                        if (getDelegate() != null) {
+                        if (delegate != null) {
                             delegate.fileDidFailedUpload(location, encrypted);
                         }
                         if (small) {
@@ -514,7 +505,7 @@ public class FileLoader extends BaseController {
 
                 @Override
                 public void didChangedUploadProgress(FileUploadOperation operation, long uploadedSize, long totalSize) {
-                    if (getDelegate() != null) {
+                    if (delegate != null) {
                         delegate.fileUploadProgressChanged(operation, location, uploadedSize, totalSize, encrypted);
                     }
                 }
@@ -901,12 +892,8 @@ public class FileLoader extends BaseController {
             operation = new FileLoadOperation(document, parentObject);
             if (MessageObject.isVoiceDocument(document)) {
                 type = MEDIA_DIR_AUDIO;
-            } else if (MessageObject.isVideoDocument(document) || MessageObject.isGifDocument(document)) {
+            } else if (MessageObject.isVideoDocument(document)) {
                 type = MEDIA_DIR_VIDEO;
-                documentId = document.id;
-                dcId = document.dc_id;
-            } else if (MessageObject.isStickerDocument(document)) {
-                type = MEDIA_DIR_CACHE;
                 documentId = document.id;
                 dcId = document.dc_id;
             } else {
@@ -980,7 +967,7 @@ public class FileLoader extends BaseController {
                         }
                     } else if (!TextUtils.isEmpty(getDocumentFileName(document)) && canSaveAsFile(parentObject)) {
                         storeFileName = getDocumentFileName(document);
-                        File newDir = getDirectory(MEDIA_DIR_DOCUMENT);
+                        File newDir = getDirectory(MEDIA_DIR_FILES);
                         if (newDir != null) {
                             storeDir = newDir;
                             saveCustomPath = true;
@@ -1034,7 +1021,7 @@ public class FileLoader extends BaseController {
 
                 if (!operation.isPreloadVideoOperation()) {
                     loadOperationPathsUI.remove(fileName);
-                    if (getDelegate() != null) {
+                    if (delegate != null) {
                         delegate.fileDidLoaded(fileName, finalFile, parentObject, finalType);
                     }
                 }
@@ -1046,7 +1033,7 @@ public class FileLoader extends BaseController {
             public void didFailedLoadingFile(FileLoadOperation operation, int reason) {
                 loadOperationPathsUI.remove(fileName);
                 checkDownloadQueue(operation, operation.getQueue());
-                if (getDelegate() != null) {
+                if (delegate != null) {
                     delegate.fileDidFailedLoad(fileName, reason);
                 }
 
@@ -1059,7 +1046,7 @@ public class FileLoader extends BaseController {
 
             @Override
             public void didChangedLoadProgress(FileLoadOperation operation, long uploadedSize, long totalSize) {
-                if (getDelegate() != null) {
+                if (delegate != null) {
                     delegate.fileLoadProgressChanged(operation, fileName, uploadedSize, totalSize);
                 }
             }
@@ -1119,9 +1106,9 @@ public class FileLoader extends BaseController {
         if (metadata != null) {
             int flag;
             long dialogId = metadata.dialogId;
-            if (getMessagesController().isPeerNoForwardsWithOverride(dialogId) || DialogObject.isEncryptedDialog(dialogId)) {
+            /*if (getMessagesController().isPeerNoForwards(dialogId) || DialogObject.isEncryptedDialog(dialogId)) {
                 return false;
-            }
+            }*/
             if (parentObject instanceof MessageObject) {
                 messageObject = (MessageObject) parentObject;
                 if (messageObject.isRoundVideo() || messageObject.isVoice() || messageObject.isAnyKindOfSticker() || messageObject.messageOwner.noforwards) {
@@ -1237,6 +1224,10 @@ public class FileLoader extends BaseController {
         }, delay);
     }
 
+    public void setDelegate(FileLoaderDelegate fileLoaderDelegate) {
+        delegate = fileLoaderDelegate;
+    }
+
     public static String getMessageFileName(TLRPC.Message message) {
         if (message == null) {
             return "";
@@ -1297,9 +1288,9 @@ public class FileLoader extends BaseController {
             return new File("");
         }
         if (message instanceof TLRPC.TL_messageService) {
-            if (message.action.photo != null) {
+            if (message.action != null && message.action.photo != null) {
                 ArrayList<TLRPC.PhotoSize> sizes = message.action.photo.sizes;
-                if (sizes.size() > 0) {
+                if (sizes != null && !sizes.isEmpty()) {
                     TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize());
                     if (sizeFull != null) {
                         return getPathToAttach(sizeFull, null, forceCache, useFileDatabaseQueue);
@@ -1310,22 +1301,26 @@ public class FileLoader extends BaseController {
             if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaDocument) {
                 return getPathToAttach(MessageObject.getMedia(message).document, null, forceCache || MessageObject.getMedia(message).ttl_seconds != 0, useFileDatabaseQueue);
             } else if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaPhoto) {
-                ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).photo.sizes;
-                if (sizes.size() > 0) {
-                    TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
-                    if (sizeFull != null) {
-                        return getPathToAttach(sizeFull, null, forceCache || MessageObject.getMedia(message).ttl_seconds != 0, useFileDatabaseQueue);
+                if (MessageObject.getMedia(message).photo != null) {
+                    ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).photo.sizes;
+                    if (sizes != null && !sizes.isEmpty()) {
+                        TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
+                        if (sizeFull != null) {
+                            return getPathToAttach(sizeFull, null, forceCache || MessageObject.getMedia(message).ttl_seconds != 0, useFileDatabaseQueue);
+                        }
                     }
                 }
             } else if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaWebPage) {
-                if (MessageObject.getMedia(message).webpage.document != null) {
-                    return getPathToAttach(MessageObject.getMedia(message).webpage.document, null, forceCache, useFileDatabaseQueue);
-                } else if (MessageObject.getMedia(message).webpage.photo != null) {
-                    ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).webpage.photo.sizes;
-                    if (sizes.size() > 0) {
-                        TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize());
-                        if (sizeFull != null) {
-                            return getPathToAttach(sizeFull, null, forceCache, useFileDatabaseQueue);
+                if (MessageObject.getMedia(message).webpage != null) {
+                    if (MessageObject.getMedia(message).webpage.document != null) {
+                        return getPathToAttach(MessageObject.getMedia(message).webpage.document, null, forceCache, useFileDatabaseQueue);
+                    } else if (MessageObject.getMedia(message).webpage.photo != null) {
+                        ArrayList<TLRPC.PhotoSize> sizes = MessageObject.getMedia(message).webpage.photo.sizes;
+                        if (sizes != null && !sizes.isEmpty()) {
+                            TLRPC.PhotoSize sizeFull = getClosestPhotoSizeWithSize(sizes, AndroidUtilities.getPhotoSize());
+                            if (sizeFull != null) {
+                                return getPathToAttach(sizeFull, null, forceCache, useFileDatabaseQueue);
+                            }
                         }
                     }
                 }
@@ -1373,10 +1368,8 @@ public class FileLoader extends BaseController {
                 } else {
                     if (MessageObject.isVoiceDocument(document)) {
                         type = MEDIA_DIR_AUDIO;
-                    } else if (MessageObject.isVideoDocument(document) || MessageObject.isGifDocument(document)) {
+                    } else if (MessageObject.isVideoDocument(document)) {
                         type = MEDIA_DIR_VIDEO;
-                    } else if (MessageObject.isStickerDocument(document)) {
-                        dir = getDirectory(MEDIA_DIR_CACHE);
                     } else {
                         type = MEDIA_DIR_DOCUMENT;
                     }
@@ -1440,6 +1433,21 @@ public class FileLoader extends BaseController {
                 dir = getDirectory(MEDIA_DIR_CACHE);
             }
         }
+
+        // --- AyuGram hook
+        if (attach instanceof TLRPC.PhotoSize photoSize) {
+            if (photoSize.location instanceof AyuFileLocation) {
+                return new File(((AyuFileLocation) photoSize.location).path);
+            }
+        } else if (attach instanceof TLRPC.TL_videoSize videoSize) {
+            if (videoSize.location instanceof AyuFileLocation) {
+                return new File(((AyuFileLocation) videoSize.location).path);
+            }
+        } else if (attach instanceof AyuFileLocation ayuFileLocation) {
+            return new File(ayuFileLocation.path);
+        }
+        // --- AyuGram hook
+
         if (dir == null) {
             return new File("");
         }
@@ -1523,6 +1531,9 @@ public class FileLoader extends BaseController {
     public static TLRPC.VideoSize getClosestVideoSizeWithSize(ArrayList<TLRPC.VideoSize> sizes, int side, boolean byMinSide, boolean ignoreStripped) {
         if (sizes == null || sizes.isEmpty()) {
             return null;
+        }
+        if (side > 160) {
+            side = 1080;
         }
         int lastSide = 0;
         TLRPC.VideoSize closestObject = null;
@@ -1665,28 +1676,21 @@ public class FileLoader extends BaseController {
     public static String getAttachFileName(TLObject attach, String size, String ext) {
         if (attach instanceof TLRPC.Document) {
             TLRPC.Document document = (TLRPC.Document) attach;
-            if (document.mime_type != null && (
-                    document.mime_type.startsWith("application/x") ||
-                            document.mime_type.startsWith("audio/") ||
-                            document.mime_type.startsWith("video/") ||
-                            document.mime_type.startsWith("image/"))) {
-                String docExt = getDocumentFileName(document);
-                int idx;
-                if (docExt == null || (idx = docExt.lastIndexOf('.')) == -1) {
-                    docExt = "";
-                } else {
-                    docExt = docExt.substring(idx);
-                }
-                if (docExt.length() <= 1) {
-                    docExt = getExtensionByMimeType(document.mime_type);
-                }
-                if (docExt.length() > 1) {
-                    return document.dc_id + "_" + document.id + docExt;
-                } else {
-                    return document.dc_id + "_" + document.id;
-                }
+            String docExt;
+            docExt = getDocumentFileName(document);
+            int idx;
+            if ((idx = docExt.lastIndexOf('.')) == -1) {
+                docExt = "";
             } else {
-                return (document.dc_id + "_" + document.id).hashCode() + "_" + getDocumentFileName(document);
+                docExt = docExt.substring(idx);
+            }
+            if (docExt.length() <= 1) {
+                docExt = getExtensionByMimeType(document.mime_type);
+            }
+            if (docExt.length() > 1) {
+                return document.dc_id + "_" + document.id + docExt;
+            } else {
+                return document.dc_id + "_" + document.id;
             }
         } else if (attach instanceof SecureDocument) {
             SecureDocument secureDocument = (SecureDocument) attach;

@@ -94,8 +94,8 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.helper.MemberAdminActions;
+import com.msngram.NaConfig;
+import com.msngram.helper.MemberAdminActions;
 
 public class ChatUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -418,20 +418,19 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                     sendMediaVideosRow = rowCount++;
                     sendMediaStickerGifsRow = rowCount++;
                     sendMediaGifsRow = rowCount++;
-                    sendMediaGamesRow = rowCount++;
-                    sendMediaInlineRow = rowCount++;
-                    sendMediaMusicRow = rowCount++;
-                    sendMediaFilesRow = rowCount++;
-                    sendMediaVoiceMessagesRow = rowCount++;
-                    sendMediaVideoMessagesRow = rowCount++;
-                    sendMediaEmbededLinksRow = rowCount++;
-                    sendPollsRow = rowCount++;
-                    sendReactionsRow = rowCount++;
-                }
-                addUsersRow = rowCount++;
-                pinMessagesRow = rowCount++;
-                editTagRow = rowCount++;
+                sendMediaGamesRow = rowCount++;
+                sendMediaInlineRow = rowCount++;
+                sendMediaMusicRow = rowCount++;
+                sendMediaFilesRow = rowCount++;
+                sendMediaVoiceMessagesRow = rowCount++;
+                sendMediaVideoMessagesRow = rowCount++;
+                sendMediaEmbededLinksRow = rowCount++;
+                sendPollsRow = rowCount++;
+                sendReactionsRow = rowCount++;
             }
+            addUsersRow = rowCount++;
+            pinMessagesRow = rowCount++;
+            editTagRow = rowCount++;}
             changeInfoRow = rowCount++;
             if (isCommunity) {
                 manageLinkedPeersRow = rowCount++;
@@ -577,7 +576,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
             }
         } else if (type == TYPE_USERS) {
             if (ChatObject.isChannel(currentChat)) {
-                if (!ChatObject.isChannelAndNotMegaGroup(currentChat) && !needOpenSearch) {
+                if (!ChatObject.isChannelAndNotMegaGroup(currentChat) && !needOpenSearch && ChatObject.canUserDoAdminAction(currentChat, ChatObject.ACTION_BLOCK_USERS)) {
                     hideMembersRow = rowCount++;
                     hideMembersInfoRow = rowCount++;
                 }
@@ -1364,7 +1363,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                             final boolean canEdit = canEditAdmin;
                             final String rankFinal = rank;
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                            builder.setTitle(getString("AppName", R.string.AppName));
+                            builder.setTitle(getString(R.string.MSNgram));
                             builder.setMessage(LocaleController.formatString("AdminWillBeRemoved", R.string.AdminWillBeRemoved, UserObject.getUserName(user)));
                             builder.setPositiveButton(getString("OK", R.string.OK), (dialog, which) -> openRightsEdit(user.id, participant, ar, br, rankFinal, canEdit, selectType == SELECT_TYPE_ADMIN ? 0 : 1, false));
                             builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
@@ -1953,7 +1952,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                     if (participant instanceof TLRPC.TL_channelParticipantAdmin || participant instanceof TLRPC.TL_chatParticipantAdmin) {
                         showDialog(
                             new AlertDialog.Builder(getParentActivity())
-                                .setTitle(getString("AppName", R.string.AppName))
+                                .setTitle(getString(R.string.MSNgram))
                                 .setMessage(LocaleController.formatString(R.string.AdminWillBeRemoved, UserObject.getUserName(user)))
                                 .setPositiveButton(getString("OK", R.string.OK), (dialog, which) -> openRightsFor.run(1))
                                 .setNegativeButton(getString("Cancel", R.string.Cancel), null)
@@ -2186,6 +2185,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
 
     private boolean checkDiscard(boolean invoked) {
         if (transfer) return true;
+        if (!ChatObject.hasAdminRights(currentChat)) return true;
         String newBannedRights = ChatObject.getBannedRightsString(defaultBannedRights);
         if (!newBannedRights.equals(initialBannedRights) || initialSlowmode != selectedSlowmode || hasNotRestrictBoostersChanges() || signatures != initialSignatures || (signatures && profiles) != initialProfiles) {
             if (invoked) {
@@ -3542,7 +3542,14 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                     }
                     if (object != null) {
                         if (type == TYPE_KICKED) {
-                            userCell.setData(object, null, formatUserPermissions(bannedRights), position != lastRow - 1);
+                            String status = formatUserPermissions(bannedRights);
+                            // na: show which admin set the restriction
+                            TLRPC.User restrictedBy = kickedBy != 0 ? getMessagesController().getUser(kickedBy) : null;
+                            if (restrictedBy != null) {
+                                String operator = LocaleController.formatString(R.string.UserRestrictedBy, UserObject.getUserName(restrictedBy));
+                                status = TextUtils.isEmpty(status) ? operator : operator + " · " + status;
+                            }
+                            userCell.setData(object, null, status, position != lastRow - 1);
                         } else if (type == TYPE_BANNED) {
                             String role = null;
                             if (banned) {

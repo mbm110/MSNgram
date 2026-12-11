@@ -1354,7 +1354,7 @@ public class GramWalletTonConnect {
                 if (context instanceof android.app.Activity) {
                     android.app.Activity activity = (android.app.Activity) context;
                     if (activity.isFinishing() || activity.isDestroyed()
-                            || !org.telegram.ui.LaunchActivity.isResumed()
+                            || !org.telegram.ui.LaunchActivity.isResumed
                             || org.telegram.messenger.SharedConfig.appLocked
                             || org.telegram.messenger.SharedConfig.isWaitingForPasscodeEnter
                             || org.telegram.messenger.UserConfig.selectedAccount != currentAccount) {

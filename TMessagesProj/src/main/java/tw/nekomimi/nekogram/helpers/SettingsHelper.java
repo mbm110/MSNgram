@@ -1,5 +1,6 @@
 package tw.nekomimi.nekogram.helpers;
 
+import static org.telegram.messenger.LocaleController.getString;
 import static org.telegram.ui.ProfileActivity.sendLogs;
 
 import android.app.Activity;
@@ -7,25 +8,22 @@ import android.net.Uri;
 import android.text.TextUtils;
 
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.BaseFragment;
 
 import java.util.ArrayList;
 import java.util.Map;
 
-import tw.nekomimi.nekogram.ChatHistoryActivity;
 import tw.nekomimi.nekogram.settings.BaseNekoSettingsActivity;
 import tw.nekomimi.nekogram.settings.BaseNekoXSettingsActivity;
+import tw.nekomimi.nekogram.settings.NekoAboutActivity;
 import tw.nekomimi.nekogram.settings.NekoChatSettingsActivity;
-import tw.nekomimi.nekogram.settings.NekoAccountSettingsActivity;
-import tw.nekomimi.nekogram.settings.NekoDebugSettingsActivity;
 import tw.nekomimi.nekogram.settings.NekoEmojiSettingsActivity;
 import tw.nekomimi.nekogram.settings.NekoExperimentalSettingsActivity;
 import tw.nekomimi.nekogram.settings.NekoGeneralSettingsActivity;
 import tw.nekomimi.nekogram.settings.NekoPasscodeSettingsActivity;
 import tw.nekomimi.nekogram.settings.NekoSettingsActivity;
-import xyz.nextalone.nagram.network.NetworkLogActivity;
+import tw.nekomimi.nekogram.settings.NekoTranslatorSettingsActivity;
 
 public class SettingsHelper {
 
@@ -48,21 +46,13 @@ public class SettingsHelper {
             fragment = neko_fragment = new NekoPasscodeSettingsActivity();
         } else {
             switch (segments.get(1)) {
-                case "a":
-                case "account":
-                    fragment = nekox_fragment = new NekoAccountSettingsActivity();
-                    break;
                 case "about":
-                    fragment = neko_fragment = new NekoSettingsActivity();
+                    fragment = new NekoAboutActivity();
                     break;
                 case "chat":
                 case "chats":
                 case "c":
                     fragment = nekox_fragment = new NekoChatSettingsActivity();
-                    break;
-                case "debug":
-                case "d":
-                    fragment = nekox_fragment = new NekoDebugSettingsActivity();
                     break;
                 case "experimental":
                 case "e":
@@ -75,13 +65,10 @@ public class SettingsHelper {
                 case "g":
                     fragment = nekox_fragment = new NekoGeneralSettingsActivity();
                     break;
-                case "network_logs":
-                case "n":
-                    fragment = new NetworkLogActivity();
-                    break;
-                case "recent_dialogs":
-                case "r":
-                    fragment = new ChatHistoryActivity();
+                case "translator":
+                case "translate":
+                case "t":
+                    fragment = nekox_fragment = new NekoTranslatorSettingsActivity();
                     break;
                 case "send_logs":
                     sendLogs(activity, false);
@@ -127,8 +114,9 @@ public class SettingsHelper {
         fragments.add(new NekoGeneralSettingsActivity());
         fragments.add(new NekoChatSettingsActivity());
         fragments.add(new NekoExperimentalSettingsActivity());
-        fragments.add(new NekoDebugSettingsActivity());
-        String n_title = LocaleController.getString(R.string.N_Config);
+        fragments.add(new NekoTranslatorSettingsActivity());
+
+        String n_title = getString(R.string.NekoSettings);
         for (BaseNekoXSettingsActivity fragment: fragments) {
             int uid = fragment.getBaseGuid();
             int drawable = fragment.getDrawable();
@@ -140,16 +128,13 @@ public class SettingsHelper {
                     continue;
                 }
                 int guid = uid + i;
-                String title = LocaleController.getString(key);
+                String title = getString(key);
                 if (title == null || title.isEmpty()) {
                     continue;
                 }
                 Runnable open = () -> {
-                    try {
-                        BaseNekoXSettingsActivity f = fragment.getClass().getDeclaredConstructor().newInstance();
-                        callback.presentFragment(f);
-                        AndroidUtilities.runOnUIThread(() -> f.scrollToRow(key, null));
-                    } catch (Exception ignored) {}
+                    callback.presentFragment(fragment);
+                    AndroidUtilities.runOnUIThread(() -> fragment.scrollToRow(key, null));
                 };
                 SettingsSearchResult result = new SettingsSearchResult(
                         guid, title, n_title, f_title, drawable, open

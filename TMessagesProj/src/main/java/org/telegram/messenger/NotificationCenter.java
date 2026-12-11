@@ -391,10 +391,7 @@ public class NotificationCenter {
     public static boolean alreadyLogged;
 
     // custom
-
-    public static final int updateUserStatus = totalEvents++;
     public static final int updateLoginToken = totalEvents++;
-
 
     private final SparseArray<ArrayList<NotificationCenterDelegate>> observers = new SparseArray<>();
     private final SparseArray<ArrayList<NotificationCenterDelegate>> removeAfterBroadcast = new SparseArray<>();
@@ -433,18 +430,17 @@ public class NotificationCenter {
 
     private int currentAccount;
     private int currentHeavyOperationFlags;
+    private static volatile NotificationCenter[] Instance = new NotificationCenter[UserConfig.MAX_ACCOUNT_COUNT];
     private static volatile NotificationCenter globalInstance;
-    private static SparseArray<NotificationCenter> Instance = new SparseArray<>();
 
     @UiThread
     public static NotificationCenter getInstance(int num) {
-        NotificationCenter localInstance = Instance.get(num);
+        NotificationCenter localInstance = Instance[num];
         if (localInstance == null) {
             synchronized (NotificationCenter.class) {
-                localInstance = Instance.get(num);
+                localInstance = Instance[num];
                 if (localInstance == null) {
-                    Instance.put(num, localInstance = new NotificationCenter(num));
-
+                    Instance[num] = localInstance = new NotificationCenter(num);
                 }
             }
         }
@@ -926,6 +922,10 @@ public class NotificationCenter {
     }
 
     public void doOnIdle(Runnable runnable) {
+        if (Thread.currentThread() != ApplicationLoader.applicationHandler.getLooper().getThread()) {
+            AndroidUtilities.runOnUIThread(() -> doOnIdle(runnable));
+            return;
+        }
         if (isAnimationInProgress()) {
             delayedRunnables.add(runnable);
         } else {
@@ -934,6 +934,10 @@ public class NotificationCenter {
     }
 
     public void removeDelayed(Runnable runnable) {
+        if (Thread.currentThread() != ApplicationLoader.applicationHandler.getLooper().getThread()) {
+            AndroidUtilities.runOnUIThread(() -> removeDelayed(runnable));
+            return;
+        }
         delayedRunnables.remove(runnable);
     }
 
@@ -1048,8 +1052,7 @@ public class NotificationCenter {
 
     public static void sanitize() {
         sanitizeInternal(globalInstance);
-        for (int i = 0; i < Instance.size(); i++) {
-            NotificationCenter notificationCenter = Instance.valueAt(i);
+        for (NotificationCenter notificationCenter : Instance) {
             sanitizeInternal(notificationCenter);
         }
     }

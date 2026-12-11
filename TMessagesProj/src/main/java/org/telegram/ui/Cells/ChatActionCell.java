@@ -156,9 +156,6 @@ import org.telegram.ui.Wallet.WalletActivity;
 import org.telegram.ui.Wallet.WalletActionLayout;
 import org.telegram.ui.community.CommunityUtils;
 
-import tw.nekomimi.nekogram.NekoConfig;
-import xyz.nextalone.nagram.NaConfig;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -171,6 +168,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.BitwiseUtils;
+
+import tw.nekomimi.nekogram.NekoConfig;
 
 public class ChatActionCell extends BaseCell implements DownloadController.FileDownloadProgressListener, NotificationCenter.NotificationCenterDelegate, IMessageCell {
     private final static boolean USE_PREMIUM_GIFT_LOCAL_STICKER = false;
@@ -504,8 +503,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                         forceWasUnread = messageObject.wasUnread = false;
 
                         try {
-                            if (!NekoConfig.disableVibration.Bool())
-                            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                            if (!NekoConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                         } catch (Exception ignored) {}
 
                         if (getContext() instanceof LaunchActivity) {
@@ -2258,18 +2256,16 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                     }
                 } else {
                     text = AnimatedEmojiSpan.cloneSpans(messageObject.messageText);
-                }
-            } else {
-                text = AnimatedEmojiSpan.cloneSpans(messageObject.messageText);
-                if (currentMessageObject.messageOwner != null && NaConfig.INSTANCE.getShowServicesTime().Bool()) {
-                    if (currentMessageObject.messageOwner.action != null) {
-                        long date = currentMessageObject.messageOwner.date;
-                        String timestamp = LocaleController.getInstance().getFormatterDay().format(date * 1000);
-                        text += " · " + timestamp;
-                    } else if (currentMessageObject.currentEvent != null){
-                        long date = currentMessageObject.currentEvent.date;
-                        String timestamp = LocaleController.getInstance().getFormatterDay().format(date * 1000);
-                        text += " " + timestamp;
+                    if (currentMessageObject.messageOwner != null) {
+                        if (currentMessageObject.currentEvent != null || currentMessageObject.messageOwner.action != null) {
+                            boolean d = text.charAt(text.length() - 1) == ':';
+                            long date = currentMessageObject.messageOwner.date;
+                            SpannableStringBuilder ssb = new SpannableStringBuilder(text);
+                            if (d) ssb.delete(text.length() - 1, text.length());
+                            ssb.append(" ").append(LocaleController.formatString(R.string.TodayAtFormatted, LocaleController.getInstance().getFormatterDay().format(date * 1000)));
+                            if (d) ssb.append(":");
+                            text = ssb;
+                        }
                     }
                 }
             }

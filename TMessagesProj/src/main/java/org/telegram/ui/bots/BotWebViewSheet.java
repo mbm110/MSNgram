@@ -38,7 +38,6 @@ import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
@@ -99,7 +98,6 @@ import org.telegram.ui.Components.SimpleFloatPropertyCompat;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.LaunchActivity;
-//import org.telegram.ui.PaymentFormActivity;
 import org.telegram.ui.PaymentFormActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ReportBottomSheet;
@@ -193,7 +191,7 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
     private final Rect navInsets = new Rect();
     private final Rect insets = new Rect();
     private int keyboardInset = 0;
-    
+
     private BottomSheetTabs bottomTabs;
     private BottomSheetTabs.ClipTools bottomTabsClip;
 
@@ -871,7 +869,7 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
 
         dimPaint.setColor(0x40000000);
         actionBarColor = getColor(Theme.key_windowBackgroundWhite);
-        navBarColor = getColor(Theme.key_windowBackgroundGray);
+        navBarColor = Build.VERSION.SDK_INT <= Build.VERSION_CODES.R ? getColor(Theme.key_windowBackgroundGray) : getColor(Theme.key_windowBackgroundWhite);
         AndroidUtilities.setNavigationBarColor(this, navBarColor, false);
         windowView = new WindowView(context);
         windowView.setDelegate((keyboardHeight, isWidthGreater) -> {

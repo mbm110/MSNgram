@@ -127,6 +127,7 @@ import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
 
 import tw.nekomimi.nekogram.NekoConfig;
+import com.msngram.NaConfig;
 
 @SuppressLint("ViewConstructor")
 public class InstantCameraView extends InstantCameraViewBase implements NotificationCenter.NotificationCenterDelegate {
@@ -147,6 +148,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     private float progress;
     private CameraInfo selectedCamera;
     private boolean isFrontface = true;
+    private boolean initialCameraFront = true;
     private volatile boolean cameraReady;
     private AnimatorSet muteAnimation;
     private TLRPC.InputFile file;
@@ -245,6 +247,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     public boolean opened;
 
     float pinchStartDistance;
+    float pinchStartZoom;
 
     float pinchScale;
 
@@ -267,6 +270,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     private final LinearLayout buttonsLayout;
     private final int buttonsSizePx;
+    private final ZoomControlView zoomControlView;
+    private float lockedZoom;
 
 
     @SuppressLint("ClickableViewAccessibility")
@@ -324,6 +329,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
         addView(cameraContainer, new LayoutParams(AndroidUtilities.roundPlayingMessageSize, AndroidUtilities.roundPlayingMessageSize, Gravity.CENTER));
         addView(flashViews.foregroundView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
+
+        zoomControlView = new ZoomControlView(context);
+        zoomControlView.setAlpha(0.0f);
+        zoomControlView.setDelegate(this::setLockedZoom);
+        addView(zoomControlView, new LayoutParams(LayoutHelper.MATCH_PARENT, dp(50), Gravity.CENTER));
 
 
         buttonsLayout = new LinearLayout(context);
@@ -460,8 +470,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         }
 
         if (useCamera2) {
-            if (camera2Sessions[1] != null) {
-                camera2Sessions[1].setFlash(flashing && !isFrontface && recording);
+            if (camera2Sessions[!initialCameraFront ? 0 : 1] != null) {
+                camera2Sessions[!initialCameraFront ? 0 : 1].setFlash(flashing && !isFrontface && recording);
             }
         } else {
             if (cameraSession != null) {
@@ -526,9 +536,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 textureViewSize = newSize;
                 textureOverlayView.getLayoutParams().width = textureOverlayView.getLayoutParams().height = textureViewSize;
                 cameraContainer.getLayoutParams().width = cameraContainer.getLayoutParams().height = textureViewSize;
+                zoomControlView.getLayoutParams().width = textureViewSize;
                 ((LayoutParams) muteImageView.getLayoutParams()).topMargin = textureViewSize / 2 - dp(24);
                 textureOverlayView.setRoundRadius(textureViewSize / 2);
                 cameraContainer.invalidateOutline();
+                updateTranslationY();
             }
             updateTextureViewSize = false;
         }
@@ -643,6 +655,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         super.setVisibility(visibility);
 
         buttonsLayout.setAlpha(0.0f);
+        zoomControlView.setAlpha(0.0f);
         cameraContainer.setAlpha(0.0f);
         textureOverlayView.setAlpha(0.0f);
         muteImageView.setAlpha(0.0f);
@@ -696,7 +709,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             }
             showCamera(true);
             try {
-                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                if (!NekoConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
             } catch (Exception ignore) {}
             AndroidUtilities.lockOrientation(delegate.getParentActivity());
             invalidate();
@@ -738,7 +751,13 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         cameraReady = false;
         selectedCamera = null;
         if (!fromPaused) {
-            isFrontface = !NekoConfig.rearVideoMessages.Bool();
+            int cameraMode = NaConfig.INSTANCE.getCameraInVideoMessages().Int();
+            if (cameraMode != 2) {
+                isFrontface = (cameraMode == 0); // 0 = front, 1 = rear
+                initialCameraFront = isFrontface;
+            }
+            surfaceIndex = 0;
+            setLockedZoom(0.0f);
             updateFlash();
             recordedTime = 0;
             progress = 0;
@@ -785,7 +804,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             if (bothCameras) {
                 for (int a = 0; a < 2; ++a) {
                     if (camera2Sessions[a] == null) {
-                        camera2Sessions[a] = Camera2Session.create(a == 0, MessagesController.getInstance(UserConfig.selectedAccount).roundVideoSize, MessagesController.getInstance(UserConfig.selectedAccount).roundVideoSize);
+                        camera2Sessions[a] = Camera2Session.create(a == (isFrontface ? 0 : 1), MessagesController.getInstance(UserConfig.selectedAccount).roundVideoSize, MessagesController.getInstance(UserConfig.selectedAccount).roundVideoSize);
                         if (camera2Sessions[a] != null) {
                             camera2Sessions[a].setRecordingVideo(true);
                             previewSize[a] = new Size(camera2Sessions[a].getPreviewWidth(), camera2Sessions[a].getPreviewHeight());
@@ -793,8 +812,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     }
                 }
                 updateFlash();
-                camera2SessionCurrent = camera2Sessions[isFrontface ? 0 : 1];
-                if (camera2SessionCurrent != null && camera2Sessions[isFrontface ? 1 : 0] == null) {
+                camera2SessionCurrent = camera2Sessions[isFrontface == initialCameraFront ? 0 : 1];
+                if (camera2SessionCurrent != null && camera2Sessions[isFrontface == initialCameraFront ? 1 : 0] == null) {
                     bothCameras = false;
                 }
                 if (BuildVars.LOGS_ENABLED) {
@@ -810,6 +829,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 camera2SessionCurrent.setRecordingVideo(true);
                 previewSize[0] = new Size(camera2SessionCurrent.getPreviewWidth(), camera2SessionCurrent.getPreviewHeight());
             }
+            applyLockedZoomToCamera();
         }
         textureView = new TextureView(getContext());
         textureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
@@ -891,6 +911,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         if (open && !opened) {
             cameraContainer.setTranslationX(0);
             textureOverlayView.setTranslationX(0);
+            zoomControlView.setTranslationX(0);
 
             animationTranslationY = fromPaused ? 0 : getMeasuredHeight() / 2f;
             updateTranslationY();
@@ -911,6 +932,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         });
         animatorSet.playTogether(
                 ObjectAnimator.ofFloat(buttonsLayout, View.ALPHA, open ? 1.0f : 0.0f),
+                ObjectAnimator.ofFloat(zoomControlView, View.ALPHA, open ? 1.0f : 0.0f),
                 ObjectAnimator.ofFloat(muteImageView, View.ALPHA, 0.0f),
                 ObjectAnimator.ofInt(paint, AnimationProperties.PAINT_ALPHA, open ? 255 : 0),
                 ObjectAnimator.ofFloat(cameraContainer, View.ALPHA, open ? 1.0f : 0.0f),
@@ -921,6 +943,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 ObjectAnimator.ofFloat(textureOverlayView, View.SCALE_X, open ? 1.0f : 0.1f),
                 ObjectAnimator.ofFloat(textureOverlayView, View.SCALE_Y, open ? 1.0f : 0.1f),
                 ObjectAnimator.ofFloat(textureOverlayView, View.TRANSLATION_X, toX),
+                ObjectAnimator.ofFloat(zoomControlView, View.TRANSLATION_X, toX),
                 translationYAnimator
         );
         if (!open) {
@@ -943,8 +966,16 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     }
 
     private void updateTranslationY() {
-        textureOverlayView.setTranslationY(animationTranslationY + panTranslationY);
-        cameraContainer.setTranslationY(animationTranslationY + panTranslationY);
+        final float translationY = animationTranslationY + panTranslationY;
+        textureOverlayView.setTranslationY(translationY);
+        cameraContainer.setTranslationY(translationY);
+
+        final float cameraBottom = translationY + textureViewSize / 2f + dp(8);
+        final float bottomControlsTop = getMeasuredHeight() / 2f - internalPaddingBottom;
+        float zoomControlCenterY = (cameraBottom + bottomControlsTop) / 2f;
+        final float maxZoomY = getMeasuredHeight() / 2f - dp(89);
+        zoomControlCenterY = Math.min(zoomControlCenterY, maxZoomY);
+        zoomControlView.setTranslationY(zoomControlCenterY);
     }
 
     public RectF getCameraRect() {
@@ -1128,6 +1159,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         destroy(async);
         cameraContainer.setTranslationX(0);
         textureOverlayView.setTranslationX(0);
+        zoomControlView.setTranslationX(0);
         animationTranslationY = 0;
         updateTranslationY();
         MediaController.getInstance().resumeByRewind();
@@ -1169,7 +1201,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         updateFlash();
         if (useCamera2) {
             if (bothCameras) {
-                camera2SessionCurrent = camera2Sessions[isFrontface ? 0 : 1];
+                camera2SessionCurrent = camera2Sessions[isFrontface == initialCameraFront ? 0 : 1];
+                applyLockedZoomToCamera();
                 cameraThread.flipSurfaces();
                 return;
             } else {
@@ -1187,6 +1220,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 camera2SessionCurrent.setRecordingVideo(true);
                 previewSize[0] = new Size(camera2SessionCurrent.getPreviewWidth(), camera2SessionCurrent.getPreviewHeight());
                 cameraThread.setCurrentSession(camera2SessionCurrent);
+                applyLockedZoomToCamera();
             }
         } else {
             if (cameraSession != null) {
@@ -1423,6 +1457,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                             FileLog.d("InstantCamera camera initied");
                         }
                         cameraSession.setInitied();
+                        applyLockedZoomToCamera();
                         if (updateScale) {
                             if (cameraThread != null) {
                                 cameraThread.reinitForNewCamera();
@@ -1762,9 +1797,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         }
 
         public void finish() {
+            initied = false;
             if (cameraSurface != null) {
                 for (int a = 0; a < 2; ++a) {
                     if (cameraSurface[a] != null) {
+                        cameraSurface[a].setOnFrameAvailableListener(null);
                         cameraSurface[a].release();
                         cameraSurface[a] = null;
                     }
@@ -1822,7 +1859,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         }
 
         private void onDraw(Integer cameraId, boolean updateTexImage1, boolean updateTexImage2) {
-            if (!initied) {
+            if (!initied || !this.cameraId.equals(cameraId)) {
                 return;
             }
 
@@ -1834,11 +1871,22 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     return;
                 }
             }
-            if (updateTexImage1) {
-                cameraSurface[0].updateTexImage();
-            }
-            if (updateTexImage2) {
-                cameraSurface[1].updateTexImage();
+            try {
+                if (updateTexImage1) {
+                    if (cameraSurface[0] == null) {
+                        return;
+                    }
+                    cameraSurface[0].updateTexImage();
+                }
+                if (updateTexImage2) {
+                    if (cameraSurface[1] == null) {
+                        return;
+                    }
+                    cameraSurface[1].updateTexImage();
+                }
+            } catch (RuntimeException e) {
+                FileLog.e(e);
+                return;
             }
             boolean completesCameraSwitch = legacyCameraSwitchAwaitingFrame
                     && surfaceIndex == legacyCameraSwitchTargetSurface
@@ -1846,11 +1894,12 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     || surfaceIndex == 1 && updateTexImage2);
 
             boolean captureFirstFrameThumb = false;
+            VideoRecorder recorder = videoEncoder;
             if (!recording) {
-                if (videoEncoder == null) {
-                    videoEncoder = new VideoRecorder();
+                if (recorder == null) {
+                    recorder = videoEncoder = new VideoRecorder();
                 }
-                if (videoEncoder.started) {
+                if (recorder.started) {
                     if (!cameraReady) {
                         cameraReady = true;
                         AndroidUtilities.runOnUIThread(() -> textureOverlayView.animate().setDuration(120).alpha(0.0f).setInterpolator(new DecelerateInterpolator()).start());
@@ -1858,7 +1907,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 } else {
                     captureFirstFrameThumb = true;
                 }
-                videoEncoder.startRecording(cameraFile, EGL14.eglGetCurrentContext());
+                recorder.startRecording(cameraFile, EGL14.eglGetCurrentContext());
                 int orientation;
                 if (currentSession instanceof CameraSession) {
                     orientation = ((CameraSession) currentSession).getCurrentOrientation();
@@ -1876,8 +1925,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 updateFlash();
             }
 
-            if (videoEncoder != null && (surfaceIndex == 0 && updateTexImage1 || surfaceIndex == 1 && updateTexImage2)) {
-                videoEncoder.frameAvailable(cameraSurface[surfaceIndex], bothCameras ? surfaceIndex : cameraId, System.nanoTime());
+            if (recorder != null && (surfaceIndex == 0 && updateTexImage1 || surfaceIndex == 1 && updateTexImage2)) {
+                recorder.frameAvailable(cameraSurface[surfaceIndex], bothCameras ? surfaceIndex : cameraId, System.nanoTime());
             }
 
             cameraSurface[surfaceIndex].getTransformMatrix(mSTMatrix);
@@ -2050,6 +2099,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         public void shutdown(int send, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, long effectId) {
             Handler handler = getHandler();
             if (handler != null) {
+                handler.removeMessages(DO_RENDER_MESSAGE);
                 sendMessage(handler.obtainMessage(DO_SHUTDOWN_MESSAGE, send, 0, new SendOptions(notify, scheduleDate, scheduleRepeatPeriod, ttl, effectId, 0)), 0);
             }
         }
@@ -2418,9 +2468,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
             keyframeThumbs.clear();
             frameCount = 0;
-            if (generateKeyframeThumbsQueue != null) {
-                generateKeyframeThumbsQueue.cleanupQueue();
-                generateKeyframeThumbsQueue.recycle();
+            DispatchQueue queue = generateKeyframeThumbsQueue;
+            if (queue != null) {
+                queue.cleanupQueue();
+                queue.recycle();
             }
             generateKeyframeThumbsQueue = new DispatchQueue("keyframes_thumb_queue");
             handler.sendMessage(handler.obtainMessage(MSG_START_RECORDING));
@@ -2765,9 +2816,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         }
 
         private void createKeyframeThumb() {
-            if (generateKeyframeThumbsQueue != null && SharedConfig.getDevicePerformanceClass() == SharedConfig.PERFORMANCE_CLASS_HIGH && frameCount % 33 == 0) {
+            DispatchQueue queue = generateKeyframeThumbsQueue;
+            if (queue != null && SharedConfig.getDevicePerformanceClass() == SharedConfig.PERFORMANCE_CLASS_HIGH && frameCount % 33 == 0) {
                 GenerateKeyframeThumbTask task = new GenerateKeyframeThumbTask();
-                generateKeyframeThumbsQueue.postRunnable(task);
+                queue.postRunnable(task);
             }
         }
 
@@ -2912,6 +2964,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             AnimatorSet animatorSet = new AnimatorSet();
             animatorSet.playTogether(
                     ObjectAnimator.ofFloat(buttonsLayout, View.ALPHA, 0.0f),
+                    ObjectAnimator.ofFloat(zoomControlView, View.ALPHA, 0.0f),
                     ObjectAnimator.ofInt(paint, AnimationProperties.PAINT_ALPHA, 0),
                     ObjectAnimator.ofFloat(muteImageView, View.ALPHA, 1.0f));
             animatorSet.setDuration(180);
@@ -3059,9 +3112,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 }
             }
             if (send != 2) {
-                if (generateKeyframeThumbsQueue != null) {
-                    generateKeyframeThumbsQueue.cleanupQueue();
-                    generateKeyframeThumbsQueue.recycle();
+                DispatchQueue queue = generateKeyframeThumbsQueue;
+                if (queue != null) {
+                    queue.cleanupQueue();
+                    queue.recycle();
                     generateKeyframeThumbsQueue = null;
                 }
             }
@@ -3172,7 +3226,9 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 overlayHelper = null;
             }
             AndroidUtilities.runOnUIThread(() -> {
-                InstantCameraView.this.videoEncoder = null;
+                if (InstantCameraView.this.videoEncoder == this) {
+                    InstantCameraView.this.videoEncoder = null;
+                }
             });
         }
 
@@ -3310,11 +3366,9 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     if (cancelled) {
                         return;
                     }
-                    if (!NekoConfig.disableVibration.Bool()) {
-                        try {
-                            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                        } catch (Exception ignore) {}
-                    }
+                    try {
+                        if (!NekoConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    } catch (Exception ignore) {}
                     AndroidUtilities.lockOrientation(delegate.getParentActivity());
                     recordPlusTime = fromPause ? recordedTime : 0;
                     recordStartTime = System.currentTimeMillis();
@@ -3829,7 +3883,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             if (maybePinchToZoomTouchMode && !isInPinchToZoomTouchMode && ev.getPointerCount() == 2 && finishZoomTransition == null && recording) {
                 pinchStartDistance = (float) Math.hypot(ev.getX(1) - ev.getX(0), ev.getY(1) - ev.getY(0));
 
-                pinchScale = 1f;
+                pinchStartZoom = getCurrentZoom();
+                pinchScale = pinchStartZoom;
 
                 pointerId1 = ev.getPointerId(0);
                 pointerId2 = ev.getPointerId(1);
@@ -3857,15 +3912,21 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 finishZoom();
                 return false;
             }
-            pinchScale = (float) Math.hypot(ev.getX(index2) - ev.getX(index1), ev.getY(index2) - ev.getY(index1)) / pinchStartDistance;
+            float scale = (float) Math.hypot(ev.getX(index2) - ev.getX(index1), ev.getY(index2) - ev.getY(index1)) / pinchStartDistance;
             if (useCamera2) {
                 if (camera2SessionCurrent != null) {
-                    float zoom = Utilities.clamp(pinchScale, camera2SessionCurrent.getMaxZoom(), camera2SessionCurrent.getMinZoom());
+                    float zoom = Utilities.clamp(pinchStartZoom * scale, camera2SessionCurrent.getMaxZoom(), camera2SessionCurrent.getMinZoom());
                     camera2SessionCurrent.setZoom(zoom);
+                    pinchScale = zoom;
+                    syncZoomControlView(pinchScale);
                 }
             } else {
-                float zoom = Math.min(1f, Math.max(0, pinchScale - 1f));
-                cameraSession.setZoom(zoom);
+                float zoom = Utilities.clamp(pinchStartZoom + (scale - 1f), 1f, 0f);
+                if (cameraSession != null) {
+                    cameraSession.setZoom(zoom);
+                }
+                pinchScale = zoom;
+                syncZoomControlView(pinchScale);
             }
         } else if ((ev.getActionMasked() == MotionEvent.ACTION_UP || (ev.getActionMasked() == MotionEvent.ACTION_POINTER_UP && checkPointerIds(ev)) || ev.getActionMasked() == MotionEvent.ACTION_CANCEL) && isInPinchToZoomTouchMode) {
             isInPinchToZoomTouchMode = false;
@@ -3881,26 +3942,31 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             return;
         }
 
-        float zoom;
+        float fromZoom;
+        float toZoom;
         if (useCamera2) {
             if (camera2SessionCurrent == null) return;
-            zoom = Utilities.clamp(pinchScale, camera2SessionCurrent.getMaxZoom(), camera2SessionCurrent.getMinZoom());
+            fromZoom = Utilities.clamp(pinchScale, camera2SessionCurrent.getMaxZoom(), camera2SessionCurrent.getMinZoom());
+            toZoom = getLockedZoomForCamera2();
         } else {
-            zoom = Math.min(1f, Math.max(0, pinchScale - 1f));
+            fromZoom = Utilities.clamp(pinchScale, 1f, 0f);
+            toZoom = lockedZoom;
         }
 
-        if (zoom > 0f) {
-            finishZoomTransition = ValueAnimator.ofFloat(zoom, 0);
+        if (Math.abs(fromZoom - toZoom) > 0.0001f) {
+            finishZoomTransition = ValueAnimator.ofFloat(fromZoom, toZoom);
             finishZoomTransition.addUpdateListener(valueAnimator -> {
+                final float zoom = (float) valueAnimator.getAnimatedValue();
                 if (useCamera2) {
                     if (camera2SessionCurrent != null) {
-                        camera2SessionCurrent.setZoom((float) valueAnimator.getAnimatedValue());
+                        camera2SessionCurrent.setZoom(zoom);
                     }
                 } else {
                     if (cameraSession != null) {
-                        cameraSession.setZoom((float) valueAnimator.getAnimatedValue());
+                        cameraSession.setZoom(zoom);
                     }
                 }
+                syncZoomControlView(zoom);
             });
             finishZoomTransition.addListener(new AnimatorListenerAdapter() {
                 @Override
@@ -3932,5 +3998,82 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         default boolean isInScheduleMode() {
             return false;
         }
+    }
+
+    private float getCurrentZoom() {
+        if (useCamera2) {
+            return camera2SessionCurrent == null ? 1f : camera2SessionCurrent.getZoom();
+        }
+        return lockedZoom;
+    }
+
+    private float getLockedZoomForCamera2() {
+        if (camera2SessionCurrent == null) {
+            return 1f;
+        }
+        float min = camera2SessionCurrent.getMinZoom();
+        float max = camera2SessionCurrent.getMaxZoom();
+        if (max <= min) {
+            return min;
+        }
+        return min + lockedZoom * (max - min);
+    }
+
+    private float getZoomControlValueFromCamera2(float zoom) {
+        final Camera2Session session = camera2SessionCurrent;
+        if (session == null) {
+            return lockedZoom;
+        }
+        final float min = session.getMinZoom();
+        final float max = session.getMaxZoom();
+        if (max <= min) {
+            return 0f;
+        }
+        return Utilities.clamp((zoom - min) / (max - min), 1f, 0f);
+    }
+
+    private void syncZoomControlView(float currentZoom) {
+        if (zoomControlView == null || zoomControlView.isTouch()) {
+            return;
+        }
+        final float value = useCamera2 ? getZoomControlValueFromCamera2(currentZoom) : Utilities.clamp01(currentZoom);
+        zoomControlView.setZoom(value, false);
+    }
+
+    private void setLockedZoom(float zoom) {
+        zoom = Utilities.clamp(zoom, 1f, 0f);
+        lockedZoom = zoom;
+        zoomControlView.setZoom(zoom, false);
+        cancelFinishZoomTransition();
+        applyLockedZoomToCamera();
+    }
+
+    private void cancelFinishZoomTransition() {
+        if (finishZoomTransition != null) {
+            finishZoomTransition.cancel();
+            finishZoomTransition = null;
+        }
+    }
+
+    private void applyLockedZoomToCamera() {
+        if (useCamera2) {
+            final Camera2Session session = camera2SessionCurrent;
+            if (session == null) {
+                return;
+            }
+            final float min = session.getMinZoom();
+            final float max = session.getMaxZoom();
+            final float zoom = max <= min ? min : min + lockedZoom * (max - min);
+            session.whenDone(() -> session.setZoom(zoom));
+        } else {
+            if (cameraSession != null) {
+                cameraSession.setZoom(lockedZoom);
+            }
+        }
+    }
+
+    public void setUseFrontCamera(boolean useFront) {
+        this.isFrontface = useFront;
+        this.initialCameraFront = useFront;
     }
 }

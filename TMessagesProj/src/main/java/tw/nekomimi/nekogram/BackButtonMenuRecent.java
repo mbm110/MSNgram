@@ -1,5 +1,8 @@
 package tw.nekomimi.nekogram;
 
+import static org.telegram.messenger.AndroidUtilities.dp;
+import static org.telegram.messenger.LocaleController.getString;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
@@ -20,8 +23,8 @@ import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.Emoji;
 import org.telegram.messenger.ImageLocation;
-import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
@@ -40,35 +43,30 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TopicsFragment;
 
 import java.util.LinkedList;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class BackButtonMenuRecent {
 
     private static final int MAX_RECENT_DIALOGS = 25;
-    private static final int MAX_DISK_RECENT_DIALOGS = 1000;
 
     private static final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("nekorecentdialogs", Context.MODE_PRIVATE);
     private static final SparseArray<LinkedList<Long>> recentDialogs = new SparseArray<>();
 
-    public static ActionBarPopupWindow show(int currentAccount, BaseFragment fragment, View backButton) {
+    public static void show(int currentAccount, BaseFragment fragment, View backButton) {
         if (fragment == null) {
-            return null;
+            return;
         }
         final Context context = fragment.getParentActivity();
         final View fragmentView = fragment.getFragmentView();
         if (context == null || fragmentView == null) {
-            return null;
+            return;
         }
-        List<Long> dialogs = getRecentDialogs(fragment.getCurrentAccount());
+        LinkedList<Long> dialogs = getRecentDialogs(fragment.getCurrentAccount());
         if (dialogs.isEmpty()) {
-            return null;
-        }
-        if (dialogs.size() > MAX_RECENT_DIALOGS) {
-            dialogs = dialogs.subList(0, MAX_RECENT_DIALOGS);
+            return;
         }
 
-        ActionBarPopupWindow.ActionBarPopupWindowLayout layout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context) {
+        ActionBarPopupWindow.ActionBarPopupWindowLayout layout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context, R.drawable.popup_fixed_alert4, fragment.getResourceProvider()) {
             final Path path = new Path();
 
             @Override
@@ -76,7 +74,7 @@ public class BackButtonMenuRecent {
                 canvas.save();
                 path.rewind();
                 AndroidUtilities.rectTmp.set(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());
-                path.addRoundRect(AndroidUtilities.rectTmp, AndroidUtilities.dp(6), AndroidUtilities.dp(6), Path.Direction.CW);
+                path.addRoundRect(AndroidUtilities.rectTmp, dp(12), dp(12), Path.Direction.CW);
                 canvas.clipPath(path);
                 boolean draw = super.drawChild(canvas, child, drawingTime);
                 canvas.restore();
@@ -84,7 +82,7 @@ public class BackButtonMenuRecent {
             }
         };
         Rect backgroundPaddings = new Rect();
-        Drawable shadowDrawable = fragment.getParentActivity().getResources().getDrawable(R.drawable.popup_fixed_alert2).mutate();
+        Drawable shadowDrawable = fragment.getParentActivity().getResources().getDrawable(R.drawable.popup_fixed_alert4).mutate();
         shadowDrawable.getPadding(backgroundPaddings);
         layout.setBackgroundColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground));
 
@@ -96,7 +94,7 @@ public class BackButtonMenuRecent {
         TextView titleTextView = new TextView(context);
         titleTextView.setTextColor(Theme.getColor(Theme.key_dialogTextBlue));
         titleTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
-        titleTextView.setText(LocaleController.getString(R.string.RecentChats));
+        titleTextView.setText(getString(R.string.RecentChats));
         titleTextView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
         headerView.addView(titleTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 24, Gravity.LEFT));
 
@@ -105,23 +103,22 @@ public class BackButtonMenuRecent {
         clearImageView.setColorFilter(Theme.getColor(Theme.key_actionBarDefaultSubmenuItemIcon));
         clearImageView.setImageResource(R.drawable.msg_close);
         clearImageView.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector)));
-        clearImageView.setOnClickListener(e2 -> {
-            AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle(LocaleController.getString(R.string.ClearRecentChats));
-            builder.setMessage(LocaleController.getString(R.string.ClearRecentChatAlert));
-            builder.setPositiveButton(LocaleController.getString(R.string.ClearButton).toUpperCase(), (dialogInterface, i) -> {
-                if (scrimPopupWindowRef.get() != null) {
-                    scrimPopupWindowRef.getAndSet(null).dismiss();
-                }
-                clearRecentDialogs(currentAccount);
-            });
-            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-            fragment.showDialog(builder.create());
-        });
+        clearImageView.setOnClickListener(e2 -> new AlertDialog.Builder(context, fragment.getResourceProvider())
+                .setTitle(getString(R.string.ClearRecentChats))
+                .setMessage(getString(R.string.ClearRecentChatAlert))
+                .setPositiveButton(getString(R.string.ClearButton).toUpperCase(), (dialogInterface, i) -> {
+                    if (scrimPopupWindowRef.get() != null) {
+                        scrimPopupWindowRef.getAndSet(null).dismiss();
+                    }
+                    clearRecentDialogs(currentAccount);
+                })
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .makeRed(AlertDialog.BUTTON_POSITIVE)
+                .show());
         headerView.addView(clearImageView, LayoutHelper.createFrame(24, 24, Gravity.RIGHT | Gravity.CENTER_VERTICAL));
 
-        headerView.setPadding(AndroidUtilities.dp(9), AndroidUtilities.dp(8), AndroidUtilities.dp(8), AndroidUtilities.dp(8));
-        layout.addView(headerView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 4, 4, 4, 4));
+        headerView.setPadding(dp(9), dp(8), dp(8), dp(8));
+        layout.addView(headerView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 0));
 
         for (Long dialogId : dialogs) {
             final TLRPC.Chat chat;
@@ -137,10 +134,10 @@ public class BackButtonMenuRecent {
                 continue;
             }
             FrameLayout cell = new FrameLayout(context);
-            cell.setMinimumWidth(AndroidUtilities.dp(200));
+            cell.setMinimumWidth(dp(200));
 
             BackupImageView imageView = new BackupImageView(context);
-            imageView.setRoundRadius(chat != null && chat.forum ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16));
+            imageView.setRoundRadius(chat != null && chat.forum ? dp(8) : dp(16));
             cell.addView(imageView, LayoutHelper.createFrameRelatively(32, 32, Gravity.START | Gravity.CENTER_VERTICAL, 13, 0, 0, 0));
 
             TextView titleView = new TextView(context);
@@ -160,18 +157,18 @@ public class BackButtonMenuRecent {
                     thumb = chat.photo.strippedBitmap;
                 }
                 imageView.setImage(ImageLocation.getForChat(chat, ImageLocation.TYPE_SMALL), "50_50", thumb, chat);
-                titleView.setText(chat.title);
+                titleView.setText(Emoji.replaceEmoji(chat.title, titleView.getPaint().getFontMetricsInt(), false));
             } else {
                 String name;
                 if (user.photo != null && user.photo.strippedBitmap != null) {
                     thumb = user.photo.strippedBitmap;
                 }
                 if (UserObject.isReplyUser(user)) {
-                    name = LocaleController.getString(R.string.RepliesTitle);
+                    name = getString(R.string.RepliesTitle);
                     avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_REPLIES);
                     imageView.setImageDrawable(avatarDrawable);
                 } else if (UserObject.isDeleted(user)) {
-                    name = LocaleController.getString(R.string.HiddenName);
+                    name = getString(R.string.HiddenName);
                     avatarDrawable.setInfo(user);
                     imageView.setImage(ImageLocation.getForUser(user, ImageLocation.TYPE_SMALL), "50_50", avatarDrawable, user);
                 } else {
@@ -179,7 +176,7 @@ public class BackButtonMenuRecent {
                     avatarDrawable.setInfo(user);
                     imageView.setImage(ImageLocation.getForUser(user, ImageLocation.TYPE_SMALL), "50_50", thumb, user);
                 }
-                titleView.setText(name);
+                titleView.setText(Emoji.replaceEmoji(name, titleView.getPaint().getFontMetricsInt(), false));
             }
 
             cell.setBackground(Theme.getSelectorDrawable(Theme.getColor(Theme.key_listSelector), false));
@@ -224,25 +221,24 @@ public class BackButtonMenuRecent {
         scrimPopupWindow.setClippingEnabled(true);
         scrimPopupWindow.setAnimationStyle(R.style.PopupContextAnimation);
         scrimPopupWindow.setFocusable(true);
-        layout.measure(View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(1000), View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(1000), View.MeasureSpec.AT_MOST));
+        layout.measure(View.MeasureSpec.makeMeasureSpec(dp(1000), View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(dp(1000), View.MeasureSpec.AT_MOST));
         scrimPopupWindow.setInputMethodMode(ActionBarPopupWindow.INPUT_METHOD_NOT_NEEDED);
         scrimPopupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
         scrimPopupWindow.getContentView().setFocusableInTouchMode(true);
         layout.setFitItems(true);
 
-        int popupX = AndroidUtilities.dp(8) - backgroundPaddings.left;
+        int popupX = dp(8) - backgroundPaddings.left;
         if (AndroidUtilities.isTablet()) {
             int[] location = new int[2];
             fragmentView.getLocationInWindow(location);
             popupX += location[0];
         }
-        int popupY = backButton.getBottom() - backgroundPaddings.top - AndroidUtilities.dp(8);
-        scrimPopupWindow.showAtLocation(fragmentView, Gravity.LEFT | Gravity.BOTTOM, popupX, popupY);
+        int popupY = backButton.getBottom() - backgroundPaddings.top - dp(8);
+        scrimPopupWindow.showAtLocation(fragmentView, Gravity.LEFT | Gravity.TOP, popupX, popupY);
         scrimPopupWindow.dimBehind();
-        return scrimPopupWindow;
     }
 
-    public static LinkedList<Long> getRecentDialogs(int currentAccount) {
+    private static LinkedList<Long> getRecentDialogs(int currentAccount) {
         LinkedList<Long> recentDialog = recentDialogs.get(currentAccount);
         if (recentDialog == null) {
             recentDialog = new LinkedList<>();
@@ -270,7 +266,7 @@ public class BackButtonMenuRecent {
             }
         }
 
-        if (recentDialog.size() >= MAX_DISK_RECENT_DIALOGS) {
+        if (recentDialog.size() > MAX_RECENT_DIALOGS) {
             recentDialog.removeLast();
         }
         recentDialog.addFirst(dialogId);
@@ -278,13 +274,7 @@ public class BackButtonMenuRecent {
         Utilities.globalQueue.postRunnable(() -> saveRecentDialogs(currentAccount, finalRecentDialog));
     }
 
-    public static void deleteFromRecentDialogs(int currentAccount, long dialogId) {
-        LinkedList<Long> recentDialog = getRecentDialogs(currentAccount);
-        recentDialog.remove(dialogId);
-        Utilities.globalQueue.postRunnable(() -> saveRecentDialogs(currentAccount, recentDialog));
-    }
-
-    public static void saveRecentDialogs(int currentAccount, LinkedList<Long> recentDialog) {
+    private static void saveRecentDialogs(int currentAccount, LinkedList<Long> recentDialog) {
         SerializedData serializedData = new SerializedData();
         int count = recentDialog.size();
         serializedData.writeInt32(count);

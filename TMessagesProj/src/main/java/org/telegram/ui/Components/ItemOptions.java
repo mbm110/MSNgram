@@ -210,7 +210,7 @@ public class ItemOptions {
     }
 
     private ItemOptions(BaseFragment fragment, View scrimView, boolean swipeback, boolean useScrollView, boolean shownFromBottom) {
-        if (fragment.getContext() == null) {
+        if (fragment == null || fragment.getContext() == null) {
             return;
         }
         fragment = downFragment(fragment);
@@ -336,7 +336,7 @@ public class ItemOptions {
         if (!condition) {
             return this;
         }
-        return add(iconResId, iconDrawable, text, Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, onClickListener);
+        return add(iconResId, iconDrawable, text, Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, null, onClickListener);
     }
 
     public ItemOptions add(CharSequence text, Runnable onClickListener) {
@@ -352,26 +352,42 @@ public class ItemOptions {
     }
 
     public ItemOptions add(Drawable icon, CharSequence text, Runnable onClickListener) {
-        return add(0, icon, text, Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, onClickListener);
+        return add(0, icon, text, Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, null, onClickListener);
     }
 
     public ItemOptions add(int iconResId, CharSequence text, boolean isRed, Runnable onClickListener) {
-        return add(iconResId, text, isRed ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItemIcon, isRed ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItem, onClickListener);
+        return add(iconResId, text, isRed ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItemIcon, isRed ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItem, null, onClickListener);
+    }
+
+    public ItemOptions add(int iconResId, CharSequence text, boolean isRed, Runnable onLongClickListener, Runnable onClickListener) {
+        return add(iconResId, text, isRed ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItemIcon, isRed ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItem, onLongClickListener, onClickListener);
     }
 
     public ItemOptions add(int iconResId, CharSequence text, int color, Runnable onClickListener) {
         return add(iconResId, text, color, color, onClickListener);
     }
 
-    public ItemOptions add(int iconResId, CharSequence text, int iconColorKey, int textColorKey, Runnable onClickListener) {
-        return add(iconResId, null, text, iconColorKey, textColorKey, onClickListener);
+    public ItemOptions add(int iconResId, CharSequence text, Runnable onLongClickListener, Runnable onClickListener) {
+        return add(iconResId, text, false, onLongClickListener, onClickListener);
     }
 
-    public ItemOptions add(int iconResId, Drawable iconDrawable, CharSequence text, int iconColorKey, int textColorKey, Runnable onClickListener) {
-        return add(iconResId, iconDrawable, text, null, iconColorKey, textColorKey, onClickListener);
+    public ItemOptions add(int iconResId, CharSequence text, int iconColorKey, int textColorKey, Runnable onClickListener) {
+        return add(iconResId, null, text, iconColorKey, textColorKey, null, onClickListener);
+    }
+
+    public ItemOptions add(int iconResId, CharSequence text, int iconColorKey, int textColorKey, Runnable onLongClickListener, Runnable onClickListener) {
+        return add(iconResId, null, text, iconColorKey, textColorKey, onLongClickListener, onClickListener);
+    }
+
+    public ItemOptions add(int iconResId, Drawable iconDrawable, CharSequence text, int iconColorKey, int textColorKey, Runnable onLongClickListener, Runnable onClickListener) {
+        return add(iconResId, iconDrawable, text, null, iconColorKey, textColorKey, onLongClickListener, onClickListener);
     }
 
     public ItemOptions add(int iconResId, Drawable iconDrawable, CharSequence text, CharSequence subtext, int iconColorKey, int textColorKey, Runnable onClickListener) {
+        return add(iconResId, iconDrawable, text, subtext, iconColorKey, textColorKey, null, onClickListener);
+    }
+
+    private ItemOptions add(int iconResId, Drawable iconDrawable, CharSequence text, CharSequence subtext, int iconColorKey, int textColorKey, Runnable onLongClickListener, Runnable onClickListener) {
         if (context == null) {
             return this;
         }
@@ -394,8 +410,17 @@ public class ItemOptions {
             if (onClickListener != null) {
                 onClickListener.run();
             }
-            if (dismissWithButtons) dismiss();
+            dismiss();
         });
+        if (onLongClickListener != null) {
+            subItem.setOnLongClickListener(view1 -> {
+                if (onLongClickListener != null) {
+                    onLongClickListener.run();
+                }
+                if (dismissWithButtons) dismiss();
+                return true;
+            });
+        }
         if (minWidthDp > 0) {
             subItem.setMinimumWidth(dp(minWidthDp));
             addView(subItem, LayoutHelper.createLinear(minWidthDp, LayoutHelper.WRAP_CONTENT));
@@ -1840,12 +1865,6 @@ public class ItemOptions {
     private View.OnTouchListener hoverReleaseListener;
     private View hoveredItem;
     private final int[] hoverLoc = new int[2];
-
-    public ItemOptions disableHoverRelease() {
-        longPressSelectionEnabled = false;
-        clearHoverListener();
-        return this;
-    }
 
     private void installHoverReleaseListener() {
         if (scrimView == null) return;

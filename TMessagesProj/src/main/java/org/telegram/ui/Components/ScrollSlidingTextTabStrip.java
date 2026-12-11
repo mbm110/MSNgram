@@ -17,6 +17,7 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
@@ -50,8 +51,6 @@ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.ArrayList;
-
-import xyz.nextalone.nagram.NaConfig;
 
 public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements Theme.Colorable {
 
@@ -488,9 +487,12 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
     }
 
     public void addTextTab(final int id, CharSequence text) {
-        addTextTab(id, text, null);
+        addTextTab(id, text, null, null);
     }
     public void addTextTab(final int id, CharSequence text, SparseArray<View> viewsCache) {
+        addTextTab(id, text, viewsCache, null);
+    }
+    public void addTextTab(final int id, CharSequence text, SparseArray<View> viewsCache, OnLongClickListener listener) {
         int position = tabCount++;
         if (position == 0 && selectedTabId == -1) {
             selectedTabId = id;
@@ -570,6 +572,9 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
         positionToWidth.put(position, tabWidth);
 
         updateColors();
+        if (listener != null) {
+            tab.setOnLongClickListener(listener);
+        }
     }
 
     public void scrollTo(int pageId, int position1, View v) {
@@ -757,16 +762,11 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
 //                height
 //            );
             selectorDrawable.setBounds(
-                    getPaddingLeft() + (int) l + dp(4),
-                    getPaddingTop() + dp(4),
-                    getPaddingLeft() + (int) r - dp(4),
-                    height - getPaddingBottom() - dp(4)
+                getPaddingLeft() + (int) l + dp(4),
+                getPaddingTop() + dp(4),
+                getPaddingLeft() + (int) r - dp(4),
+                height - getPaddingBottom() - dp(4)
             );
-            if (NaConfig.INSTANCE.getTabStyleStroke().Bool()) {
-                selectorDrawable.setStroke(AndroidUtilities.dp(1), processColor(Theme.getColor(activeTextColorKey, resourcesProvider)));
-            } else {
-                selectorDrawable.setStroke(0, 0);
-            }
             selectorDrawable.draw(canvas);
             selectorDrawable.setAlpha(wasAlpha);
 
@@ -910,11 +910,15 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements T
     }
 
     public void selectTabWithId(int id, float progress) {
+        selectTabWithId(id, progress, false);
+    }
+
+    public void selectTabWithId(int id, float progress, boolean force) {
         int position = idToPosition.get(id, -1);
         if (position < 0) {
             return;
         }
-        if (currentPosition == position) {
+        if (currentPosition == position && !force) {
             return;
         }
         if (progress < 0) {

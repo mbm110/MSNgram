@@ -91,6 +91,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -98,14 +99,13 @@ import java.util.Locale;
 import java.util.StringTokenizer;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import cn.hutool.core.collection.CollectionUtil;
 import kotlin.Unit;
-import tw.nekomimi.nekogram.utils.EnvUtil;
 import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.transtale.TranslateDb;
-import tw.nekomimi.nekogram.transtale.Translator;
-import tw.nekomimi.nekogram.transtale.TranslatorKt;
+import tw.nekomimi.nekogram.helpers.ChatsHelper;
+import tw.nekomimi.nekogram.translate.Translator;
+import tw.nekomimi.nekogram.translate.TranslatorKt;
 import tw.nekomimi.nekogram.utils.AlertUtil;
+import com.msngram.NaConfig;
 
 public class DocumentSelectActivity extends BaseFragment {
 
@@ -277,7 +277,7 @@ public class DocumentSelectActivity extends BaseFragment {
             @Override
             public void onItemClick(int id) {
                 if (id == -1) {
-                    if (canClosePicker(true)) {
+                    if (canClosePicker()) {
                         finishFragment();
                     }
                 } else if (id == sort_button) {
@@ -292,7 +292,7 @@ public class DocumentSelectActivity extends BaseFragment {
         });
 
         final ActionBarMenu menu = actionBar.createMenu();
-        searchItem = menu.addItem(search_button, R.drawable.msg_search).setIsSearchField(true).setActionBarMenuItemSearchListener(new ActionBarMenuItem.ActionBarMenuItemSearchListener() {
+        searchItem = menu.addItem(search_button, R.drawable.ic_ab_search_solar).setIsSearchField(true).setActionBarMenuItemSearchListener(new ActionBarMenuItem.ActionBarMenuItemSearchListener() {
             @Override
             public void onSearchExpand() {
                 searching = true;
@@ -537,7 +537,7 @@ public class DocumentSelectActivity extends BaseFragment {
                         public void actionButtonPressed(boolean canceled, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
                             removeSelfFromStack();
                             if (!canceled) {
-                                sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate, scheduleRepeatPeriod);
+                                sendSelectedPhotos(selectedPhotos, selectedPhotosOrder, notify, scheduleDate);
                             }
                         }
 
@@ -671,9 +671,9 @@ public class DocumentSelectActivity extends BaseFragment {
         writeButtonContainer.addView(writeButton, LayoutHelper.createFrame(Build.VERSION.SDK_INT >= 21 ? 56 : 60, Build.VERSION.SDK_INT >= 21 ? 56 : 60, Gravity.LEFT | Gravity.TOP, Build.VERSION.SDK_INT >= 21 ? 2 : 0, 0, 0, 0));
         writeButton.setOnClickListener(v -> {
             if (chatActivity != null && chatActivity.isInScheduleMode()) {
-                AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), this::sendSelectedFiles);
+                AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendSelectedFiles(notify, scheduleDate));
             } else {
-                sendSelectedFiles(true, 0, 0);
+                sendSelectedFiles(!NaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0);
             }
         });
         writeButton.setOnLongClickListener(view -> {
@@ -734,25 +734,16 @@ public class DocumentSelectActivity extends BaseFragment {
 
                     sendPopupLayout.addView(itemCells[a], LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT, 0, 48 * a, 0, 0));
 
-                    long chatId;
-                    if (chat != null) {
-                        chatId = chat.id;
-                    } else if (user != null) {
-                        chatId = user.id;
-                    } else {
-                        chatId = -1;
-                    }
-
                     itemCells[a].setOnClickListener(v -> {
                         if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
                             sendPopupWindow.dismiss();
                         }
                         if (num == 0) {
-                            translateComment(TranslateDb.getChatLanguage(chatId, TranslatorKt.getCode2Locale(NekoConfig.translateInputLang.String())));
+                            translateComment(Translator.getInputTranslateLangLocaleForChat(ChatsHelper.getChatId()));
                         } else if (num == 1) {
-                            AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), this::sendSelectedFiles);
+                            AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendSelectedFiles(notify, scheduleDate));
                         } else if (num == 2) {
-                            sendSelectedFiles(true, 0, 0);
+                            sendSelectedFiles(!NaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0);
                         }
                     });
                     itemCells[a].setOnLongClickListener(v -> {
@@ -762,7 +753,7 @@ public class DocumentSelectActivity extends BaseFragment {
                                     sendPopupWindow.dismiss();
                                 }
                                 translateComment(locale);
-                                TranslateDb.saveChatLanguage(chatId, locale);
+                                Translator.setInputTranslateLangForChat(ChatsHelper.getChatId(), TranslatorKt.getLocale2code(locale));
                                 return Unit.INSTANCE;
                             });
                             return true;
@@ -787,9 +778,7 @@ public class DocumentSelectActivity extends BaseFragment {
             view.getLocationInWindow(location);
             sendPopupWindow.showAtLocation(view, Gravity.LEFT | Gravity.TOP, location[0] + view.getMeasuredWidth() - sendPopupLayout.getMeasuredWidth() + AndroidUtilities.dp(8), location[1] - sendPopupLayout.getMeasuredHeight() - AndroidUtilities.dp(2));
             sendPopupWindow.dimBehind();
-            if (!NekoConfig.disableVibration.Bool()) {
-                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-            }
+            if (!NekoConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
 
             return false;
         });
@@ -831,34 +820,18 @@ public class DocumentSelectActivity extends BaseFragment {
         return fragmentView;
     }
 
-
     private void translateComment(Locale target) {
-
-        TranslateDb db = TranslateDb.forLocale(target);
         String origin = commentTextView.getText().toString();
-
-        if (db.contains(origin)) {
-
-            String translated = db.query(origin);
-            commentTextView.getEditText().setText(translated);
-
-            return;
-
-        }
-
         Translator.translate(target, origin, new Translator.Companion.TranslateCallBack() {
 
             final AtomicBoolean cancel = new AtomicBoolean();
             AlertDialog status = AlertUtil.showProgress(getParentActivity());
 
             {
-
                 status.setOnCancelListener((__) -> {
                     cancel.set(true);
                 });
-
                 status.show();
-
             }
 
             @Override
@@ -876,9 +849,7 @@ public class DocumentSelectActivity extends BaseFragment {
                     Translator.translate(origin, this);
                 });
             }
-
         });
-
     }
 
     private boolean onItemClick(View view, ListItem item) {
@@ -1032,7 +1003,7 @@ public class DocumentSelectActivity extends BaseFragment {
         }
     }
 
-    private void sendSelectedPhotos(HashMap<Object, Object> photos, ArrayList<Object> order, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+    private void sendSelectedPhotos(HashMap<Object, Object> photos, ArrayList<Object> order, boolean notify, int scheduleDate) {
         if (photos.isEmpty() || delegate == null || sendPressed) {
             return;
         }
@@ -1062,7 +1033,7 @@ public class DocumentSelectActivity extends BaseFragment {
         delegate.didSelectPhotos(media, notify, scheduleDate);
     }
 
-    private void sendSelectedFiles(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+    private void sendSelectedFiles(boolean notify, int scheduleDate) {
         if (selectedFiles.size() == 0 || delegate == null || sendPressed) {
             return;
         }
@@ -1193,8 +1164,8 @@ public class DocumentSelectActivity extends BaseFragment {
         }
     }
 
-    private boolean canClosePicker(boolean invoked) {
-        if (invoked && !history.isEmpty()) {
+    private boolean canClosePicker() {
+        if (history.size() > 0) {
             HistoryEntry he = history.remove(history.size() - 1);
             actionBar.setTitle(he.title);
             if (he.dir != null) {
@@ -1212,10 +1183,10 @@ public class DocumentSelectActivity extends BaseFragment {
     @Override
     public boolean onBackPressed(boolean invoked) {
         if (commentTextView != null && commentTextView.isPopupShowing()) {
-            if (invoked) commentTextView.hidePopup(true);
+            commentTextView.hidePopup(true);
             return false;
         }
-        if (!canClosePicker(invoked)) {
+        if (!canClosePicker()) {
             return false;
         }
         return super.onBackPressed(invoked);
@@ -1309,7 +1280,7 @@ public class DocumentSelectActivity extends BaseFragment {
         if (getParentActivity() == null) {
             return;
         }
-        new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString("NekoX", R.string.NekoX)).setMessage(error).setPositiveButton(LocaleController.getString("OK", R.string.OK), null).show();
+        new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.MSNgram)).setMessage(error).setPositiveButton(LocaleController.getString("OK", R.string.OK), null).show();
     }
 
     @SuppressLint("NewApi")
@@ -1408,7 +1379,7 @@ public class DocumentSelectActivity extends BaseFragment {
         ListItem fs = new ListItem();
 
         try {
-            File telegramPath = EnvUtil.getTelegramPath();
+            File telegramPath = SharedConfig.getTelegramPath();
             if (telegramPath.exists()) {
                 fs = new ListItem();
                 fs.title = "Telegram";
@@ -1692,7 +1663,7 @@ public class DocumentSelectActivity extends BaseFragment {
 
     @Override
     public ArrayList<ThemeDescription> getThemeDescriptions() {
-        return CollectionUtil.toList(new ThemeDescription(sizeNotifierFrameLayout, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_dialogBackground),
+        return new ArrayList<>(Arrays.asList(new ThemeDescription(sizeNotifierFrameLayout, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_dialogBackground),
 
                 new ThemeDescription(actionBar, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_dialogBackground),
                 new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_ITEMSCOLOR, null, null, null, null, Theme.key_dialogTextBlack),
@@ -1724,6 +1695,7 @@ public class DocumentSelectActivity extends BaseFragment {
 
                 new ThemeDescription(writeButton, ThemeDescription.FLAG_IMAGECOLOR, null, null, null, null, Theme.key_dialogFloatingIcon),
                 new ThemeDescription(writeButton, ThemeDescription.FLAG_BACKGROUNDFILTER, null, null, null, null, Theme.key_dialogFloatingButton),
-                new ThemeDescription(writeButton, ThemeDescription.FLAG_BACKGROUNDFILTER | ThemeDescription.FLAG_DRAWABLESELECTEDSTATE, null, null, null, null, Build.VERSION.SDK_INT >= 21 ? Theme.key_dialogFloatingButtonPressed : Theme.key_dialogFloatingButton));
+                new ThemeDescription(writeButton, ThemeDescription.FLAG_BACKGROUNDFILTER | ThemeDescription.FLAG_DRAWABLESELECTEDSTATE, null, null, null, null, Build.VERSION.SDK_INT >= 21 ? Theme.key_dialogFloatingButtonPressed : Theme.key_dialogFloatingButton))
+        );
     }
 }

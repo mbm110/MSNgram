@@ -74,9 +74,9 @@ import java.util.ArrayList;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.CloudStorageHelper;
 import tw.nekomimi.nekogram.helpers.UserHelper;
-import tw.nekomimi.nekogram.utils.VibrateUtil;
-import tw.nekomimi.nekogram.ui.MessageHelper;
-import xyz.nextalone.nagram.NaConfig;
+import tw.nekomimi.nekogram.helpers.MessageHelper;
+import tw.nekomimi.nekogram.utils.AndroidUtil;
+import com.msngram.NaConfig;
 
 public abstract class BaseFragment {
 
@@ -329,6 +329,12 @@ public abstract class BaseFragment {
     }
 
     public boolean isActionBarCrossfadeEnabled() {
+        if (NaConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_SPRING) {
+            if (getLastStoryViewer() != null && getLastStoryViewer().attachedToParent()) {
+                return false;
+            }
+            return actionBar != null && !actionBar.isActionModeShowed();
+        }
         return actionBar != null;
     }
 
@@ -392,7 +398,7 @@ public abstract class BaseFragment {
         setParentLayout(fragment.parentLayout);
         fragmentView = createView(parentLayout.getView().getContext());
         if (NekoConfig.disableVibration.Bool()) {
-            VibrateUtil.disableHapticFeedback(fragmentView);
+            AndroidUtil.disableHapticFeedback(fragmentView);
         }
     }
 
@@ -525,7 +531,7 @@ public abstract class BaseFragment {
         }
 
         if (hasForceLightStatusBar() && !AndroidUtilities.isTablet() && getParentLayout().getLastFragment() == this && getParentActivity() != null && !finishing) {
-            AndroidUtilities.setLightStatusBar(getParentActivity(), Theme.getColor(Theme.key_actionBarDefault) == Color.WHITE);
+            AndroidUtilities.setLightStatusBar(getParentActivity(), ColorUtils.calculateLuminance(Theme.getColor(Theme.key_actionBarDefault)) > 0.7f);
         }
 
         if (sheetsStack != null) {
@@ -1473,7 +1479,7 @@ public abstract class BaseFragment {
     @Deprecated
     public boolean isSupportEdgeToEdge() {
         // warn: overridden method must return a constant
-        return NaConfig.INSTANCE.getForceEdgeToEdge().Bool();
+        return false;
     }
 
     public boolean drawEdgeNavigationBar() {
@@ -1507,7 +1513,7 @@ public abstract class BaseFragment {
     }
 
 
-    public void dumpCanvas() {
+    protected void dumpCanvas() {
         AndroidUtilities.dumpCanvas(fragmentView);
     }
 }

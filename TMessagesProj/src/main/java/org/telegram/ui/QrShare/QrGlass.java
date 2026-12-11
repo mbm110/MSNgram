@@ -17,7 +17,7 @@ import android.graphics.SweepGradient;
 
 import java.util.HashMap;
 
-import xyz.nextalone.nagram.NaConfig;
+import com.msngram.NaConfig;
 
 /**
  * The parts of the QR glass shared by every view that draws it (the QR screen, the scanner, the emoji islands): the top

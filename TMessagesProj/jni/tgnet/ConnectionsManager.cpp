@@ -15,7 +15,6 @@
 #include <fcntl.h>
 #include <memory.h>
 #include <openssl/rand.h>
-#include <openssl/sha.h>
 #include <zlib.h>
 #include <memory>
 #include <string>
@@ -39,7 +38,7 @@
 #ifdef ANDROID
 #include <jni.h>
 JavaVM *javaVm = nullptr;
-JNIEnv *jniEnv[MAX_ACCOUNT_COUNT] = {};
+JNIEnv *jniEnv[MAX_ACCOUNT_COUNT];
 jclass jclass_ByteBuffer = nullptr;
 jmethodID jclass_ByteBuffer_allocateDirect = nullptr;
 #endif
@@ -137,25 +136,40 @@ ConnectionsManager::~ConnectionsManager() {
     pthread_mutex_destroy(&mutex);
 }
 
-std::vector<ConnectionsManager*> ConnectionsManager::_instances = std::vector<ConnectionsManager*>(10);
-
 ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
-    static std::mutex _new_mutex;
-
-    std::lock_guard<std::mutex> lock(_new_mutex);
-
-    if (instanceNum < 0) {
-        instanceNum = 0;
+    switch (instanceNum) {
+        case 0:
+            static ConnectionsManager instance0(0);
+            return instance0;
+        case 1:
+            static ConnectionsManager instance1(1);
+            return instance1;
+        case 2:
+            static ConnectionsManager instance2(2);
+            return instance2;
+        case 3:
+            static ConnectionsManager instance3(3);
+            return instance3;
+        case 4:
+            static ConnectionsManager instance4(4);
+            return instance4;
+        case 5:
+            static ConnectionsManager instance5(5);
+            return instance5;
+        case 6:
+            static ConnectionsManager instance6(6);
+            return instance6;
+        case 7:
+            static ConnectionsManager instance7(7);
+            return instance7;
+        case 8:
+            static ConnectionsManager instance8(8);
+            return instance8;
+        case 9:
+        default:
+            static ConnectionsManager instance9(9);
+            return instance9;
     }
-
-    if (instanceNum >= static_cast<int32_t>(_instances.size())) {
-        _instances.resize(instanceNum + 10, nullptr);
-    }
-
-    if (_instances[instanceNum] == nullptr) {
-        _instances[instanceNum] = new ConnectionsManager(instanceNum);
-    }
-    return *_instances[instanceNum];
 }
 
 int ConnectionsManager::callEvents(int64_t now) {
@@ -698,7 +712,7 @@ void ConnectionsManager::onConnectionClosed(Connection *connection, int reason) 
     if (connection->getConnectionType() == ConnectionTypeGeneric) {
         if (datacenter->getDatacenterId() == currentDatacenterId) {
             sendingPing = false;
-            if (networkAvailable && !networkPaused && !connection->isSuspended() && (proxyAddress.empty() || connection->hasTlsHashMismatch())) {
+            if (!connection->isSuspended() && (proxyAddress.empty() || connection->hasTlsHashMismatch())) {
                 if (reason == 2) {
                     disconnectTimeoutAmount += connection->getTimeout();
                 } else {
@@ -792,10 +806,6 @@ void ConnectionsManager::onConnectionClosed(Connection *connection, int reason) 
 void ConnectionsManager::onConnectionConnected(Connection *connection) {
     Datacenter *datacenter = connection->getDatacenter();
     ConnectionType connectionType = connection->getConnectionType();
-    if (disconnectTimeoutAmount > 0 && connection->getConnectionType() == ConnectionTypeGeneric && datacenter->getDatacenterId() == currentDatacenterId) {
-        if (LOGS_ENABLED) DEBUG_D("reset disconnect timeout");
-        disconnectTimeoutAmount = 0;
-    }
     if ((connectionType == ConnectionTypeGeneric || connectionType == ConnectionTypeGenericMedia) && datacenter->isHandshakingAny()) {
         datacenter->onHandshakeConnectionConnected(connection);
         return;
@@ -3964,56 +3974,6 @@ void ConnectionsManager::checkProxyInternal(ProxyCheckInfo *proxyCheckInfo) {
             proxyCheckQueue.push_back(std::unique_ptr<ProxyCheckInfo>(proxyCheckInfo));
         }
     }
-}
-
-void ConnectionsManager::importAuthKey(uint32_t dcId, const uint8_t *keyBytes) {
-    scheduleTask([this, dcId, keyBytes]() {
-        Datacenter *datacenter = getDatacenterWithId(dcId);
-        if (datacenter == nullptr) {
-            DEBUG_E("datacenter %u not found", dcId);
-            return;
-        }
-
-        uint8_t sha1Buffer[SHA_DIGEST_LENGTH];
-        SHA1(keyBytes, 256, sha1Buffer);
-        int64_t newAuthKeyId = *(int64_t *)(sha1Buffer + 12);
-
-        if (datacenter->authKeyPerm != nullptr) {
-            delete datacenter->authKeyPerm;
-            datacenter->authKeyPerm = nullptr;
-        }
-
-        datacenter->authKeyPerm = new ByteArray((uint8_t *) keyBytes, 256);
-        datacenter->authKeyPermId = newAuthKeyId;
-
-        if (datacenter->authKeyTemp != nullptr) {
-            delete datacenter->authKeyTemp;
-            datacenter->authKeyTemp = nullptr;
-            datacenter->authKeyTempId = 0;
-        }
-
-        currentDatacenterId = dcId;
-        movingToDatacenterId = DEFAULT_DATACENTER_ID;
-
-        datacenter->recreateSessions(HandshakeTypeAll);
-
-        saveConfig();
-
-        DEBUG_D("successfully imported authKey for DC %u (authKeyId=%lld)", dcId, (long long)newAuthKeyId);
-    });
-}
-
-ByteArray *ConnectionsManager::exportAuthKey(uint32_t dcId) {
-    if (dcId == 0) {
-        dcId = currentDatacenterId;
-    }
-
-    Datacenter *datacenter = getDatacenterWithId(dcId);
-    if (datacenter == nullptr || datacenter->authKeyPerm == nullptr) {
-        return nullptr;
-    }
-
-    return new ByteArray(datacenter->authKeyPerm);
 }
 
 #ifdef ANDROID

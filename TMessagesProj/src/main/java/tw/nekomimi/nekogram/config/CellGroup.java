@@ -1,10 +1,6 @@
 package tw.nekomimi.nekogram.config;
 
-import android.view.View;
-import android.view.ViewGroup;
-
-import androidx.recyclerview.widget.RecyclerView;
-
+import org.telegram.messenger.FileLog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.RecyclerListView;
 
@@ -20,6 +16,9 @@ public class CellGroup {
     public static final int ITEM_TYPE_HEADER = 4;
     public static final int ITEM_TYPE_TEXT_DETAIL = 5;
     public static final int ITEM_TYPE_TEXT = 6;
+    public static final int ITEM_TYPE_TEXT_CHECK_ICON = 7;
+    public static final int ITEM_TYPE_CHECK2 = 8;
+    public static final int ITEM_TYPE_CHECK_BOX = 9;
 
     public BaseFragment thisFragment;
     public RecyclerListView listView;
@@ -33,6 +32,10 @@ public class CellGroup {
         this.rows = new ArrayList<>();
     }
 
+    public RecyclerListView.SelectionAdapter getListAdapter() {
+        return listAdapter;
+    }
+
     public void setListAdapter(RecyclerListView lv, RecyclerListView.SelectionAdapter la) {
         this.listView = lv;
         this.listAdapter = la;
@@ -41,13 +44,6 @@ public class CellGroup {
     public AbstractConfigCell appendCell(AbstractConfigCell cell) {
         cell.bindCellGroup(this);
         this.rows.add(cell);
-        return cell;
-    }
-
-    public AbstractConfigCell appendCell(AbstractConfigCell cell, boolean display) {
-        cell.bindCellGroup(this);
-        if (display) // For censored features, don't show it forever.
-            this.rows.add(cell);
         return cell;
     }
 
@@ -60,27 +56,8 @@ public class CellGroup {
         try {
             callBackSettingsChanged.run(key, newValue);
         } catch (Exception e) {
-
+            FileLog.e(e);
         }
-    }
-
-    public interface OnBindViewHolder {
-        void onBindViewHolder(RecyclerView.ViewHolder holder);
-    }
-
-    //Utils
-    public static void hideItemFromRecyclerView(View cell, boolean hide) {
-        if (cell == null) return;
-        if (cell != null) return; //TODO hideItemFromRecyclerView
-        ViewGroup.LayoutParams params = cell.getLayoutParams();
-        if (hide) {
-            cell.setVisibility(View.GONE);
-            params.height = 0;
-        } else {
-            cell.setVisibility(View.VISIBLE);
-            params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-        }
-        cell.setLayoutParams(params);
     }
 
     public boolean needSetDivider(AbstractConfigCell cell) {

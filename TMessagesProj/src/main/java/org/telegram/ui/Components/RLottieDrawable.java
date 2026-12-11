@@ -57,9 +57,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import me.vkryl.core.reference.ReferenceList;
-
 import tw.nekomimi.nekogram.NekoConfig;
+import me.vkryl.core.reference.ReferenceList;
 
 public class RLottieDrawable extends BitmapDrawable implements Animatable, BitmapsCache.Cacheable {
 
@@ -1203,12 +1202,13 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
     private void performVibration() {
         if (vibrationPattern != null && allowVibration) {
             Integer force = vibrationPattern.get(currentFrame - 1);
-            if (force != null && !NekoConfig.disableVibration.Bool()) {
+            if (force != null) {
                 try {
                     Activity activity = LaunchActivity.instance;
                     if (activity == null) activity = BubbleActivity.instance;
-                    activity.getWindow().getDecorView().performHapticFeedback(force == 1 ? HapticFeedbackConstants.LONG_PRESS : HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                } catch (Exception ignored) {}
+                    if (!NekoConfig.disableVibration.Bool()) activity.getWindow().getDecorView().performHapticFeedback(force == 1 ? HapticFeedbackConstants.LONG_PRESS : HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                        } catch (Exception ignored) {}
+
             }
         }
     }

@@ -161,10 +161,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import com.msngram.helper.LocalPeerColorHelper;
 import me.vkryl.core.BitwiseUtils;
 import me.vkryl.core.reference.ReferenceList;
-
-import xyz.nextalone.nagram.helper.LocalPeerColorHelper;
 
 public class PeerColorActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1273,7 +1272,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                     buttonState.subText = null;
                 }
             } else {
-                buttonState.text = !getUserConfig().isPremium() && !isChannel ? buttonLocked : (selectedEmojiCollectible != null ? buttonCollectible : buttonUnlocked);
+                buttonState.text = !getUserConfig().isPremiumOrLocal() && !isChannel ? buttonLocked : (selectedEmojiCollectible != null ? buttonCollectible : buttonUnlocked);
                 buttonState.subText = null;
             }
             if (getButtonPage() == this) {
@@ -1888,7 +1887,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
 
     @Override
     public boolean onBackPressed(boolean invoked) {
-        if (!isChannel && hasUnsavedChanged() && getUserConfig().isPremium()) {
+        if (!isChannel && hasUnsavedChanged() && getUserConfig().isPremiumOrLocal()) {
             if (invoked) showUnsavedAlert();
             return false;
         }
@@ -1897,7 +1896,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
 
     @Override
     public boolean isSwipeBackEnabled(MotionEvent event) {
-        if (!isChannel && hasUnsavedChanged() && getUserConfig().isPremium()) {
+        if (!isChannel && hasUnsavedChanged() && getUserConfig().isPremiumOrLocal()) {
             return false;
         }
         return super.isSwipeBackEnabled(event);
@@ -1928,7 +1927,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         if (isChannel) {
             finishFragment();
         } else {
-            if (!getUserConfig().isPremium()) {
+            if (!getUserConfig().isPremiumOrLocal()) {
                 showDialog(new PremiumFeatureBottomSheet(PeerColorActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_NAME_COLOR, true));
                 return;
             }
@@ -1995,7 +1994,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
     private boolean applyingName, applyingProfile;
     private boolean applying;
     private void apply() {
-        if (applying || !isChannel && !getUserConfig().isPremium()) {
+        if (applying || !isChannel && !getUserConfig().isPremiumOrLocal()) {
             return;
         }
 
@@ -2040,7 +2039,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                         me.color.background_emoji_id = 0;
                     }
                 }
-                getConnectionsManager().sendRequest(req, null);
+                if (getUserConfig().isPremium()) getConnectionsManager().sendRequest(req, null);
             }
             if (
                     profilePage.selectedColor != UserObject.getProfileColorId(me) ||
@@ -2079,7 +2078,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                     me.profile_color.flags &=~ 2;
                     me.profile_color.background_emoji_id = 0;
                 }
-                getConnectionsManager().sendRequest(req, null);
+                if (getUserConfig().isPremium()) getConnectionsManager().sendRequest(req, null);
             }
             if (!eq(me.emoji_status, profilePage.selectedEmojiCollectible) && (profilePage.selectedEmojiCollectible != null || DialogObject.isEmojiStatusCollectible(me.emoji_status))) {
                 TLRPC.EmojiStatus new_emoji_status = new TLRPC.TL_emojiStatusEmpty();
@@ -3866,6 +3865,10 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         return a.collectible_id == b.collectible_id;
     }
 
+    @Override
+    public boolean isActionBarCrossfadeEnabled() {
+        return false;
+    }
 
     private void checkColors() {
         iBlur3SourceButtonColor.setColor(getThemedColor(Theme.key_windowBackgroundWhite));

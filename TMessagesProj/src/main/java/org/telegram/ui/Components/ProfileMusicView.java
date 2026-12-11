@@ -40,6 +40,8 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ProfileActivity;
 
+import com.msngram.NaConfig;
+
 public class ProfileMusicView extends View {
 
     private final Theme.ResourcesProvider resourcesProvider;
@@ -127,6 +129,10 @@ public class ProfileMusicView extends View {
 
     // Same color as ProfileActionsView buttons.
     public void setButtonColor(int color, boolean hasColorById) {
+        if (!hasColorById && NaConfig.INSTANCE.getDisableAvatarBlur().Bool()
+                && AndroidUtilities.computePerceivedBrightness(Theme.getColor(Theme.key_actionBarDefault, resourcesProvider)) > .8f) {
+            color = Theme.multAlpha(Theme.getColor(Theme.getActiveTheme().isMonet() ? Theme.key_chat_botKeyboardButtonBackground : Theme.key_windowBackgroundWhiteBlueText, resourcesProvider), .15f * 3);
+        }
         if (trailingView != null) trailingView.setButtonColor(color, hasColorById);
         if (buttonColor == color && this.hasColorById == hasColorById) return;
         buttonColor = color;

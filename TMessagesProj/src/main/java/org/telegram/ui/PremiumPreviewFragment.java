@@ -535,16 +535,16 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
         strokePaint.setShader(strokeShader);
         strokePaint.setStyle(Paint.Style.STROKE);
         shader = new LinearGradient(
-                0, 0, 0, 100,
-                new int[]{
-                        Theme.getColor(Theme.key_premiumGradient4),
-                        Theme.getColor(Theme.key_premiumGradient3),
-                        Theme.getColor(Theme.key_premiumGradient2),
-                        Theme.getColor(Theme.key_premiumGradient1),
-                        Theme.getColor(Theme.key_premiumGradient0)
-                },
-                new float[]{0f, 0.32f, 0.5f, 0.7f, 1f},
-                Shader.TileMode.CLAMP
+            0, 0, 0, 100,
+            new int[]{
+                Theme.getColor(Theme.key_premiumGradient4),
+                Theme.getColor(Theme.key_premiumGradient3),
+                Theme.getColor(Theme.key_premiumGradient2),
+                Theme.getColor(Theme.key_premiumGradient1),
+                Theme.getColor(Theme.key_premiumGradient0)
+            },
+            new float[]{0f, 0.32f, 0.5f, 0.7f, 1f},
+            Shader.TileMode.CLAMP
         );
         shader.setLocalMatrix(matrix);
         gradientPaint.setShader(shader);
@@ -1172,9 +1172,9 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
                     final MessagesController messagesController = MessagesController.getInstance(account);
                     if (!TextUtils.isEmpty(messagesController.premiumBotUsername)) {
                         launchActivity.setNavigateToPremiumBot(true);
-                        launchActivity.onNewIntent(new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/" + messagesController.premiumBotUsername + "?start=" + source)), (Browser.Progress) null);
+                        launchActivity.onNewIntent(new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/" + messagesController.premiumBotUsername + "?start=" + source)).putExtra("internal", true), (Browser.Progress) null);
                     } else if (!TextUtils.isEmpty(messagesController.premiumInvoiceSlug)) {
-                        launchActivity.onNewIntent(new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$" + messagesController.premiumInvoiceSlug)), (Browser.Progress) null);
+                        launchActivity.onNewIntent(new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$" + messagesController.premiumInvoiceSlug)).putExtra("internal", true), (Browser.Progress) null);
                     }
                 } else {
                     final Uri uri = Uri.parse(selectedTier.subscriptionOption.bot_url);
@@ -1234,8 +1234,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
                     }
                     if (fragment != null && fragment.getParentActivity() instanceof LaunchActivity) {
                         try {
-                            if (!NekoConfig.disableVibration.Bool())
-                            fragment.getFragmentView().performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                            if (!NekoConfig.disableVibration.Bool()) fragment.getFragmentView().performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                         } catch (Exception ignored) {}
                         ((LaunchActivity) fragment.getParentActivity()).getFireworksOverlay().start();
                     }
@@ -1515,14 +1514,14 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
 
     private class Adapter extends RecyclerListView.SelectionAdapter {
         private final static int TYPE_PADDING = 0,
-                TYPE_FEATURE = 1,
-                TYPE_SHADOW_SECTION = 2,
-                TYPE_BUTTON = 3,
-                TYPE_HELP_US = 4,
-                TYPE_SHADOW = 5,
-                TYPE_BOTTOM_PADDING = 6,
-                TYPE_HEADER = 7,
-                TYPE_CHECK = 8;
+            TYPE_FEATURE = 1,
+            TYPE_SHADOW_SECTION = 2,
+            TYPE_BUTTON = 3,
+            TYPE_HELP_US = 4,
+            TYPE_SHADOW = 5,
+            TYPE_BOTTOM_PADDING = 6,
+            TYPE_HEADER = 7,
+            TYPE_CHECK = 8;
 
         @NonNull
         @Override
@@ -2012,7 +2011,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
             } else if (!BuildVars.useInvoiceBilling() && currentSubscriptionTier != null && !Objects.equals(BillingController.getInstance().getLastPremiumTransaction(),
                     currentSubscriptionTier.subscriptionOption != null ? currentSubscriptionTier.subscriptionOption.transaction != null ?
                             currentSubscriptionTier.subscriptionOption.transaction.replaceAll(TRANSACTION_PATTERN, "$1") : null : null) ||
-                    currentSubscriptionTier != null && currentSubscriptionTier.getMonths() == 12) {
+                                currentSubscriptionTier != null && currentSubscriptionTier.getMonths() == 12) {
                 subscriptionTiers.clear();
                 currentSubscriptionTier = null;
             }

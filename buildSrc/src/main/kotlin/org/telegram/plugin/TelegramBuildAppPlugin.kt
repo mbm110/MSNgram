@@ -9,7 +9,6 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
 import org.telegram.tasks.GenerateStringResourceIdsAssetTask
 import org.telegram.tasks.GenerateLottieMetadataAssetFileTask
-import org.telegram.tasks.TelegramNamespaceStringsTask
 import org.telegram.tasks.TelegramStringsTask
 
 class TelegramBuildAppPlugin : Plugin<Project> {
@@ -25,21 +24,19 @@ class TelegramBuildAppPlugin : Plugin<Project> {
             val task = project.tasks.register<TelegramStringsTask>(
                 "generate${suffix}TelegramStrings"
             ) {
+                // The generated namespace must include every string resource file.
+                // Custom MSNgram/Neko settings live in strings_na*.xml and are
+                // resolved through the same R.string -> hash binding as Telegram
+                // strings. Omitting them produces LOC_ERR for every custom label.
                 stringsXml.from(
                     telegramModule.fileTree("src/main/res/values") {
-                        include("strings.xml")
-                    },
-                    project.fileTree("src/main/res/values") {
-                        include("strings.xml")
+                        include("strings*.xml")
                     }
                 )
 
                 localizationFiles.from(
                     telegramModule.fileTree("src/main/res") {
-                        include("values-*/strings.xml")
-                    },
-                    project.fileTree("src/main/res") {
-                        include("values-*/strings.xml")
+                        include("values-*/strings*.xml")
                     }
                 )
 
@@ -61,7 +58,7 @@ class TelegramBuildAppPlugin : Plugin<Project> {
                     )
                 )
 
-                resourcePackageName.set((variant as ApplicationVariant).applicationId)
+                resourcePackageName.set("org.telegram.messenger")
             }
 
             variant.sources.res?.addGeneratedSourceDirectory(
@@ -98,42 +95,6 @@ class TelegramBuildAppPlugin : Plugin<Project> {
                     }
                 }
             }
-        }
-
-        androidComponents.onVariants { variant ->
-            val suffix = variant.name.replaceFirstChar { it.uppercase() }
-            val namespaceTask = project.tasks.register<TelegramNamespaceStringsTask>(
-                "generate${suffix}NamespaceStrings"
-            ) {
-                stringsXml.from(
-                    telegramModule.fileTree("src/main/res/values") {
-                        include("strings_*.xml")
-                    },
-                    project.fileTree("src/main/res/values") {
-                        include("strings_*.xml")
-                    }
-                )
-
-                localizationFiles.from(
-                    telegramModule.fileTree("src/main/res") {
-                        include("values-*/strings_*.xml")
-                    },
-                    project.fileTree("src/main/res") {
-                        include("values-*/strings_*.xml")
-                    }
-                )
-
-                assetsOutputDir.set(
-                    project.layout.buildDirectory.dir(
-                        "generated/namespaceStrings/${variant.name}/assets"
-                    )
-                )
-            }
-
-            variant.sources.assets?.addGeneratedSourceDirectory(
-                namespaceTask,
-                TelegramNamespaceStringsTask::assetsOutputDir
-            )
         }
 
         androidComponents.onVariants { variant ->

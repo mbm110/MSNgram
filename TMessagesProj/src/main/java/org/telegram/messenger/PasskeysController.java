@@ -345,7 +345,8 @@ public class PasskeysController {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 CredentialManager.create(activity).createSettingsPendingIntent().send();
             }
-        } catch (PendingIntent.CanceledException ignored) {}
+        } catch (PendingIntent.CanceledException ignored) {
+        }
     }
 
     public static <T> Continuation<T> ktxCallback(Utilities.Callback2<T, Throwable> done) {

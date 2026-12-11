@@ -1,238 +1,52 @@
-# Nagram
+# MSNgram
 
-Nagram is a third-party Telegram client based on [NekoX](https://web.archive.org/web/20240306062834/https://github.com/NekoX-Dev/NekoX) with some modifications.
+<p align="center"><img src="docs/branding/MSNgram.png" width="192" alt="MSNgram ribbon M icon"></p>
 
-- Official Site: <https://nagram.app>
-- Channel: <https://t.me/nagram_channel>
-- Assets: <https://t.me/nagram_assets>
-- Releases: <https://github.com/NextAlone/Nagram/releases>
-- Issues: <https://github.com/NextAlone/Nagram/issues>
-- Issues (Telegram): <https://t.me/na_gram_reports/18>
+MSNgram is an Android Telegram client based on [Nagram X](https://github.com/risin42/NagramX), with the WEB Proxy transport ported from [Nagram](https://github.com/NextAlone/Nagram).
 
-## Branding
+- Telegram messaging with inherited customization and privacy settings.
+- SOCKS5, MTProto and WEB Proxy connections.
+- WEB Proxy import and sharing through `tg://webproxy` and `https://t.me/webproxy` links.
+- Cyan, blue, and teal folded-ribbon M launcher icons and notification branding.
 
-Nagram's source code is licensed under GPLv3. The Nagram name and project
-identity belong to [@NextAlone](https://github.com/NextAlone); the Nagram
-application icon artwork is copyright © MaitungTM. These are separate brand
-assets. Modified, forked, and third-party distributions must use distinct
-branding and replace the Nagram brand assets. See [BRANDING.md](BRANDING.md)
-for the complete policy.
+[Source](https://github.com/mbm110/MSNgram) · [Releases](https://github.com/mbm110/MSNgram/releases) · [Transport notes](WEB_PROXY_PORT.md)
 
-## Additional feature over Nagram
+## Installation identity
 
-1. Nice icon (copyright © MaitungTM)
-2. Combine message
-3. Editable text style 
-4. Forced copy
-5. Invert reply
-6. Quick reply in longClick menu (thanks to @blxueya)
-7. Undo and Redo
-8. Scrollable chat preview (thanks to TeleTux)
-9. Noise suppress and voice enhance (thanks to )
+MSNgram uses the application ID `com.msngram.messenger`, version `13.1.2` (1270). It retains the package and signing key used by the previous MSNgram release, so compatible updates can be installed without removing the existing app. The release signing certificate SHA-256 is:
 
-----
-
-## NekoX Changes
-
-- Most of Nekogram's features
-- Unlimited login accounts
-- **Proxy**
-    - Built-in VMess, Shadowsocks, SSR, Trojan-GFW proxies support (No longer maintained)
-    - Built-in public proxy (WebSocket relay via Cloudflare CDN), [documentation and for PC](https://github.com/arm64v8a/NekoXProxy)
-    - Proxy subscription support
-    - Ipv6 MTProxy support
-    - Able to parse all proxy subscription format: SIP008, ssr, v2rayN, vmess1, shit ios app formats, clash config and more
-    - Proxies import and export, remarks, speed measurement, sorting, delete unusable nodes, etc
-    - Scan the QR code (any link, can add a proxy)
-    - The ( vmess / vmess1 / ss / ssr / trojan ) proxy link in the message can be clicked
-    - Allow auto-disabling proxy when VPN is enabled
-    - Proxy automatic switcher
-    - Don't alert "Proxy unavailable" for non-current account
-- **Stickers**
-    - Custom [Emoji packs](https://web.archive.org/web/20221126140435/https://github.com/NekoX-Dev/NekoX/wiki/emoji)
-    - Add stickers without sticker pack
-    - Sticker set list backup / restore / share
-- **Internationalization**
-    - OpenCC Chinese Convert
-    - Full InstantView translation support
-    - Translation support for selected text on input and in messages
-    - Google Cloud Translate / Yandex.Translate support
-    - Force English emoji keywords to be loaded
-    - Persian calendar support
-- **Additional Options**
-    - Option to disable vibration
-    - Dialog sorting is optional "Unread and can be prioritized for reminding" etc
-    - Option to skip "regret within five seconds"
-    - Option to not send comment first when forwarding
-    - Option to use nekox chat input menu: replace record button with a menu which contains an switch to control link preview (enabled by default)
-    - Option to disable link preview by default: to prevent the server from knowing that the link is shared through Telegram.
-    - Option to ignore Android-only content restrictions (except for the Play Store version).
-    - Custom cache directory (supports external storage)
-    - Custom server (official, test DC)
-    - Option to block others from starting a secret chat with you
-    - Option to disable trending
-- **Additional Actions**
-    - Allow clicking on links in self profile
-    - Delete all messages in group
-    - Unblock all users support
-    - Login via QR code
-    - Scan and confirm the login QR code directly
-    - Allow clearing app data
-    - Proxies, groups, channels, sticker packs are able to be shared as QR codes
-    - Add "@Name" when long-pressing @user option
-    - Allow creating a group without inviting anyone
-    - Allow upgrading a group to a supergroup
-    - Mark dialogs as read using tab menu
-    - Enabled set auto delete timer option for private chats and private groups
-    - Support saving multiple selected messages to Saved Messages
-    - Support unpinning multiple selected messages
-    - View stats option for messages
-- **Optimization**
-    - Keep the original file name when downloading files
-    - View the data center you belong to when you don't have an avatar
-    - Enhanced notification service, optional version without Google Services
-    - Improved session dialog
-    - Improved link long click menu
-    - Improved hide messages from blocked users feature
-    - Don't process cleanup draft events after opening chat
-- **Others**
-    - OpenKeychain client (sign / verify / decrypt / import)
-    - Text replacer
-- **UI**
-    - Telegram X style menu for unpinning messages
-    - Built-in Material Design themes / Telegram X style icons
-- And more :)
-
-## API and Protocol documentation
-
-Telegram API manuals: <https://core.telegram.org/api>
-
-MTProto protocol manuals: <https://core.telegram.org/mtproto>
-
-## Compilation Guide
-
-**NOTE: For Windows users, please consider using a Linux VM (such as WSL2) or dual booting.**
-
-Environment:
-
-- Linux distribution based on Debian or Arch Linux, or macOS
-
-- Optional: `ccache` in `PATH` speeds up rebuilding the native code.
-
-  The third-party native libraries (FFmpeg, BoringSSL, libvpx, ...) are committed prebuilt under
-  **TMessagesProj/jni/prebuild/lib**; the `build_*.sh` scripts there, and the tools they need
-  (`go`, `yasm`, `make`, ...), are only for regenerating them.
-- Android SDK: `build-tools;33.0.0` `platforms;android-33` `ndk;27.2.12479018` `cmake;3.18.1` `cmake;3.22.1` (the default location is **$HOME/Android/SDK**, otherwise you need to specify **$ANDROID_HOME** for it)
-
-  It is recommended to use [Android Studio](https://developer.android.com/studio) to install, but you can also use `sdkmanager` command on distributions based on Debian:
-
-  ```shell
-  sudo apt install sdkmanager
-  sdkmanager --sdk_root $HOME/Android/SDK --install "build-tools;33.0.0" "platforms;android-33" "ndk;27.2.12479018" "cmake;3.18.1" "cmake;3.22.1"
-  ```
-
-Build: 
-
-1. Checkout submodules
-
-   ```shell
-   git submodule update --init --recursive
-   ```
-
-   The build applies **TMessagesProj/jni/patches** to `tgcalls` itself. When an update moves the `tgcalls`
-   submodule, add `--force` so the patched files are reset before the new commit is checked out.
-
-2. Disable signature check by removing the following lines in **TMessagesProj/jni/jni.c**:
-   ```c
-    if (verifySign(env) != JNI_OK) {
-        return JNI_ERR;
-    }
-   ```
-
-3. Fill out `TELEGRAM_APP_ID` and `TELEGRAM_APP_HASH` in **local.properties** (from [Telegram Developer](https://my.telegram.org/auth))
-
-4. Replace **TMessagesProj/google-services.json** if you want FCM to work.
-
-5. Replace **release.keystore** with yours and fill out `ALIAS_NAME`, `KEYSTORE_PASS` and `ALIAS_PASS` in **local.properties**.
-
-6. Build with Gradle (the native code is compiled as part of the build):
-
-   ```shell
-   ./gradlew assemble<Release/Debug>
-   ```
-
-----
-
-## Compilation with GitHub Action
-
-1. Create your own `release.keystore` to replace `TMessagesProj/release.keystore`.
-
-2. Prepare LOCAL_PROPERTIES
-
-- KEYSTORE_PASS: from your keystore
-- ALIAS_NAME: from your keystore
-- ALIAS_PASS: from your keystore
-- TELEGRAM_APP_ID: from [Telegram Developer](https://my.telegram.org/auth)
-- TELEGRAM_APP_HASH: from [Telegram Developer](https://my.telegram.org/auth)
-
-```env
-KEYSTORE_PASS=123456
-ALIAS_NAME=key0
-ALIAS_PASS=123456
-TELEGRAM_APP_ID=123456
-TELEGRAM_APP_HASH=abcdefg
+```text
+2A:6A:D2:B3:B9:32:6C:C6:B0:CD:85:06:3D:A4:62:30:DD:C5:58:75:11:CB:97:8E:86:29:18:38:49:13:EF:AA
 ```
 
-Then, use base64 to encode the above.
+Existing release APKs retain their original names and contents. This source rebrand does not replace those binaries. The original upstream application has a different package/signing identity.
 
-3. Add Repo Action Secrets
+## WEB Proxy
 
-- LOCAL_PROPERTIES: from step 2
-- HELPER_BOT_TOKEN: from telegram [@Botfather](https://t.me/Botfather), such as `1111:abcd`; the bot that keeps the in-app update metadata
-- NAGRAM_CHANNEL_BOT_TOKEN, NAGRAM_API_ID, NAGRAM_API_HASH: the bot that posts the builds to the channels, and the Telegram API credentials its Bot API server runs with
+Open Settings → Data and Storage → Proxy Settings → Add Proxy → WEB Proxy. Supply a compatible WEB Proxy server and its 16-byte MTProxy secret. Ordinary HTTP or SOCKS servers do not provide this transport.
 
-   The channels are repository variables: NAGRAM_CHANNEL_ASSETS_CHAT_ID gets every build, NAGRAM_CHANNEL_CHAT_ID gets a copy of the releases. Nothing is posted while the token or the channels are not set. A release needs its notes in `docs/releases/<version code>.md`, with optional English notes in `<version code>.en.md`.
+A recent Android System WebView is required for WEB Proxy connections; see [WEB_PROXY_PORT.md](WEB_PROXY_PORT.md).
 
-   The GitLab pipeline posts to its own channel instead, with the HELPER_BOT_TARGET CI/CD variable holding the chat id, such as `-1001234567890`.
+## Development
 
-4. Disable signature check by removing the following lines in **TMessagesProj/jni/jni.c**:
-   ```c
-    if (verifySign(env) != JNI_OK) {
-        return JNI_ERR;
-    }
-   ```
+```bash
+git clone --recursive --shallow-submodules https://github.com/mbm110/MSNgram.git
+```
 
-5. Run Release Build
+The dedicated **MSNgram Release APKs** workflow (`.github/workflows/webproxy.yml`) runs on pushes to `dev` or manual dispatch. It builds ARM32 and ARM64 signed APKs and checks the application label, package, signing certificate and native libraries. Building requires the existing `WEBPROXY_KEYSTORE_BASE64`, `WEBPROXY_KEYSTORE_PASSWORD` and `WEBPROXY_KEY_ALIAS` repository secrets. Preserve that signing key for installation updates. Do not commit keys or credentials.
 
-## FAQ
+For an independent fork, obtain Telegram API credentials from [my.telegram.org](https://my.telegram.org/auth), configure the properties expected by `TMessagesProj/build.gradle`, and use your own Firebase configuration where needed. The bundled Firebase project is inherited from upstream, with client package matching adjusted for this fork. Renaming the client package does not register a Firebase app; configure a project you control for production push delivery. Automatic upstream APK updates are disabled because their installation identity differs from MSNgram.
 
-#### What is the differences between Nagram, NekoX and Nekogram?
+## Credits and license
 
-Developed by different developers, read the feature list above to understand the differences.
+MSNgram preserves the original project license and upstream contributions. See [LICENSE](LICENSE). Upstream channel and translation links in the About screen are labeled as upstream resources.
 
-#### I've encountered a bug!
-
-First, make sure you have the latest version installed (check the channel).
-
-Then, if the issue appears in the official Telegram client too, please submit it to the officials, (be careful not to show custom clients in the description and screenshots).
-
-Then, submit it to our [bot](https://t.me/OrIssuesBot).
-
-If you experience a *crash*, you also need to click on the version number at the bottom of the settings and select "Enable Log" and send it to us.
-
-## Localization
-
-Nagram is forked from Telegram, thus most locales follows the translations of Telegram for Android, checkout <https://translations.telegram.org/en/android/>.
-
-Is Nagram not in your language, or the translation is incorrect or incomplete? Get involved in the translations on our [Weblate](https://xtaolabs.crowdin.com/nagram).
-
-[![Crowdin](https://badges.crowdin.net/e/156df3a631d257cc6b57301566d545fb/localized.svg)](https://xtaolabs.crowdin.com/nagram)
-
-## Thanks
-
-- [NekoX](https://web.archive.org/web/20240306062834/https://github.com/NekoX-Dev/NekoX)
-- [Nekogram](https://gitlab.com/Nekogram/Nekogram)
-- [Pigeongram](https://gitlab.com/JasonKhew96/Nekogram)
-- [Nullgram](https://github.com/qwq233/Nullgram)
-- [TeleTux](https://github.com/TeleTux/TeleTux)
-- [OwlGram](https://github.com/OwlGramDev/OwlGram)
+- [Telegram for Android](https://github.com/DrKLO/Telegram)
+- [Nagram X](https://github.com/risin42/NagramX)
+- [Nagram](https://github.com/NextAlone/Nagram)
+- [AyuGram](https://github.com/AyuGram/AyuGram4A)
+- [Cherrygram](https://github.com/arsLan4k1390/Cherrygram)
+- [Dr4iv3rNope](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram)
+- [exteraGram](https://github.com/exteraSquad/exteraGram)
+- [Nekogram](https://github.com/Nekogram/Nekogram)
+- [OctoGram](https://github.com/OctoGramApp/OctoGram)

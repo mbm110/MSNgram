@@ -10,7 +10,6 @@ import android.util.SparseArray;
 import androidx.annotation.Nullable;
 
 import org.telegram.messenger.BuildConfig;
-import org.telegram.messenger.BuildVars;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -388,7 +387,7 @@ public final class Choreographer60FpsContent implements Choreographer.FrameCallb
     }
 
     private static void checkMainThread() {
-        if (BuildVars.DEBUG_PRIVATE_VERSION || BuildVars.DEBUG_VERSION) {
+        if (BuildConfig.DEBUG) {
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 throw new IllegalStateException("Choreographer60FpsContent must be used on the main thread");
             }

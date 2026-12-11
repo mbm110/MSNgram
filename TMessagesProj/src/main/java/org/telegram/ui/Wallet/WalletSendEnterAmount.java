@@ -97,7 +97,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-import xyz.nextalone.nagram.helper.MessageHelper;
+import tw.nekomimi.nekogram.helpers.MessageHelper;
 
 public class WalletSendEnterAmount extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -985,7 +985,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
         otherItem.addSubItem(2, R.drawable.msg_addbot, getString(R.string.WalletDepositFunds));
         otherItem.addSubItem(3, R.drawable.menu_comments, getString(R.string.WalletAddComment));
-        otherItem.addSubItem(100, R.drawable.menu_info, getString(R.string.Info));
+        otherItem.addSubItem(100, R.drawable.wallet_card_info, getString(R.string.Info));
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
@@ -996,7 +996,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
                 } else if (id == 3) {
                     openAddCommentAlert();
                 } else if (id == 100) {
-                    MessageHelper.INSTANCE.openWalletInExplorer(getContext(), currentAccount, recipientAddress);
+                    MessageHelper.openWalletInExplorer(getContext(), currentAccount, recipientAddress);
                 }
             }
         });

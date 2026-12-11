@@ -9,6 +9,7 @@ import android.util.SparseArray;
 import android.webkit.MimeTypeMap;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.OptIn;
 import androidx.annotation.Nullable;
 import androidx.collection.LongSparseArray;
 
@@ -88,8 +89,10 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
-import xyz.nextalone.nagram.NaConfig;
+import com.msngram.NaConfig;
+import androidx.media3.common.util.UnstableApi;
 
+@OptIn(markerClass = UnstableApi.class)
 public class StoriesController {
 
     public final static int STATE_READ = 0;
@@ -1073,6 +1076,7 @@ public class StoriesController {
     }
 
     public boolean hasSelfStories() {
+        if (NaConfig.INSTANCE.getDisableStories().Bool()) return false;
         long clientUserId = UserConfig.getInstance(currentAccount).clientUserId;
         TL_stories.PeerStories storyItem = allStoriesMap.get(clientUserId);
         if (storyItem != null && !storyItem.stories.isEmpty()) {
@@ -1302,7 +1306,6 @@ public class StoriesController {
             TL_stories.TL_stories_readStories req = new TL_stories.TL_stories_readStories();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req.max_id = storyItem.id;
-            if (NaConfig.INSTANCE.getDisableSendReadStories().Bool()) return true;
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesReadUpdated);
             return true;
@@ -1392,7 +1395,6 @@ public class StoriesController {
     }
 
     public boolean hasLiveStory(long dialogId) {
-        if (NaConfig.INSTANCE.getDisableStories().Bool()) return false;
         TL_stories.PeerStories userStories = allStoriesMap.get(dialogId);
         if (userStories == null) {
             userStories = getStoriesFromFullPeer(dialogId);
@@ -3411,7 +3413,7 @@ public class StoriesController {
             this.albumId = albumId;
             this.destroyRunnable = () -> destroy.run(this);
 
-            /*if (BuildConfig.DEBUG_PRIVATE_VERSION && type != TYPE_ALBUMS && albumId > 0 || type == TYPE_ALBUMS && albumId <= 0) {
+            /*if (BuildConfig.DEBUG && type != TYPE_ALBUMS && albumId > 0 || type == TYPE_ALBUMS && albumId <= 0) {
                 throw new IllegalArgumentException();
             }*/
 

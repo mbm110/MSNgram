@@ -47,8 +47,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import cn.hutool.core.util.StrUtil;
-
 public class FileLog {
     private OutputStreamWriter streamWriter = null;
     private FastDateFormat dateFormat = null;
@@ -318,18 +316,12 @@ public class FileLog {
         }
     }
 
-
-    private void init() {
+    public void init() {
         if (initied) {
             return;
         }
-        if (initiing) {
-            if (BuildConfig.DEBUG) {
-                throw new IllegalStateException("double init call");
-            }
-        }
+        if (initiing) return;
         initiing = true;
-
         dateFormat = FastDateFormat.getInstance("yyyy_MM_dd-HH_mm_ss.SSS", Locale.US);
         fileDateFormat = FastDateFormat.getInstance("yyyy_MM_dd-HH_mm_ss", Locale.US);
         String date = fileDateFormat.format(System.currentTimeMillis());
@@ -450,9 +442,7 @@ public class FileLog {
         if (!BuildVars.LOGS_ENABLED) {
             return;
         }
-//        if (BuildVars.DEBUG_VERSION && needSent(e) && logToAppCenter) {
-//            AndroidUtilities.appCenterLog(e);
-//        }
+
         if (BuildVars.DEBUG_VERSION && e.getMessage() != null && e.getMessage().contains("disk image is malformed") && !databaseIsMalformed) {
             FileLog.d("copy malformed files");
             databaseIsMalformed = true;
@@ -539,9 +529,7 @@ public class FileLog {
         if (e instanceof OutOfMemoryError) {
             getInstance().dumpMemory(false);
         }
-//        if (logToAppCenter && BuildVars.DEBUG_VERSION && needSent(e)) {
-//            AndroidUtilities.appCenterLog(e);
-//        }
+
         ensureInitied();
         e.printStackTrace();
         String tag = mkTag();
@@ -581,7 +569,10 @@ public class FileLog {
 
     private static String mkTag() {
         final StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-        return StrUtil.subAfter(stackTrace[4].getClassName(), ".", true);
+        String className = stackTrace[4].getClassName();
+        int lastDotIndex = className.lastIndexOf(".");
+        return lastDotIndex != -1 ? className.substring(lastDotIndex + 1) : className;
+
     }
 
     private static String mkMessage(Throwable e) {

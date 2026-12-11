@@ -61,7 +61,6 @@ public class FileLoadOperation {
     };
     private Runnable fileWriteRunnable;
     public boolean isStory;
-    public boolean isVideo;
 
     public volatile boolean caughtPremiumFloodWait;
     public void setStream(FileLoadOperationStream stream, boolean streamPriority, long streamOffset) {
@@ -455,7 +454,6 @@ public class FileLoadOperation {
                     }
                 }
             }
-            isVideo = (MessageObject.isVideoDocument(documentLocation));
             ungzip = "application/x-tgsticker".equals(documentLocation.mime_type) || "application/x-tgwallpattern".equals(documentLocation.mime_type);
             totalBytesCount = documentLocation.size;
             if (key != null) {
@@ -798,7 +796,7 @@ public class FileLoadOperation {
             }
             FileLog.e("FileLoadOperation " + getFileName() + " removing stream listener " + operation);
             streamListeners.remove(operation);
-//            if (!isStory && !isVideo && streamListeners.isEmpty()) {
+//            if (!isStory && streamListeners.isEmpty()) {
 //                Utilities.stageQueue.cancelRunnable(cancelAfterNoStreamListeners);
 //                Utilities.stageQueue.postRunnable(cancelAfterNoStreamListeners, 1200);
 //            } else if (!streamListeners.isEmpty()) {
@@ -845,7 +843,8 @@ public class FileLoadOperation {
     // Snapshot the policy for this operation, including its connection pool.
     // Streams use it too, like TDLib, which shares one downloader between streaming and downloads.
     private void updateDownloadByteBudget() {
-        useDownloadByteBudget = !MessagesController.getInstance(currentAccount).downloadImprovementKillswitch &&
+        useDownloadByteBudget = !NekoConfig.enhancedFileLoader.Bool() &&
+                !MessagesController.getInstance(currentAccount).downloadImprovementKillswitch &&
                 totalBytesCount > 0 && key == null && !encryptFile && !isPreloadVideoOperation && preloadPrefixSize == 0;
         if (useDownloadByteBudget) {
             boolean premium = UserConfig.getInstance(currentAccount).isPremium();

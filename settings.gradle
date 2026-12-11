@@ -1,14 +1,34 @@
-include ':TMessagesProj'
-include ':openpgp-api'
-include ':jlatexmath'
-project(':jlatexmath').projectDir = file('TMessagesProj/lib/jlatexmath/jlatexmath')
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    // CI supplies the configured JDK; do not download toolchains.
+}
 
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
         mavenCentral()
     }
 }
 
-gradle.ext.androidxMediaModulePrefix = 'TMessagesProj_Modules:media3:media-'
+rootProject.name = "MSNgram"
+include ':TMessagesProj'
+
+include ":jlatexmath"
+project(":jlatexmath").projectDir = file("TMessagesProj/lib/jlatexmath/jlatexmath")
+gradle.ext.androidxMediaModulePrefix = "TMessagesProj_Modules:media3:media-"
 apply from: file("TMessagesProj_Modules/media/core_settings.gradle")
+// The module names use media3; the checked-out sources retain the media path.
+project(':TMessagesProj_Modules:media3').projectDir = file('TMessagesProj_Modules/media')

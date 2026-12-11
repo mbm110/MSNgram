@@ -49,12 +49,11 @@ public class ChatActivityEnterViewAnimatedIconView extends RLottieImageView {
         currentState = state;
         if (!animate || fromState == null || getState(fromState, currentState) == null) {
             if (currentState == State.MENU) {
-                // 停止当前动画
                 stopAnimation();
-                // 设置静态图标
                 setImageResource(R.drawable.ic_ab_other);
             } else {
                 RLottieDrawable drawable = stateMap.get(getAnyState(currentState));
+                if (drawable == null) return;
                 drawable.stop();
 
                 drawable.setProgress(state == State.VOICE ? 0.5f : 0, false);
@@ -68,6 +67,7 @@ public class ChatActivityEnterViewAnimatedIconView extends RLottieImageView {
 
             animatingState = transitState;
             RLottieDrawable drawable = stateMap.get(transitState);
+            if (drawable == null) return;
             drawable.stop();
             if (transitState == TransitState.VIDEO_TO_VOICE) {
                 drawable.setCustomEndFrame(30);

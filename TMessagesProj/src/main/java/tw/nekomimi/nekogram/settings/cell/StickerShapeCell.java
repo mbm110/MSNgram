@@ -25,7 +25,8 @@ import org.telegram.ui.Components.Easings;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.ScaleStateListAnimator;
 
-import xyz.nextalone.nagram.NaConfig;
+import com.msngram.NaConfig;
+import com.msngram.StickerShape;
 
 @SuppressLint("ViewConstructor")
 public class StickerShapeCell extends LinearLayout {

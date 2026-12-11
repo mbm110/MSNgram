@@ -1,3 +1,0 @@
-files:
-  - source: /TMessagesProj/src/main/res/values/strings_n*.xml
-    translation: /TMessagesProj/src/main/res/values-%android_code%/%original_file_name%

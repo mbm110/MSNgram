@@ -13,6 +13,7 @@ import static org.telegram.ui.Components.UniversalAdapter.VIEW_TYPE_USER_GROUP_C
 import static org.telegram.ui.Components.UniversalAdapter.VIEW_TYPE_USER_CHECKBOX;
 
 import android.content.SharedPreferences;
+import android.graphics.Canvas;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -20,6 +21,8 @@ import android.widget.LinearLayout;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.radolyn.ayugram.utils.AyuState;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BotWebViewVibrationEffect;
@@ -39,18 +42,21 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.CollapseTextCell;
-import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.TextCheckCell2;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.stream.Collectors;
+
+import com.msngram.NaConfig;
 
 public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     private UniversalAdapter adapter;
@@ -129,10 +135,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     private static final int OPTION_BAN_FROM_COMMUNITY = 103;
     private static final int OPTION_BAN_FROM_COMMUNITY_INFO = 104;
 
-    private static final int RIGHT_DURATION = 50;
-    private static final int RIGHT_SEND_GIFS = 51;
-    private static final int RIGHT_SEND_GAMES = 52;
-    private static final int RIGHT_SEND_INLINE = 53;
+    private static final int RIGHT_DURATION = 1000;
 
     private class Action {
         int type;
@@ -290,6 +293,9 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
             setAllChecks(value, true);
         }
         void setAllChecks(boolean value, boolean notify) {
+            if (checks == null) {
+                return;
+            }
             Arrays.fill(checks, value);
             updateCounters();
             if (notify) {
@@ -314,7 +320,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
         }
 
         boolean checkOption(int i) {
-            if (i > totalCount) return false;
+            if (i > totalCount || checks == null) return false;
             return checks[i] && (filter == null || filter[i]);
         }
     }
@@ -440,7 +446,8 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
 //        if (prefs.getBoolean("delete_report", false)) {
 //            report.setAllChecks(true, false);
 //        }
-        deleteAll = new Action(ACTION_DELETE_ALL, actionParticipants);
+        final boolean canDeleteMessages = ChatObject.canUserDoAdminAction(inChat, ChatObject.ACTION_DELETE_MESSAGES);
+        deleteAll = new Action(ACTION_DELETE_ALL, canDeleteMessages ? actionParticipants : new ArrayList<>(0));
         deleteAllReactions = new Action(ACTION_DELETE_ALL_REACTIONS, actionParticipants);
         isSingleUsersMode = actionParticipants.size() == 1;
 //        if (prefs.getBoolean("delete_deleteAll", false)) {
@@ -527,7 +534,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     }
 
     public void toggleDefaultChecks(boolean[] checks) {
-        for (int a = 0; a < 5; a++) {
+        for (int a = 0; a < 4; a++) {
             if (a == 0 && checks[a] && banOrRestrict != null) {
                 banOrRestrict.toggleAllChecks();
             }
@@ -535,21 +542,18 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                 report.toggleAllChecks();
             }
             if (a == 2 && checks[a] && deleteAll != null) {
-                deleteAll.toggleAllChecks();
+                deleteAll.setAllChecks(true, false);
+                deleteAllReactions.setAllChecks(true, false);
                 if (isSingleUsersMode) {
                     restrictUserDeleteAllMessages = true;
+                    restrictUserDeleteAllReactions = true;
                 }
+                onDeleteAllChanged();
+                adapter.update(true);
             }
             if (a == 3 && checks[a] && applyInCommonGroup != null) {
                 applyInCommonGroup.toggleAllChecks();
             }
-            if (a == 4 && checks[a] && deleteAllReactions != null) {
-                deleteAllReactions.toggleAllChecks();
-                if (isSingleUsersMode) {
-                    restrictUserDeleteAllReactions = true;
-                }
-            }
-            adapter.update(true);
         }
     }
 
@@ -695,15 +699,6 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
         if (!bannedRights.send_stickers && !defaultBannedRights.send_stickers) {
             i++;
         }
-        if (!bannedRights.send_gifs && !defaultBannedRights.send_gifs) {
-            i++;
-        }
-        if (!bannedRights.send_games && !defaultBannedRights.send_games) {
-            i++;
-        }
-        if (!bannedRights.send_inline && !defaultBannedRights.send_inline) {
-            i++;
-        }
         if (!bannedRights.send_audios && !defaultBannedRights.send_audios) {
             i++;
         }
@@ -769,7 +764,6 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
 
     private boolean allDefaultMediaBanned() {
         return defaultBannedRights.send_photos && defaultBannedRights.send_videos && defaultBannedRights.send_stickers
-                && defaultBannedRights.send_gifs && defaultBannedRights.send_games && defaultBannedRights.send_inline
                 && defaultBannedRights.send_audios && defaultBannedRights.send_docs && defaultBannedRights.send_voices
                 && defaultBannedRights.send_roundvideos && defaultBannedRights.embed_links && defaultBannedRights.send_polls
                 && defaultBannedRights.send_reactions;
@@ -810,6 +804,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
         items.add(UItem.asSpace(dp(12)));
         items.add(UItem.asHeader(getString(R.string.DeleteAdditionalActions)));
         fillAction(items, report);
+        fillAction(items, applyInCommonGroup);
 
         if (isSingleUsersMode) {
             deleteAll.updateTitle();
@@ -837,7 +832,6 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
             fillAction(items, deleteAll);
             fillAction(items, deleteAllReactions);
         }
-        fillAction(items, applyInCommonGroup);
         fillAction(items, banOrRestrict);
 
         boolean needGap = true;
@@ -855,7 +849,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                         .setLocked(defaultBannedRights.send_plain));
 
                 int sendMediaCount = getSendMediaSelectedCount();
-                items.add(UItem.asExpandableSwitch(RIGHT_SEND_MEDIA, getString(R.string.UserRestrictionsSendMedia), String.format(Locale.US, "%d/13", sendMediaCount))
+                items.add(UItem.asExpandableSwitch(RIGHT_SEND_MEDIA, getString(R.string.UserRestrictionsSendMedia), String.format(Locale.US, "%d/10", sendMediaCount))
                         .setChecked(sendMediaCount > 0)
                         .setLocked(allDefaultMediaBanned())
                         .setCollapsed(sendMediaCollapsed)
@@ -913,22 +907,9 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                             .setChecked(!bannedRights.send_roundvideos && !defaultBannedRights.send_roundvideos)
                             .setLocked(defaultBannedRights.send_roundvideos)
                             .setPad(1));
-                    items.add(UItem.asRoundCheckbox(RIGHT_SEND_STICKERS, getString(R.string.UserRestrictionsSendStickers2))
-//                    items.add(UItem.asRoundCheckbox(RIGHT_SEND_STICKERS, getString(R.string.SendMediaPermissionStickersGifs))
+                    items.add(UItem.asRoundCheckbox(RIGHT_SEND_STICKERS, getString(R.string.SendMediaPermissionStickersGifs))
                             .setChecked(!bannedRights.send_stickers && !defaultBannedRights.send_stickers)
                             .setLocked(defaultBannedRights.send_stickers)
-                            .setPad(1));
-                    items.add(UItem.asRoundCheckbox(RIGHT_SEND_GIFS, getString(R.string.UserRestrictionsSendGifs))
-                            .setChecked(!bannedRights.send_gifs && !defaultBannedRights.send_gifs)
-                            .setLocked(defaultBannedRights.send_gifs)
-                            .setPad(1));
-                    items.add(UItem.asRoundCheckbox(RIGHT_SEND_GAMES, getString(R.string.UserRestrictionsSendGames))
-                            .setChecked(!bannedRights.send_games && !defaultBannedRights.send_games)
-                            .setLocked(defaultBannedRights.send_games)
-                            .setPad(1));
-                    items.add(UItem.asRoundCheckbox(RIGHT_SEND_INLINE, getString(R.string.UserRestrictionsSendInline))
-                            .setChecked(!bannedRights.send_inline && !defaultBannedRights.send_inline)
-                            .setLocked(defaultBannedRights.send_inline)
                             .setPad(1));
                     items.add(UItem.asRoundCheckbox(RIGHT_SEND_POLLS, getString(R.string.SendMediaPolls))
                             .setChecked(!bannedRights.send_polls && !defaultBannedRights.send_polls)
@@ -960,7 +941,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                 }
             }
 
-            if (canRestrict) {
+            if (banOrRestrict.checks[0] || restrict) {
                 String value;
                 if (bannedRights.until_date == 0 || Math.abs(bannedRights.until_date - System.currentTimeMillis() / 1000) > 10 * 365 * 24 * 60 * 60) {
                     value = LocaleController.getString(R.string.UserRestrictionsUntilForever);
@@ -1050,7 +1031,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
             } else if (action == ACTION_DELETE_ALL) {
                 deleteAll.toggleCheck(index);
                 onDeleteAllChanged();
-            } else if (item.id == ACTION_DELETE_ALL_REACTIONS) {
+            } else if (action == ACTION_DELETE_ALL_REACTIONS) {
                 deleteAllReactions.toggleCheck(index);
                 onDeleteAllChanged();
             } else if (action == ACTION_BAN) {
@@ -1104,17 +1085,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                     bannedRights.send_reactions = !bannedRights.send_reactions;
                     onRestrictionsChanged();
                 } else if (item.id == RIGHT_SEND_STICKERS) {
-//                    bannedRights.send_stickers = bannedRights.send_games = bannedRights.send_gifs = bannedRights.send_inline = !bannedRights.send_stickers;
-                    bannedRights.send_stickers = !bannedRights.send_stickers;
-                    onRestrictionsChanged();
-                } else if (item.id == RIGHT_SEND_GIFS) {
-                    bannedRights.send_gifs = !bannedRights.send_gifs;
-                    onRestrictionsChanged();
-                } else if (item.id == RIGHT_SEND_GAMES) {
-                    bannedRights.send_games = !bannedRights.send_games;
-                    onRestrictionsChanged();
-                } else if (item.id == RIGHT_SEND_INLINE) {
-                    bannedRights.send_inline = !bannedRights.send_inline;
+                    bannedRights.send_stickers = bannedRights.send_games = bannedRights.send_gifs = bannedRights.send_inline = !bannedRights.send_stickers;
                     onRestrictionsChanged();
                 } else if (item.id == RIGHT_SEND_LINKS) {
                     if (bannedRights.send_plain || defaultBannedRights.send_plain) {
@@ -1309,9 +1280,15 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
             }
         } else {
             if (!supergroupMessageIds.isEmpty()) {
-                MessagesController.getInstance(currentAccount).deleteMessages(supergroupMessageIds, null, null, -inChat.id, topicId, false, mode);
+                for (int i = 0; i < supergroupMessageIds.size(); i++) {
+                AyuState.permitDeleteMessage(-inChat.id, supergroupMessageIds.get(i));
             }
-            if (!groupMessageIds.isEmpty()) {
+            MessagesController.getInstance(currentAccount).deleteMessages(supergroupMessageIds, null, null, -inChat.id, topicId, false, mode);
+        }
+        if (!groupMessageIds.isEmpty()) {
+            for (int i = 0; i < groupMessageIds.size(); i++) {
+                AyuState.permitDeleteMessage(mergeDialogId, groupMessageIds.get(i));
+            }
                 MessagesController.getInstance(currentAccount).deleteMessages(groupMessageIds, null, null, mergeDialogId, topicId, true, mode);
             }
         }
@@ -1330,9 +1307,9 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                 }
             } else {
                 if (participant instanceof TLRPC.User) {
-                    MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chatId, (TLRPC.User) participant, null, false, false, bannedRights.until_date);
+                    MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chatId, (TLRPC.User) participant, null, false, false);
                 } else if (participant instanceof TLRPC.Chat) {
-                    MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chatId, null, (TLRPC.Chat) participant, false, false, bannedRights.until_date);
+                    MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chatId, null, (TLRPC.Chat) participant, false, false);
                 }
             }
         });
@@ -1346,6 +1323,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
         report.forEachSelected((participant, i) -> {
             final ArrayList<Integer> ids = messages.stream()
                     .filter(msg -> msg.messageOwner.peer_id != null && msg.messageOwner.peer_id.chat_id != -mergeDialogId)
+                    .filter(msg -> !msg.isAyuDeleted())
                     .filter(msg -> {
                         if (participant instanceof TLRPC.User) {
                             return msg.messageOwner.from_id.user_id == ((TLRPC.User) participant).id;
@@ -1370,6 +1348,9 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                     req.participant = MessagesController.getInputPeer((TLRPC.User) participant);
                 } else if (participant instanceof TLRPC.Chat) {
                     req.participant = MessagesController.getInputPeer((TLRPC.Chat) participant);
+                }
+                if (ids.isEmpty()) {
+                    return;
                 }
                 req.id = ids;
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
@@ -1457,9 +1438,8 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
         applyInCommonGroup.forEachSelected((participant, i) -> {
             if (participant instanceof TLRPC.User) {
                 boolean needBan = banOrRestrict.checkOption(i);
-                boolean needDelete = isSingleUsersMode ? restrictUserDeleteAllMessages : deleteAll.checkOption(i);
-                boolean needDeleteReaction = isSingleUsersMode ? restrictUserDeleteAllReactions : deleteAllReactions.checkOption(i);
-                if (!needBan && !needDelete && !needDeleteReaction) {
+                boolean needDelete = deleteAll.checkOption(i);
+                if (!needBan && !needDelete) {
                     return;
                 }
                 TLRPC.User userFinal = (TLRPC.User) participant;
@@ -1484,14 +1464,11 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                                 TLRPC.TL_chatBannedRights rights = bannedRightsOr(bannedRights, participantsBannedRights.get(i));
                                 MessagesController.getInstance(currentAccount).setParticipantBannedRole(chat_.id, userFinal, null, rights, false, getBaseFragment());
                             } else {
-                                MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chat_.id, userFinal, null, false, false, bannedRights.until_date);
+                                MessagesController.getInstance(currentAccount).deleteParticipantFromChat(chat_.id, userFinal, null, false, false);
                             }
                         }
                         if (canDelete && needDelete) {
                             MessagesController.getInstance(currentAccount).deleteUserChannelHistory(chat_, userFinal, null, 0);
-                        }
-                        if (canDelete && needDeleteReaction) {
-                            MessagesController.getInstance(currentAccount).deleteUserChannelAllReactions(chat_, userFinal, null);
                         }
                     }
                 });
@@ -1511,6 +1488,19 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     public void dismiss() {
         savePreferences();
         super.dismiss();
+    }
+
+    @Override
+    protected void onPreDraw(Canvas canvas, int top, float progressToFullView) {
+        super.onPreDraw(canvas, top, progressToFullView);
+        if (!NaConfig.INSTANCE.getCenterActionBarTitle().Bool() || NaConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
+            return;
+        }
+        final SimpleTextView titleTextView = actionBar.getTitleTextView();
+        if (titleTextView == null) {
+            return;
+        }
+        titleTextView.setTranslationX((actionBar.getMeasuredWidth() - titleTextView.getMeasuredWidth()) / 2f - titleTextView.getLeft());
     }
 
     private void proceed() {
