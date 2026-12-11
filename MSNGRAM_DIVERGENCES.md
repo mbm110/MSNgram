@@ -22,6 +22,8 @@ Rules for this file:
 | I5 | brand strings in `strings_nekox.xml` values | `res/values/strings_nekox.xml` | user-visible name | re-apply the same value substitutions; key names stay because code references them |
 | I6 | our icon resources (`ic_launcher_msngram*`, `msngram_notification*`, `*_solar.xml` icon set) | `TMessagesProj/src/main/res/mipmap-*/`, `drawable*/` | assets the base does not have | additive files, no conflict expected; do not delete on sync |
 
+| I7 | `TMessagesProj/google-services.json` from our fork (client `com.msngram.messenger`, same Firebase project `nagram-x` the base uses) | `TMessagesProj/google-services.json` | the base file only registers `xyz.nextalone.nagram`; the google-services plugin fails configuration without a matching client | keep ours; re-check after a base bump that adds a new Firebase feature |
+
 ## 2. Known gaps in identity (tracked, not yet closable)
 
 - `ic_launcher_nagram_outline`, `ic_launcher_nagram_blockgoogle` and the 9 `ic_launcher_nagram_glass_*`
