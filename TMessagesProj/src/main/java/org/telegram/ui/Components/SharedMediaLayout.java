@@ -11184,6 +11184,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
         @Override
         public int getItemCount() {
+            SharedMediaLayoutPatch.ensureSelfParticipant(delegate.getCurrentChat(), chatInfo, sortedUsers, profileActivity == null ? UserConfig.selectedAccount : profileActivity.getCurrentAccount(), this);
             if (chatInfo != null && chatInfo.participants.participants.isEmpty()) {
                 return 1;
             }
@@ -12395,6 +12396,24 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             lp.topMargin = topMargin;
             view.setLayoutParams(lp);
         }
+    }
+
+    private void updateProgressViewLayout(MediaPage page) {
+        final boolean photos = page.selectedType == TAB_PHOTOVIDEO || isAnyStoryPageType(page.selectedType);
+        final FrameLayout.LayoutParams lp = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, photos ? 0 : 12, 48 + (photos ? 8 : 12), photos ? 0 : 12, photos ? 0 : 12);
+        lp.topMargin += getStoriesTabsPadding(page.selectedType);
+        final ViewGroup.LayoutParams oldLp = page.progressView.getLayoutParams();
+        if (oldLp instanceof FrameLayout.LayoutParams) {
+            final FrameLayout.LayoutParams o = (FrameLayout.LayoutParams) oldLp;
+            if (o.leftMargin == lp.leftMargin && o.topMargin == lp.topMargin && o.rightMargin == lp.rightMargin && o.bottomMargin == lp.bottomMargin && o.gravity == lp.gravity) {
+                return;
+            }
+        }
+        page.progressView.setLayoutParams(lp);
+    }
+
+    private int getStoriesTabsPadding(int type) {
+        return (int) (storiesContainer != null && (isStoryAlbumPageType(type) || type == TAB_STORIES) ? storiesContainer.getVisibilityFactor() * dp(40) : 0);
     }
 
     private void updateProgressViewLayout(MediaPage page) {

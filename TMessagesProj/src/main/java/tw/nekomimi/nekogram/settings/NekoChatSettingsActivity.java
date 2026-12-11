@@ -807,6 +807,20 @@ public class NekoChatSettingsActivity extends BaseNekoXSettingsActivity implemen
                 case ConfigCellCustom.CUSTOM_ITEM_StickerSize:
                     view = stickerSizeCell = new StickerSizeCell(mContext);
                     break;
+                case ConfigCellCustom.CUSTOM_ITEM_StickerShape:
+                    view = stickerShapeCell = new StickerShapeCell(mContext, () -> {
+                        if (stickerSizeCell != null) {
+                            stickerSizeCell.invalidate();
+                        }
+                    }, () -> {
+                        if (stickerShapeCell != null) {
+                            createLongClickDialog(stickerShapeCell, NekoChatSettingsActivity.this, "chat", cellGroup.rows.indexOf(stickerShapeRow));
+                        }
+                    });
+                    break;
+                case ConfigCellCustom.CUSTOM_ITEM_DoubleTap:
+                    view = doubleTapCell = new DoubleTapCell(mContext);
+                    break;
                 case ConfigCellCustom.CUSTOM_ITEM_EmojiSet:
                     view = new EmojiSetCell(mContext, false);
                     break;

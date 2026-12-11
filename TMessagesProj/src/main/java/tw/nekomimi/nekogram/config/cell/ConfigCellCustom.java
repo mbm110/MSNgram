@@ -11,9 +11,19 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey {
     public final int type;
     public boolean enabled;
     private final String key;
+    private final ConfigItem bindConfig;
 
     public ConfigCellCustom(String key, int type, boolean enabled) {
+        this(key, null, type, enabled);
+    }
+
+    public ConfigCellCustom(ConfigItem bindConfig, int type, boolean enabled) {
+        this(bindConfig.getKey(), bindConfig, type, enabled);
+    }
+
+    public ConfigCellCustom(String key, ConfigItem bindConfig, int type, boolean enabled) {
         this.key = key;
+        this.bindConfig = bindConfig;
         this.type = type;
         this.enabled = enabled;
     }
@@ -26,6 +36,10 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey {
         return this.key;
     }
 
+    public ConfigItem getBindConfig() {
+        return bindConfig;
+    }
+
     public boolean isEnabled() {
         return enabled;
     }
@@ -36,5 +50,10 @@ public class ConfigCellCustom extends AbstractConfigCell implements WithKey {
 
     public void onBindViewHolder(RecyclerView.ViewHolder holder) {
         // Not Used
+    }
+
+    public void runCallback(Object newValue) {
+        if (bindConfig == null || cellGroup == null) return;
+        cellGroup.runCallback(bindConfig.getKey(), newValue);
     }
 }

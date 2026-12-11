@@ -293,6 +293,8 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
         listAdapter = new ListAdapter(context);
 
         listView.setAdapter(listAdapter);
+        listView.setItemSelectorColorProvider(position ->
+                position == cellGroup.rows.indexOf(filterTabsPreviewRow) ? Color.TRANSPARENT : null);
 
         setupDefaultListeners();
 

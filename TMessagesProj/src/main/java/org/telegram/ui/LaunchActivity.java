@@ -257,6 +257,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -8421,6 +8422,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         canvas.restore();
     }
 
+    private static final String LANGUAGE_SHOWED_SET_KEY = "na_language_showed_set";
+
     private void showLanguageAlert(boolean force) {
         if (!UserConfig.getInstance(currentAccount).isClientActivated()) {
             return;
@@ -8437,6 +8440,19 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     FileLog.d("alert already showed for " + systemLang);
                 }
                 return;
+            }
+            // na: the server suggests a language by IP, so switching a proxy on and off flips the suggestion
+            // and the alert came back every time (A0040). Offer each suggestion once, and never over a language
+            // the user picked themselves or a custom language pack.
+            if (!force) {
+                if (preferences.getStringSet(LANGUAGE_SHOWED_SET_KEY, Collections.emptySet()).contains(systemLang)) {
+                    return;
+                }
+                final LocaleController.LocaleInfo currentInfo = LocaleController.getInstance().getCurrentLocaleInfo();
+                if (preferences.getString("language", null) != null
+                        || currentInfo != null && (currentInfo.isUnofficial() || currentInfo.isLocal())) {
+                    return;
+                }
             }
 
             final LocaleController.LocaleInfo[] infos = new LocaleController.LocaleInfo[2];

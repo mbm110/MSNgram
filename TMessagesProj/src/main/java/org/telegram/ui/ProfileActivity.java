@@ -6853,6 +6853,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         avatarContainer.setTranslationY(lerp((float) Math.ceil(avatarY), 0f, value));
         avatarImage.setRoundRadiusForExpand((int) AndroidUtilities.lerp(getSmallAvatarRoundRadius(), 0f, value));
         avatarImage.setBlurRadiusProgressForExpand(value, avatarScale, isPulledDown);
+        if (value <= 0f) {
+            if (actionsView != null) {
+                actionsView.drawingBlur(false);
+            }
+            if (musicView != null) {
+                musicView.drawingBlur(false);
+            }
+        }
         if (storyView != null) {
             storyView.setExpandProgress(value);
         }
@@ -11365,6 +11373,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private void kickUser(long uid, TLRPC.ChatParticipant participant) {
         if (uid != 0) {
             TLRPC.User user = getMessagesController().getUser(uid);
+            // na: remove through the ban-or-delete panel so the member's messages can go too
+            final TLRPC.ChannelParticipant naChannelParticipant = participant instanceof TLRPC.TL_chatChannelParticipant ? ((TLRPC.TL_chatChannelParticipant) participant).channelParticipant : null;
+            if (NaConfig.INSTANCE.getDeleteMessagesWhenRemovingMembers().Bool() && naChannelParticipant != null && MemberAdminActions.canRemoveWithPanel(currentAccount, currentChat, user, naChannelParticipant)) {
+                MemberAdminActions.openBanOrDelete(this, currentChat, user, naChannelParticipant, true, () -> {
+                    if (chatInfo != null && chatInfo.participants != null && chatInfo.participants.participants.remove(participant)) {
+                        updateListAnimated(true);
+                    }
+                });
+                return;
+            }
             getMessagesController().deleteParticipantFromChat(chatId, user);
             if (currentChat != null && user != null && BulletinFactory.canShowBulletin(this)) {
                 BulletinFactory.createRemoveFromChatBulletin(this, user, currentChat.title).show();

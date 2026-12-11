@@ -963,6 +963,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 presentFragment(new StickersActivity(MediaDataController.TYPE_IMAGE, null));
                 break;
             }
+            case 26: {
+                presentFragment(new AudioRecorderSettingsActivity());
+                break;
+            }
             case 100: {
                 presentFragment(new NekoSettingsActivity());
                 break;
