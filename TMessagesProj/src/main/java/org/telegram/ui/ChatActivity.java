@@ -420,6 +420,7 @@ import tw.nekomimi.nekogram.ui.components.GroupedIconsView;
 import tw.nekomimi.nekogram.utils.AlertUtil;
 import tw.nekomimi.nekogram.utils.AndroidUtil;
 import tw.nekomimi.nekogram.utils.ProxyUtil;
+import com.msngram.ChannelBottomButton;
 import com.msngram.NaConfig;
 import com.msngram.ToggleResult;
 import com.msngram.helper.BookmarksHelper;
@@ -4919,7 +4920,7 @@ public class ChatActivity extends BaseFragment implements
 
             if (currentChat != null) {
                 headerItem.lazilyAddSubItem(open_direct, R.drawable.msg_markunread, getString(R.string.ChannelOpenDirect));
-                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (NaConfig.INSTANCE.getDisableChannelMuteButton().Bool() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
+                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (isChannelBottomHidden() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
             }
             if (currentUser != null && chatMode != MODE_SAVED) {
                 headerItem.lazilyAddSubItem(call, R.drawable.msg_callback, LocaleController.getString(R.string.Call));
@@ -8999,7 +9000,7 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         bottomChannelButtonsLayout.setButtonOnFullyVisibleListener(ChatActivityChannelButtonsLayout.BUTTON_GIFT, (v, id, firstTime) -> {
-            if (!NaConfig.INSTANCE.getDisableChannelMuteButton().Bool() && bottomGiftHintView == null && firstTime && (bottomSuggestHintView == null || !bottomSuggestHintView.shown()) && HintsController.Hint.ChannelGiftHint.show()) {
+            if (bottomGiftHintView == null && firstTime && (bottomSuggestHintView == null || !bottomSuggestHintView.shown()) && HintsController.Hint.ChannelGiftHint.show()) {
                 AndroidUtilities.runOnUIThread(() -> {
                     if (getContext() == null) return;
                     final float offset = windowInsetsStateHolder.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom / AndroidUtilities.density;
@@ -9018,7 +9019,7 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         bottomChannelButtonsLayout.setButtonOnFullyVisibleListener(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, (v, id, firstTime) -> {
-            if (!NaConfig.INSTANCE.getDisableChannelMuteButton().Bool() && bottomSuggestHintView == null && firstTime && HintsController.Hint.ChannelSuggestHint.show()) {
+            if (bottomSuggestHintView == null && firstTime && HintsController.Hint.ChannelSuggestHint.show()) {
                 AndroidUtilities.runOnUIThread(() -> {
                     if (getContext() == null) return;
                     final float offset = windowInsetsStateHolder.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom / AndroidUtilities.density;
@@ -9210,6 +9211,9 @@ public class ChatActivity extends BaseFragment implements
                                 getNotificationCenter().postNotificationName(NotificationCenter.peerSettingsDidLoad, dialog_id);
                             }
                         }
+                    } else if (isChannelBottomDiscussionView && showsChannelDiscussionButton()) {
+                        // na: ChannelBottomButton
+                        openChannelDiscussion();
                     } else {
                         toggleMute(true);
                     }
@@ -23504,7 +23508,7 @@ public class ChatActivity extends BaseFragment implements
                 updateTopPanel(true);
             }
             if (headerItem != null) {
-                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (NaConfig.INSTANCE.getDisableChannelMuteButton().Bool() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
+                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (isChannelBottomHidden() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
             }
         } else if (id == NotificationCenter.didReceiveNewMessages) {
             FileLog.d("ChatActivity didReceiveNewMessages start");
@@ -29426,6 +29430,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     // hide bottom start
+    private boolean isChannelBottomDiscussionView = false;
     private Boolean cachedIsGestureNavigation = null;
     private boolean isGesture() {
         if (cachedIsGestureNavigation == null) {
@@ -29434,14 +29439,43 @@ public class ChatActivity extends BaseFragment implements
         return cachedIsGestureNavigation;
     }
 
+    // na: ChannelBottomButton - the bottom bar is hidden only when the user picked HIDDEN
+    private boolean isChannelBottomHidden() {
+        return NaConfig.INSTANCE.getChannelBottomButton().Int() == ChannelBottomButton.HIDDEN.getValue() &&
+                chatMode == MODE_DEFAULT && !isReport() && currentChat != null &&
+                ChatObject.isChannel(currentChat) && ChatObject.isInChat(currentChat) &&
+                currentChat.broadcast && !ChatObject.canWriteToChat(currentChat);
+    }
+
+    // na: ChannelBottomButton - the bottom button opens the linked discussion instead of toggling mute;
+    // channels without a discussion group keep the mute button
+    private boolean showsChannelDiscussionButton() {
+        return NaConfig.INSTANCE.getChannelBottomButton().Int() == ChannelBottomButton.DISCUSSION.getValue() &&
+                chatMode == MODE_DEFAULT && !isReport() && currentChat != null &&
+                ChatObject.isChannelAndNotMegaGroup(currentChat) && ChatObject.isInChat(currentChat) &&
+                chatInfo != null && chatInfo.linked_chat_id != 0;
+    }
+
+    private void openChannelDiscussion() {
+        if (chatInfo == null || chatInfo.linked_chat_id == 0) {
+            return;
+        }
+        Bundle args = new Bundle();
+        args.putLong("chat_id", chatInfo.linked_chat_id);
+        if (!getMessagesController().checkCanOpenChat(args, ChatActivity.this)) {
+            return;
+        }
+        presentFragment(new ChatActivity(args));
+    }
+
     private boolean shouldHideBottomFor3ButtonNav() {
-        return NaConfig.INSTANCE.getDisableChannelMuteButton().Bool() && !isGesture() &&
+        return isChannelBottomHidden() && !isGesture() &&
                 chatMode == MODE_DEFAULT && !isReport() && currentChat != null &&
                 ChatObject.isChannelAndNotMegaGroup(currentChat) && !ChatObject.canWriteToChat(currentChat) && !ChatObject.isNotInChat(currentChat);
     }
 
     private boolean shouldHideBottomForGesture() {
-        if (!NaConfig.INSTANCE.getDisableChannelMuteButton().Bool()) {
+        if (!isChannelBottomHidden()) {
             return false;
         }
         if (currentChat == null || !ChatObject.isChannelAndNotMegaGroup(currentChat)) {
@@ -29467,6 +29501,7 @@ public class ChatActivity extends BaseFragment implements
         boolean accentTextButton = false;
         boolean forceVisible = false;
         boolean forceNoBottom = false;
+        boolean showChannelDiscussionButton = false;
         boolean showGiftButton = false;
         boolean showSuggestButton = false;
         boolean showSearchButton = chatMode == MODE_DEFAULT && ChatObject.isChannelOrGiga(currentChat);
@@ -29585,7 +29620,7 @@ public class ChatActivity extends BaseFragment implements
                         } else {
                             bottomOverlayChatText.setText(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.ChannelJoinNoCaps : R.string.GroupJoinNoCaps));
                             bottomOverlayChatText.setEnabled(true);
-                            showGiftButton = chatInfo != null && chatInfo.stargifts_available;
+                            showGiftButton = chatInfo != null && chatInfo.stargifts_available && !NaConfig.INSTANCE.getHideChannelGiftButton().Bool();
                             showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                             accentTextButton = true;
                         }
@@ -29597,7 +29632,12 @@ public class ChatActivity extends BaseFragment implements
                     bottomOverlayChatText.setTextInfo(LocaleController.getString(R.string.ForumReplyToMessagesInTopic));
                     bottomOverlayChatText.setEnabled(false);
                 } else if (!isThreadChat()) {
-                    if (!getMessagesController().isDialogMuted(dialog_id, getTopicId())) {
+                    if (showsChannelDiscussionButton()) {
+                        // na: ChannelBottomButton
+                        showChannelDiscussionButton = true;
+                        bottomOverlayChatText.setText(LocaleController.getString(R.string.Discussion), false);
+                        bottomOverlayChatText.setEnabled(true);
+                    } else if (!getMessagesController().isDialogMuted(dialog_id, getTopicId())) {
                         bottomOverlayChatText.setText(LocaleController.getString(R.string.ChannelMuteNoCaps), false);
                         bottomOverlayChatText.setEnabled(true);
                     } else {
@@ -29605,7 +29645,7 @@ public class ChatActivity extends BaseFragment implements
                         bottomOverlayChatText.setEnabled(true);
                     }
                     showBottomOverlayProgress(false, bottomOverlayProgress.getTag() != null);
-                    showGiftButton = chatInfo != null && chatInfo.stargifts_available;
+                    showGiftButton = chatInfo != null && chatInfo.stargifts_available && !NaConfig.INSTANCE.getHideChannelGiftButton().Bool();
                     showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                 } else if (forumTopic != null && forumTopic.closed) {
                     if (!ChatObject.canManageTopic(currentAccount, currentChat, forumTopic)) {
@@ -29677,6 +29717,8 @@ public class ChatActivity extends BaseFragment implements
                 bottomOverlayChatText.setText(LocaleController.getString(R.string.DeleteThisChat));
             }
         }
+
+        isChannelBottomDiscussionView = showChannelDiscussionButton;
 
         if (currentChat != null && currentChat.gigagroup && !isReport() && chatMode == 0) {
             showGigaGroupButton = true;
@@ -48441,13 +48483,16 @@ public class ChatActivity extends BaseFragment implements
         }
 
         if (chatInfo != null) {
-            final boolean giftUpdate = (chatInfo.stargifts_available)
+            final boolean giftUpdate = (chatInfo.stargifts_available && !NaConfig.INSTANCE.getHideChannelGiftButton().Bool())
                 != (bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.isButtonVisible(ChatActivityChannelButtonsLayout.BUTTON_GIFT));
 
             final boolean suggestUpdate = (currentChat != null && currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0)
                 != (bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.isButtonVisible(ChatActivityChannelButtonsLayout.BUTTON_DIRECT));
 
-            if (giftUpdate || suggestUpdate) {
+            // na: ChannelBottomButton - the discussion button depends on linked_chat_id from the full chat
+            final boolean discussionUpdate = showsChannelDiscussionButton() != isChannelBottomDiscussionView;
+
+            if (giftUpdate || suggestUpdate || discussionUpdate) {
                 updateBottomOverlay(true);
             }
         }

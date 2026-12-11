@@ -412,21 +412,15 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
-<<<<<<< /root/.hermes/cache/scratch/tmpz2_nkd6i/o
-    val disableChannelMuteButton =
-||||||| /root/.hermes/cache/scratch/tmpz2_nkd6i/b
-    val disablePreviewVideoSoundShortcut =
-=======
-    val ignoreBlockedReplies =
+    val channelBottomButton =
         addConfig(
-            "IgnoreBlockedReplies",
-            ConfigItem.configTypeBool,
-            false
+            "ChannelBottomButton",
+            ConfigItem.configTypeInt,
+            ChannelBottomButton.MUTE.value
         )
-    val disablePreviewVideoSoundShortcut =
->>>>>>> /root/.hermes/cache/scratch/tmpz2_nkd6i/t
+    val hideChannelGiftButton =
         addConfig(
-            "DisableChannelMuteButton",
+            "HideChannelGiftButton",
             ConfigItem.configTypeBool,
             false
         )
@@ -1487,6 +1481,17 @@ object NaConfig {
     private fun fixConfig() {
         if (ApplicationLoader.applicationContext == null) {
             return
+        }
+        // Fold the legacy channel mute switch into the channel bottom button choice.
+        if (getPreferences().contains("DisableChannelMuteButton")) {
+            val editor = getPreferences().edit()
+            if (!getPreferences().contains(channelBottomButton.key) &&
+                getPreferences().getBoolean("DisableChannelMuteButton", false)
+            ) {
+                editor.putInt(channelBottomButton.key, ChannelBottomButton.HIDDEN.value)
+            }
+            editor.remove("DisableChannelMuteButton")
+            editor.apply()
         }
         if (!translatorModeWithOriginalMigrated.Bool()) {
             if (getPreferences().contains(translatorMode.key)) {
