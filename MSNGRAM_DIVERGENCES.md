@@ -28,6 +28,8 @@ Rules for this file:
 | I9 | ported MsnGram code imports the base `xyz.nextalone.nagram.NaConfig`; our 10 saving keys live in a marked `MSNgram` block inside it | `NaConfig.kt`, `com/radolyn/ayugram/**` | one settings source instead of two config objects, and the preference keys are byte-identical to the shipped fork so user settings survive | re-append the marked block after a base bump; never reintroduce `com.msngram.NaConfig` as a second object |
 | I10 | additive sources: `com/radolyn/ayugram/**` (24 core files), `com/radolyn/ayugram/database/**`, `TMessagesProj/schemas/**`, `tw/nekomimi/nekogram/utils/AndroidUtil.java` | those paths | the saving feature and its Room schema | new files only; a sync conflict here means upstream added the same path, so diff content first |
 
+| I11 | Java/Kotlin language level 17 instead of the base's 11 | `TMessagesProj/build.gradle` `compileOptions` + `kotlinOptions` | the ported sources use records and `instanceof` pattern matching (27 sites); converting them to Java 11 would change semantics silently on every future port | two-line change; CI compiles the whole module at 17, and AGP 8.13 + JDK 17 (the base's own CI JDK) support it. If a base bump ever needs 11 back, convert the ported sources instead |
+
 ## 2. Known gaps in identity (tracked, not yet closable)
 
 - `ic_launcher_nagram_outline`, `ic_launcher_nagram_blockgoogle` and the 9 `ic_launcher_nagram_glass_*`
