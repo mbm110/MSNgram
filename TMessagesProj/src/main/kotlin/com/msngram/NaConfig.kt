@@ -454,6 +454,24 @@ object NaConfig {
             ConfigItem.configTypeInt,
             1
         )
+    val adminActionsOnAvatarLongPress =
+        addConfig(
+            "AdminActionsOnAvatarLongPress",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val adminActionsOnMentionLongPress =
+        addConfig(
+            "AdminActionsOnMentionLongPress",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val deleteMessagesWhenRemovingMembers =
+        addConfig(
+            "DeleteMessagesWhenRemovingMembers",
+            ConfigItem.configTypeBool,
+            false
+        )
     val ignoreBlockedReplies =
         addConfig(
             "IgnoreBlockedReplies",

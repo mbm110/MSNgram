@@ -424,6 +424,7 @@ import com.msngram.ChannelBottomButton;
 import com.msngram.NaConfig;
 import com.msngram.ToggleResult;
 import com.msngram.helper.BookmarksHelper;
+import com.msngram.helper.MemberAdminActions;
 import com.msngram.helper.DoubleTap;
 
 @SuppressWarnings("unchecked")
@@ -38893,7 +38894,9 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (url instanceof URLSpanUserMention) {
             TLRPC.User user = getMessagesController().getUser(Utilities.parseLong(((URLSpanUserMention) url).getURL()));
-            if (user != null) {
+            if (longPress && naShowMentionAdminActions(cell, user)) {
+                // na: admin actions on mention long press
+            } else if (user != null) {
                 MessagesController.getInstance(currentAccount).openChatOrProfileWith(user, null, ChatActivity.this, 0, false);
             }
             if (longPress && cell != null) {
@@ -42146,7 +42149,11 @@ public class ChatActivity extends BaseFragment implements
                 final TLRPC.User previewUser = controllerUser != null ? controllerUser : user;
                 final boolean enableMention = currentChat != null && (bottomChannelButtonsLayout == null || bottomChannelButtonsLayout.getVisibility() != View.VISIBLE) && (bottomOverlay == null || bottomOverlay.getVisibility() != View.VISIBLE);
                 final boolean enableSearchMessages = currentChat != null && (threadMessageId == 0 || isTopic) && (!ChatObject.isChannel(currentChat) || currentChat.megagroup);
-                final AvatarPreviewer.MenuItem[] menuItems = new AvatarPreviewer.MenuItem[2 + (enableMention ? 1 : 0) + (enableSearchMessages ? 1 : 0)];
+                // na: admin actions on avatar long press
+                final boolean naAvatarAdminActions = NaConfig.INSTANCE.getAdminActionsOnAvatarLongPress().Bool();
+                final boolean naChangePermissions = naAvatarAdminActions && MemberAdminActions.canChangePermissions(currentAccount, currentChat, previewUser);
+                final boolean naBanOrDelete = naAvatarAdminActions && MemberAdminActions.canBanOrDelete(currentAccount, currentChat, previewUser);
+                final AvatarPreviewer.MenuItem[] menuItems = new AvatarPreviewer.MenuItem[2 + (enableMention ? 1 : 0) + (enableSearchMessages ? 1 : 0) + (naChangePermissions ? 1 : 0) + (naBanOrDelete ? 1 : 0)];
                 int a = 0;
                 menuItems[a++] = AvatarPreviewer.MenuItem.OPEN_PROFILE;
                 menuItems[a++] = AvatarPreviewer.MenuItem.SEND_MESSAGE;
@@ -42155,6 +42162,12 @@ public class ChatActivity extends BaseFragment implements
                 }
                 if (enableSearchMessages) {
                     menuItems[a++] = AvatarPreviewer.MenuItem.SEARCH_MESSAGES;
+                }
+                if (naChangePermissions) {
+                    menuItems[a++] = AvatarPreviewer.MenuItem.CHANGE_PERMISSIONS;
+                }
+                if (naBanOrDelete) {
+                    menuItems[a++] = AvatarPreviewer.MenuItem.BAN_OR_DELETE_MESSAGES;
                 }
                 final TLRPC.UserFull userFull = getMessagesController().getUserFull(previewUser.id);
                 AvatarPreviewer.Data data;
@@ -42181,6 +42194,12 @@ public class ChatActivity extends BaseFragment implements
                             case SEARCH_MESSAGES:
                                 openSearchWithUser(previewUser);
                                 break;
+                            case CHANGE_PERMISSIONS:
+                                naOpenChangePermissions(previewUser);
+                                break;
+                            case BAN_OR_DELETE_MESSAGES:
+                                MemberAdminActions.openBanOrDelete(ChatActivity.this, currentChat, previewUser);
+                                break;
                         }
                     });
                     return true;
@@ -42197,6 +42216,12 @@ public class ChatActivity extends BaseFragment implements
                         })
                         .addIf(enableSearchMessages, R.drawable.msg_search, getString(R.string.AvatarPreviewSearchMessages), () -> {
                             openSearchWithUser(previewUser);
+                        })
+                        .addIf(naChangePermissions, R.drawable.msg_permissions, getString(R.string.ChangePermissions), () -> {
+                            naOpenChangePermissions(previewUser);
+                        })
+                        .addIf(naBanOrDelete, R.drawable.msg_block, getString(R.string.BanOrDeleteMessages), () -> {
+                            MemberAdminActions.openBanOrDelete(ChatActivity.this, currentChat, previewUser);
                         })
                         .setDrawScrim(false)
                         .setGravity(Gravity.LEFT)
@@ -45693,6 +45718,47 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         presentFragment(fragment);
+    }
+
+    // na: admin actions on a member without one of their messages; the participant is fetched on
+    // demand because chatInfo.participants is partial for supergroups
+    private void naOpenChangePermissions(TLRPC.User user) {
+        MemberAdminActions.loadParticipant(this, currentChat, user, participant -> {
+            if (!MemberAdminActions.canEditPermissionsOf(participant)) {
+                MemberAdminActions.showCannotEditPermissions(this);
+                return;
+            }
+            selectedParticipant = MemberAdminActions.wrapParticipant(currentAccount, user, participant);
+            doAdminActions(1);
+        });
+    }
+
+    // na: admin actions on mention long press; returns false to keep the upstream behavior
+    private boolean naShowMentionAdminActions(ChatMessageCell cell, TLRPC.User user) {
+        if (cell == null || user == null || !NaConfig.INSTANCE.getAdminActionsOnMentionLongPress().Bool()) {
+            return false;
+        }
+        final boolean changePermissions = MemberAdminActions.canChangePermissions(currentAccount, currentChat, user);
+        final boolean banOrDelete = MemberAdminActions.canBanOrDelete(currentAccount, currentChat, user);
+        if (!changePermissions && !banOrDelete) {
+            return false;
+        }
+        ItemOptions.makeOptions(this, cell)
+            .add(R.drawable.msg_openprofile, getString(R.string.OpenProfile), () -> {
+                getMessagesController().openChatOrProfileWith(user, null, ChatActivity.this, 0, false);
+            })
+            .addIf(changePermissions, R.drawable.msg_permissions, getString(R.string.ChangePermissions), () -> {
+                naOpenChangePermissions(user);
+            })
+            .addIf(banOrDelete, R.drawable.msg_block, getString(R.string.BanOrDeleteMessages), () -> {
+                MemberAdminActions.openBanOrDelete(ChatActivity.this, currentChat, user);
+            })
+            .setDrawScrim(false)
+            .setGravity(Gravity.LEFT)
+            .forceBottom(true)
+            .translate(0, -dp(48))
+            .show();
+        return true;
     }
 
     private void doAdminActions(int action) {
