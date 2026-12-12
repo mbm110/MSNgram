@@ -9543,6 +9543,38 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
+    private void msngramSaveEdit(long dialogId, TLRPC.Message updated) {
+        if (updated == null || updated.id <= 0 || dialogId == 0) {
+            return;
+        }
+        try {
+            MessageObject existing = dialogMessagesByIds.get(updated.id);
+            if (existing == null) {
+                ArrayList<MessageObject> objects = dialogMessage.get(dialogId);
+                if (objects != null) {
+                    for (int i = 0, count = objects.size(); i < count; i++) {
+                        MessageObject candidate = objects.get(i);
+                        if (candidate != null && candidate.getId() == updated.id) {
+                            existing = candidate;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (existing == null || existing.messageOwner == null) {
+                return;
+            }
+            String oldText = existing.messageOwner.message == null ? "" : existing.messageOwner.message;
+            String newText = updated.message == null ? "" : updated.message;
+            if (oldText.equals(newText)) {
+                return;
+            }
+            com.msngram.saved.SavedMessageStorage.saveEdit(currentAccount, dialogId, existing.messageOwner, updated);
+        } catch (Throwable t) {
+            android.util.Log.e("MSNgramSaved", "cannot keep previous revision", t);
+        }
+    }
+
     public void deleteMessages(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, int topicId, boolean forAll, int mode) {
         deleteMessages(messages, randoms, encryptedChat, dialogId, forAll, mode, false, 0, null, topicId);
     }
@@ -19946,6 +19978,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
 
                 MessageObject.getDialogId(message);
+                msngramSaveEdit(message.dialog_id, message);
 
                 ConcurrentHashMap<Long, Integer> read_max = message.out ? dialogs_read_outbox_max : dialogs_read_inbox_max;
                 Integer value = read_max.get(message.dialog_id);

@@ -216,6 +216,11 @@
     <string name="SavedDeletedMessagesInfo">Messages that were deleted on the server are kept on this device only. They are never uploaded anywhere.</string>
     <string name="SavedDeletedMessagesEmpty">No deleted messages were saved for this chat yet.</string>
     <string name="SavedDeletedMessagesNoText">Message without text</string>
+    <string name="SavedEditsHistory">Edit history</string>
+    <string name="SavedEditsHistoryInfo">Previous versions of messages that were edited on the server are kept on this device only. They are never uploaded anywhere.</string>
+    <string name="SavedEditsHistoryEmpty">No edited messages were saved for this chat yet.</string>
+    <string name="SavedEditsBefore">Before</string>
+    <string name="SavedEditsAfter">After</string>
     <string name="GhostElements">Ghost Options</string>
     <string name="DrawerElements">Drawer Items</string>
     <string name="DontReadMessages">Do Not Mark Messages as Read</string>
