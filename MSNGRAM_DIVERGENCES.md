@@ -32,10 +32,36 @@ Where MSNgram had no 1:1 variant, the MSNgram default icon is used.
    base, because that rewrite targets the newer media submodule pin and breaks the
    pin that tag `1261` ships.
 
+## Feature ports
+
+### 1. Ghost Mode — per-chat exclusions
+
+Upstream `1261` already ships Ghost Mode itself: the toggles
+(`NekoConfig.sendReadMessagePackets`, `sendOnlinePackets`, `sendUploadProgress`,
+`sendReadStoryPackets`, `sendOfflineAfterOnline`, `markReadAfterSend`), the
+`ConnectionsManager.ayuGhostShouldSend` hook and the `NekoGhostModeActivity` screen.
+The port therefore only fills the real gap:
+
+* `com/radolyn/ayugram/utils/AyuGhostPreferences.java` — per-chat exclusion flags
+  stored in `NekoConfig.preferences`, cached in memory, keyed by absolute dialog id.
+* `ConnectionsManager.ayuGhostShouldSend` — now resolves the dialog of the outgoing
+  request (`ayuGhostDialogId`) and still sends read receipts / typing status for chats
+  the user excluded. Requests whose chat cannot be resolved keep the previous
+  behaviour (suppressed while Ghost Mode is on).
+* `tw/nekomimi/nekogram/menu/ghostmode/GhostModeExclusionPopupWrapper.java` and a
+  `Ghost Mode` entry in the profile's overflow menu (`ProfileActivity`), offering
+  *Default / exclude read receipts / exclude typing*. Hidden for broadcast channels.
+
+Strings `GhostModeExcludeRead` and `GhostModeExcludeTyping` live in
+`values/strings_na.xml` (`GhostMode` already existed there) with Persian
+translations in `values-fa/strings.xml`.
+
 ## Not yet ported
 
-No MSNgram feature port has been applied on this branch yet. Feature ports are added
-as separate commits, one feature per commit, each with its own compile verification.
+Remaining requested features (message filters, save deleted/edited messages, save
+media, last-seen date, translucency of deleted messages, message database size and
+clear, upload/download speed boost) are still unported. They are added as separate
+commits, one feature per commit, each with its own compile verification.
 
 ## Blocker
 
