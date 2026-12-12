@@ -289,6 +289,8 @@ import org.telegram.ui.Components.ScaleStateListAnimator;
 import org.telegram.ui.Components.ScamDrawable;
 import org.telegram.ui.Components.ShareAlert;
 import org.telegram.ui.Components.SharedMediaLayout;
+import org.telegram.ui.Components.PopupSwipeBackLayout;
+import tw.nekomimi.nekogram.menu.ghostmode.GhostModeExclusionPopupWrapper;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.StarRatingView;
 import org.telegram.ui.Components.StickerEmptyView;
@@ -12889,6 +12891,24 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return color;
     }
 
+    private void createGhostModeExclusionItem(long dialogId) {
+        if (dialogId == 0) {
+            return;
+        }
+        if (currentEncryptedChat instanceof TLRPC.TL_encryptedChat) {
+            dialogId = currentEncryptedChat.id;
+        }
+        if (chat != null && ChatObject.isChannelAndNotMegaGroup(chat)) {
+            return;
+        }
+        PopupSwipeBackLayout swipeBackLayout = null;
+        if (otherItem.getPopupLayout() != null) {
+            swipeBackLayout = otherItem.getPopupLayout().getSwipeBack();
+        }
+        GhostModeExclusionPopupWrapper wrapper = new GhostModeExclusionPopupWrapper(this, swipeBackLayout, dialogId, getResourceProvider());
+        otherItem.addSwipeBackItem(R.drawable.icon_ghost, null, getString(R.string.GhostMode), wrapper.windowLayout);
+    }
+
     private void createActionBarMenu(boolean animated) {
         if (actionBar == null || otherItem == null) {
             return;
@@ -12896,6 +12916,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         Context context = actionBar.getContext();
         otherItem.removeAllSubItems();
         animatingItem = null;
+        createGhostModeExclusionItem(userId != 0 ? userId : chatId);
 
         eventLogItemVisible = false;
         editItemVisible = false;

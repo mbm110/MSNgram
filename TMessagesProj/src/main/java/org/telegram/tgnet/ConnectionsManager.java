@@ -88,6 +88,7 @@ import javax.net.ssl.SSLException;
 import cn.hutool.core.util.StrUtil;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.NekoXConfig;
+import com.radolyn.ayugram.utils.AyuGhostPreferences;
 import tw.nekomimi.nekogram.utils.AyuGhostUtils;
 import tw.nekomimi.nekogram.utils.DnsFactory;
 import tw.nekomimi.nekogram.ErrorDatabase;
@@ -341,18 +342,42 @@ public class ConnectionsManager extends BaseController {
         return native_getTimeDifference(currentAccount);
     }
 
+    private Long ayuGhostDialogId(TLObject object) {
+        // Only requests that carry an unambiguous peer are mapped here; the others
+        // keep the previous behaviour (no exclusion can be applied to them).
+        if (object instanceof TLRPC.TL_messages_setTyping) {
+            return AyuGhostUtils.getDialogId(((TLRPC.TL_messages_setTyping) object).peer);
+        } else if (object instanceof TLRPC.TL_messages_readHistory) {
+            return AyuGhostUtils.getDialogId(((TLRPC.TL_messages_readHistory) object).peer);
+        } else if (object instanceof TLRPC.TL_channels_readHistory) {
+            return AyuGhostUtils.getDialogId(((TLRPC.TL_channels_readHistory) object).channel);
+        } else if (object instanceof TLRPC.TL_channels_readMessageContents) {
+            return AyuGhostUtils.getDialogId(((TLRPC.TL_channels_readMessageContents) object).channel);
+        } else if (object instanceof TL_stories.TL_stories_readStories) {
+            return AyuGhostUtils.getDialogId(((TL_stories.TL_stories_readStories) object).peer);
+        } else if (object instanceof TL_stories.TL_stories_incrementStoryViews) {
+            return AyuGhostUtils.getDialogId(((TL_stories.TL_stories_incrementStoryViews) object).peer);
+        }
+        return null;
+    }
+
     private boolean ayuGhostShouldSend(TLObject object) {
+        Long dialogId = ayuGhostDialogId(object);
         // --- 不发送动态已读 ---
         if (!NekoConfig.sendReadStoryPackets &&
                 (object instanceof TL_stories.TL_stories_readStories ||
                         object instanceof TL_stories.TL_stories_incrementStoryViews)) {
-            return false;
+            if (dialogId == null || !AyuGhostPreferences.getGhostModeReadExclusion(dialogId)) {
+                return false;
+            }
         }
         // --- 不发送输入状态 ---
         if (!NekoConfig.sendUploadProgress &&
                 (object instanceof TLRPC.TL_messages_setTyping ||
                         object instanceof TLRPC.TL_messages_setEncryptedTyping)) {
-            return false;
+            if (dialogId == null || !AyuGhostPreferences.getGhostModeTypingExclusion(dialogId)) {
+                return false;
+            }
         }
         // --- 不发送已读消息 ---
         if (!NekoConfig.sendReadMessagePackets && !AyuGhostUtils.getAllowReadPacket() &&
@@ -360,7 +385,9 @@ public class ConnectionsManager extends BaseController {
                         object instanceof TLRPC.TL_messages_readMessageContents ||
                         object instanceof TLRPC.TL_channels_readHistory ||
                         object instanceof TLRPC.TL_channels_readMessageContents)) {
-            return false;
+            if (dialogId == null || !AyuGhostPreferences.getGhostModeReadExclusion(dialogId)) {
+                return false;
+            }
         }
         return true;
     }
