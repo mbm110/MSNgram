@@ -76,7 +76,7 @@ import tw.nekomimi.nekogram.helpers.AppRestartHelper;
 
 @SuppressWarnings("FieldCanBeLocal")
 // @Deprecated // use Bulletin instead
-public class UndoView extends FrameLayout {
+public class UndoView extends FrameLayout implements Theme.Colorable {
 
     private int infoTextViewEmojiCacheType = AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES;
     private LinkSpanDrawable.LinksTextView infoTextView;

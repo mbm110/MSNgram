@@ -92,7 +92,7 @@ import java.util.ArrayList;
 import tw.nekomimi.nekogram.NekoConfig;
 import org.telegram.messenger.pip.source.IPipSourceDelegate;
 
-public class StoryViewer implements NotificationCenter.NotificationCenterDelegate, BaseFragment.AttachedSheet, IPipSourceDelegate {
+public class StoryViewer implements NotificationCenter.NotificationCenterDelegate, BaseFragment.AttachedSheet {
 
     public static boolean animationInProgress;
 

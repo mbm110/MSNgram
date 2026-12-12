@@ -1176,9 +1176,6 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             if (statusDrawable != null) {
                 statusDrawable.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
             }
-            if (emojiStatusView != null) {
-                emojiStatusView.invalidate();
-            }
         } catch (Exception e) {
             FileLog.e(e);
         }

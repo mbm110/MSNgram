@@ -61,6 +61,7 @@ public class FileLoadOperation {
     };
     private Runnable fileWriteRunnable;
     public boolean isStory;
+    private boolean isVideoDocument;
 
     public volatile boolean caughtPremiumFloodWait;
     public void setStream(FileLoadOperationStream stream, boolean streamPriority, long streamOffset) {

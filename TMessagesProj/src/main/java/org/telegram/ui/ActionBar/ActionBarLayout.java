@@ -1934,6 +1934,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
     }
 
     public static final int BACK_ANIMATION_SPRING = 1;
+    public static final int BACK_ANIMATION_PREDICTIVE = 2;
     private static final boolean USE_SPRING_ANIMATION = NaConfig.INSTANCE.getBackAnimationStyle().Int() == BACK_ANIMATION_SPRING;
     private static final boolean USE_ACTIONBAR_CROSSFADE = USE_SPRING_ANIMATION && NaConfig.INSTANCE.getSpringAnimationCrossfade().Bool();
     private static final float SPRING_STIFFNESS = 1000f;

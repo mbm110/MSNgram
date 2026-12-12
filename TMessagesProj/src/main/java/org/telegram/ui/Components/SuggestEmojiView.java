@@ -52,7 +52,7 @@ import java.util.HashSet;
 
 import tw.nekomimi.nekogram.NekoConfig;
 
-public class SuggestEmojiView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+public class SuggestEmojiView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
     public final static int DIRECTION_TO_BOTTOM = 0;
     public final static int DIRECTION_TO_TOP = 1;

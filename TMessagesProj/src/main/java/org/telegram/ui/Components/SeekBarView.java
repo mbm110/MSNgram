@@ -63,6 +63,7 @@ public class SeekBarView extends FrameLayout {
 
     private Paint innerPaint1;
     private Paint outerPaint1;
+    private int themedOuterColor;
     private int thumbSize;
     private int selectorWidth;
     private int thumbX;

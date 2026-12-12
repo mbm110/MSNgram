@@ -1025,4 +1025,14 @@ public class StickerCategoriesListView extends RecyclerListView implements Theme
             });
         }
     }
+
+    @Override
+    public void updateColors() {
+        try {
+            selectedPaint.setColor(getThemedColor(Theme.key_listSelector));
+            invalidate();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

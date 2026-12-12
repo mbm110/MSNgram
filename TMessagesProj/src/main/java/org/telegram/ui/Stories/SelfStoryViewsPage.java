@@ -91,7 +91,7 @@ import java.util.Objects;
 
 import tw.nekomimi.nekogram.NekoConfig;
 
-public class SelfStoryViewsPage extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+public class SelfStoryViewsPage extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
     private final View shadowView;
     private final View shadowView2;
