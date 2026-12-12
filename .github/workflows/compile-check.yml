@@ -40,6 +40,8 @@ jobs:
           lines = [s for s in p.read_text().splitlines() if not s.startswith('org.gradle.jvmargs=')]
           p.write_text('\n'.join(lines) + '\norg.gradle.jvmargs=-Xmx6G -XX:MaxMetaspaceSize=2G -Dfile.encoding=UTF-8\n')
           for module in Path('TMessagesProj_Modules/media/libraries').glob('*/build.gradle'):
+              if not Path('scripts/test-localization-generator.py').exists():
+                  break
               text = module.read_text()
               text = text.replace("apply plugin: 'kotlin-android'", "// Kotlin is provided by the Android Gradle plugin.")
               text = re.sub(r"\n    kotlinOptions \{\n        jvmTarget = '1\.8'\n    \}\n", "\n", text)
