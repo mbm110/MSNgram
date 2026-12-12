@@ -86,18 +86,23 @@ public class SavedEditsActivity extends BaseNekoSettingsActivity {
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
         }
-        SavedMessageStorage.getInstance().loadEditsAsync(account(), dialogId, 500, list -> {
-            entries.clear();
-            entries.addAll(list);
-            loading = false;
-            if (getParentActivity() == null) {
-                return;
-            }
-            updateRows();
-            if (listAdapter != null) {
-                listAdapter.notifyDataSetChanged();
-            }
-        });
+        final int account = account();
+        final android.content.Context appContext = org.telegram.messenger.ApplicationLoader.applicationContext;
+        new Thread(() -> {
+            LegacyAyuImporter.importIfNeeded(appContext, account);
+            SavedMessageStorage.getInstance().loadEditsAsync(account, dialogId, 500, list -> {
+                entries.clear();
+                entries.addAll(list);
+                loading = false;
+                if (getParentActivity() == null) {
+                    return;
+                }
+                updateRows();
+                if (listAdapter != null) {
+                    listAdapter.notifyDataSetChanged();
+                }
+            });
+        }, "msngram-legacy-import").start();
     }
 
     @Override

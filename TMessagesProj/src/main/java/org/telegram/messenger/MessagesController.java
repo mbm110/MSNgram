@@ -9515,8 +9515,9 @@ public class MessagesController extends BaseController implements NotificationCe
      * MSNgram: keeps a local copy of messages right before the server-side deletion is applied.
      * Deletions of private chats arrive without a peer, so the dialog is taken from the object.
      */
-    private void msngramSaveDeleted(long dialogId, ArrayList<Integer> ids) {
+    private void msngramSaveDeleted(final long dialogId, final ArrayList<Integer> ids) {
         try {
+            final ArrayList<Integer> pending = new ArrayList<>();
             for (int b = 0, size = ids.size(); b < size; b++) {
                 int id = ids.get(b);
                 MessageObject object = null;
@@ -9536,10 +9537,48 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 if (object != null) {
                     com.msngram.saved.SavedMessageStorage.saveDeleted(currentAccount, object);
+                } else {
+                    // Not in memory: the chat may never have been opened in this session. The
+                    // message body is still in the local cache database, so read it there.
+                    pending.add(id);
                 }
+            }
+            if (!pending.isEmpty() && dialogId != 0) {
+                getMessagesStorage().getStorageQueue().postRunnable(() -> {
+                    for (int a = 0, count = pending.size(); a < count; a++) {
+                        try {
+                            TLRPC.Message stored = getMessagesStorage().getMessage(dialogId, pending.get(a));
+                            if (stored != null) {
+                                com.msngram.saved.SavedMessageStorage.saveDeleted(currentAccount, stored);
+                            }
+                        } catch (Throwable t) {
+                            android.util.Log.e("MSNgramSaved", "cannot read deleted message from storage", t);
+                        }
+                    }
+                });
             }
         } catch (Throwable t) {
             android.util.Log.e("MSNgramSaved", "cannot keep deleted message", t);
+        }
+    }
+
+    private void msngramRememberMessage(long dialogId, TLRPC.Message message) {
+        try {
+            if (message == null || message.id <= 0) {
+                return;
+            }
+            if (dialogId == 0) {
+                dialogId = MessageObject.getDialogId(message);
+            }
+            if (dialogId == 0 || message.action != null) {
+                return;
+            }
+            if (MessageObject.isSecretMedia(message) || message.destroyTime != 0) {
+                return;
+            }
+            com.msngram.saved.SavedMessageStorage.rememberMessage(currentAccount, message);
+        } catch (Throwable t) {
+            android.util.Log.e("MSNgramSaved", "cannot remember message", t);
         }
     }
 
@@ -9562,6 +9601,18 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
             }
             if (existing == null || existing.messageOwner == null) {
+                // Chat not open in this session: the previous revision still lives in the saved
+                // table, because every arriving message is written there.
+                byte[] blob = null;
+                try {
+                    org.telegram.tgnet.SerializedData data = new org.telegram.tgnet.SerializedData();
+                    updated.serializeToStream(data);
+                    blob = data.toByteArray();
+                    data.cleanup();
+                } catch (Throwable ignore) {
+                }
+                com.msngram.saved.SavedMessageStorage.saveEditFromStored(currentAccount, dialogId,
+                        updated.id, updated.message, blob, updated.edit_date);
                 return;
             }
             String oldText = existing.messageOwner.message == null ? "" : existing.messageOwner.message;
@@ -19002,6 +19053,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (message instanceof TLRPC.TL_messageEmpty) {
                     continue;
                 }
+                msngramRememberMessage(0, message);
                 if (newMessageCallback != null && newMessageCallback.onMessageReceived(message)) {
                     newMessageCallback = null;
                 }

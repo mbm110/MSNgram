@@ -96,18 +96,25 @@ public class SavedMessagesActivity extends BaseNekoSettingsActivity {
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
         }
-        SavedMessageStorage.getInstance().loadDeletedAsync(account(), dialogId, 500, list -> {
-            entries.clear();
-            entries.addAll(list);
-            loading = false;
-            if (getParentActivity() == null) {
-                return;
-            }
-            updateRows();
-            if (listAdapter != null) {
-                listAdapter.notifyDataSetChanged();
-            }
-        });
+        final int account = account();
+        final android.content.Context appContext = org.telegram.messenger.ApplicationLoader.applicationContext;
+        new Thread(() -> {
+            // Pull in whatever the previous build had already saved before showing the list, so
+            // the old history is never orphaned.
+            LegacyAyuImporter.importIfNeeded(appContext, account);
+            SavedMessageStorage.getInstance().loadDeletedAsync(account, dialogId, 500, list -> {
+                entries.clear();
+                entries.addAll(list);
+                loading = false;
+                if (getParentActivity() == null) {
+                    return;
+                }
+                updateRows();
+                if (listAdapter != null) {
+                    listAdapter.notifyDataSetChanged();
+                }
+            });
+        }, "msngram-legacy-import").start();
     }
 
     @Override
@@ -154,7 +161,8 @@ public class SavedMessagesActivity extends BaseNekoSettingsActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(context, getResourceProvider());
         java.text.DateFormat dateFormat = java.text.DateFormat.getDateTimeInstance(
                 java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT);
-        builder.setTitle(dateFormat.format(new java.util.Date(entry.date * 1000L)));
+        int stamp = entry.deletedDate != 0 ? entry.deletedDate : entry.date;
+        builder.setTitle(dateFormat.format(new java.util.Date(stamp * 1000L)));
         builder.setMessage(text);
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         showDialog(builder.create());
