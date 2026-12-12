@@ -119,6 +119,14 @@ public class MonetHelper {
     }};
     private static int lastMonetColor = 0;
 
+    /**
+     * Upstream 13.2 threads an AMOLED flag through every dynamic colour lookup. Our palette is fixed,
+     * so the flag is accepted and ignored rather than duplicating the whole lookup table.
+     */
+    public static int getColor(String color, boolean amoled) {
+        return getColor(color);
+    }
+
     public static int getColor(String color) {
         try {
             String rawColor = color == null ? "" : color.trim();

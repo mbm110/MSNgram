@@ -254,6 +254,7 @@ import org.telegram.ui.ActionBar.MessageDrawable;
 import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.SimpleActionBarMenuOverlay;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.utils.glass.source.GlassSourceCrossfade;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ActionBar.ThemeDescription;
 import org.telegram.ui.ActionBar.theme.ThemeKey;
@@ -2466,6 +2467,7 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void onTextSelectionChanged(int start, int end) {
+            ActionBarMenu menu = actionBar.createMenu();
             if (suggestEmojiPanel != null) {
                 suggestEmojiPanel.onTextSelectionChanged(start, end);
             }
@@ -12379,6 +12381,10 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private boolean filledEditTextItemMenu;
+    private int editTextStart;
+    private int editTextEnd;
+    private ActionBarMenu.LazyItem editTextItem;
+    private boolean isEditTextItemVisibilitySuppressed;
 
     private void checkEditTextItemMenu() {
         if (filledEditTextItemMenu || editTextItem == null) {

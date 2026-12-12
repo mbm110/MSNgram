@@ -1360,6 +1360,11 @@ public class Theme {
     }
 
     public static class ThemeInfo implements NotificationCenter.NotificationCenterDelegate {
+
+        public boolean isMonetLight() {
+            return "Monet Light".equals(name);
+        }
+
         public String name;
         public String pathToFile;
         public String pathToWallpaper;

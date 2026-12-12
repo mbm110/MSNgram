@@ -92,6 +92,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Calendar;
 import java.util.Locale;
+import androidx.annotation.Nullable;
 
 public class ChatRightsEditActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

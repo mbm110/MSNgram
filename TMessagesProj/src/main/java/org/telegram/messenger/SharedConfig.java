@@ -71,6 +71,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class SharedConfig {
+    public static CopyOnWriteArraySet<Integer> activeAccounts;
     /**
      * V2: Ping and check time serialized
      */

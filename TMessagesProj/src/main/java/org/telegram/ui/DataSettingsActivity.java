@@ -64,6 +64,7 @@ import java.io.File;
 import java.util.ArrayList;
 
 import tw.nekomimi.nekogram.NekoConfig;
+import java.util.HashSet;
 
 public class DataSettingsActivity extends BaseFragment {
 

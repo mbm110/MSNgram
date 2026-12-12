@@ -165,6 +165,9 @@ import tw.nekomimi.nekogram.utils.AndroidUtil;
 import com.msngram.NaConfig;
 
 import kotlin.Unit;
+import android.graphics.RectF;
+import org.telegram.ui.Components.blur3.DownscaleScrollableNoiseSuppressor;
+import org.telegram.ui.Components.blur3.capture.IBlur3Capture;
 
 public class SettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate, MainTabsActivity.TabFragmentDelegate, FactorAnimator.Target {
 

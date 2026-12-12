@@ -3237,6 +3237,9 @@ public class AndroidUtilities {
         return true;
     }
 
+    private static Field mAttachInfoField;
+    private static Field mStableInsetsField;
+
     public static int getViewInset(View view) {
         if (view == null || view.getHeight() == AndroidUtilities.displaySize.y || view.getHeight() == AndroidUtilities.displaySize.y - statusBarHeight) {
             return 0;

@@ -51,6 +51,11 @@ import java.util.Locale;
 import tw.nekomimi.nekogram.ui.cells.AccountCell;
 import tw.nekomimi.nekogram.ui.cells.EmojiSetCell;
 import tw.nekomimi.nekogram.ui.cells.HeaderCell;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.ui.Components.BlurredRecyclerView;
+import org.telegram.ui.Components.SizeNotifierFrameLayout;
 
 public abstract class BaseNekoSettingsActivity extends BaseFragment {
 

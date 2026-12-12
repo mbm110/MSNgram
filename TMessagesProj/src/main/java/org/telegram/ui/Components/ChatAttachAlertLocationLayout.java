@@ -91,6 +91,7 @@ import kotlin.Unit;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.location.NekoLocation;
 import tw.nekomimi.nekogram.ui.BottomBuilder;
+import java.util.HashMap;
 
 public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 

@@ -204,6 +204,29 @@ public class ApplicationLoader extends Application {
         return new File("/data/data/" + BuildConfig.APPLICATION_ID + "/files");
     }
 
+    @SuppressLint("SdCardPath")
+    public static File getDataDirFixed() {
+        try {
+            File path = applicationContext.getFilesDir();
+            if (path != null) {
+                return path.getParentFile();
+            }
+        } catch (Exception ignored) {
+        }
+        try {
+            ApplicationInfo info = applicationContext.getApplicationInfo();
+            return new File(info.dataDir);
+        } catch (Exception ignored) {
+        }
+        return new File("/data/data/" + BuildConfig.APPLICATION_ID + "/");
+    }
+
+    public static File getCacheDirFixed() {
+        File filesDir = new File(getDataDirFixed(), "cache");
+        FileUtil.initDir(filesDir);
+        return filesDir;
+    }
+
     public static File getFilesDirFixed(String child) {
         try {
             File path = getFilesDirFixed();

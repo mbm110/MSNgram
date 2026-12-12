@@ -361,6 +361,7 @@ import tw.nekomimi.nekogram.streaming.MediaStreamingProvider;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.reference.ReferenceList;
+import org.telegram.messenger.pip.source.IPipSourceDelegate;
 
 @SuppressLint("WrongConstant")
 @SuppressWarnings("unchecked")

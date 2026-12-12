@@ -12,7 +12,7 @@ import org.telegram.messenger.R;
 
 import java.util.Arrays;
 
-import xyz.nextalone.nagram.NaConfig;
+import com.msngram.NaConfig;
 
 @RequiresApi(api = 33)
 public class LiquidGlassEffect {

@@ -639,6 +639,16 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         subtitleTextView.setTextColor(color);
     }
 
+    private int menuRise;
+
+    public void setMenuRise(int rise) {
+        menuRise = rise;
+    }
+
+    public int getMenuRise() {
+        return menuRise;
+    }
+
     public void setTitleScrollNonFitText(boolean b) {
         if (titleTextView[0] != null) {
             titleTextView[0].setScrollNonFitText(b);
