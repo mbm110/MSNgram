@@ -210,6 +210,8 @@
     <string name="DisableEmptyStarButton">Disable channel fast Stars reaction</string>
     <string name="ColoredAdminTitle">Colored Admin Title</string>
     <string name="GhostMode">Ghost Mode</string>
+    <string name="GhostModeExcludeRead">Exclude from read receipts</string>
+    <string name="GhostModeExcludeTyping">Exclude from typing status</string>
     <string name="GhostElements">Ghost Options</string>
     <string name="DrawerElements">Drawer Items</string>
     <string name="DontReadMessages">Do Not Mark Messages as Read</string>
