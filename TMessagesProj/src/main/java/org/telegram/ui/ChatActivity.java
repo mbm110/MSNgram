@@ -12362,6 +12362,29 @@ public class ChatActivity extends BaseFragment implements
         private int appliedColor;
         private boolean appliedDark;
 
+        @Override
+        public void updateColors() {
+            try {
+                final int color = getThemedColor(Theme.key_featuredStickers_addButton);
+                if ((color != appliedColor || appliedDark != Theme.isCurrentThemeDark()) && getBackground() == appliedBackground) {
+                    appliedDark = Theme.isCurrentThemeDark(); // the ripple shade depends on dark / light
+                    recolorFilledRect(appliedBackground, color);
+                    appliedColor = color;
+                    invalidate();
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+    }
+
+    private boolean filledEditTextItemMenu;
+
+    private void checkEditTextItemMenu() {
+        if (filledEditTextItemMenu || editTextItem == null) {
+            return;
+        }
+
         ActionBarMenuItem item = editTextItem.createView();
         item.addSubItem(text_spoiler, LocaleController.getString(R.string.Spoiler));
         if (chatMode == 0) {
@@ -12399,6 +12422,8 @@ public class ChatActivity extends BaseFragment implements
         }
         item.addSubItem(text_regular, LocaleController.getString(R.string.Regular));
 
+        filledEditTextItemMenu = true;
+    }
     private static void recolorFilledRect(Drawable background, int color) {
         Theme.setSelectorDrawableColor(background, color, false);
         Theme.setSelectorDrawableColor(background, Theme.AdaptiveRipple.calcRippleColor(color), true);
@@ -52195,5 +52220,4 @@ public class ChatActivity extends BaseFragment implements
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
     }
-}
 }
