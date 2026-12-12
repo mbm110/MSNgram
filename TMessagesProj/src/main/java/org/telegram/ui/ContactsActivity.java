@@ -1434,6 +1434,10 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
         iBlur3PositionMainTabs.set(0, mainTabTop, fragmentView.getMeasuredWidth(), mainTabBottom);
         iBlur3PositionMainTabs.inset(0, LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS) ? 0 : -dp(48));
 
+        scrollableViewNoiseSuppressor.setupRenderNodes(iBlur3Positions, hasMainTabs ? 2 : 1);
+        scrollableViewNoiseSuppressor.invalidateResultRenderNodes(iBlur3Capture, fragmentView.getMeasuredWidth(), fragmentView.getMeasuredHeight());
+    }
+
     @Override
     public GlassSourceRenderNode getFrostedGlassSource() {
         return getBaseSimpleGlass().getFrostedGlassSource();
@@ -1513,5 +1517,4 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
     }
-}
 }
