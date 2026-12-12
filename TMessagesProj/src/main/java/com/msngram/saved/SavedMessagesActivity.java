@@ -33,9 +33,6 @@ import tw.nekomimi.nekogram.settings.BaseNekoSettingsActivity;
  */
 public class SavedMessagesActivity extends BaseNekoSettingsActivity {
 
-    private static final String ARG_DIALOG_ID = "dialog_id";
-    private static final String ARG_TITLE = "title";
-
     private final ArrayList<SavedMessageStorage.Entry> entries = new ArrayList<>();
     private boolean loading = true;
 
@@ -48,21 +45,22 @@ public class SavedMessagesActivity extends BaseNekoSettingsActivity {
     private long dialogId;
     private String title;
 
+    public SavedMessagesActivity() {
+        super();
+    }
+
+    public SavedMessagesActivity(long dialogId, String title) {
+        super();
+        this.dialogId = dialogId;
+        this.title = title;
+    }
+
     public static SavedMessagesActivity newInstance(long dialogId, String title) {
-        SavedMessagesActivity fragment = new SavedMessagesActivity();
-        android.os.Bundle args = new android.os.Bundle();
-        args.putLong(ARG_DIALOG_ID, dialogId);
-        args.putString(ARG_TITLE, title);
-        fragment.setArguments(args);
-        return fragment;
+        return new SavedMessagesActivity(dialogId, title);
     }
 
     @Override
     public boolean onFragmentCreate() {
-        if (getArguments() != null) {
-            dialogId = getArguments().getLong(ARG_DIALOG_ID, 0);
-            title = getArguments().getString(ARG_TITLE);
-        }
         return super.onFragmentCreate();
     }
 
