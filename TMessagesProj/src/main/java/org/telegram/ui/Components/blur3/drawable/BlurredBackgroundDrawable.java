@@ -50,7 +50,7 @@ import org.telegram.utils.glass.source.GlassSourceWrapped;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
 
-import com.msngram.NaConfig;
+import xyz.nextalone.nagram.NaConfig;
 
 /**
  * The glass: a rounded rect of a {@link GlassSource} under a tint, with a shadow and a {@link GlassRim}.
@@ -725,13 +725,6 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         rimFromColors = null;
     }
 
-    public static void drawStroke(
-        Canvas canvas,
-        float left, float top, float right, float bottom,
-        float[] radii, float strokeWidth, boolean isTop,
-        Paint paint
-    ) {
-        if (!NaConfig.INSTANCE.getStrokeOnViews().Bool()) return;
 
 
     /* Liquid glass and the glass settings */
@@ -751,33 +744,9 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         return liquidGlassEffectAllowed && getGlassSettings().isLiquidGlassEnabled && Build.VERSION.SDK_INT >= 33;
     }
 
-    public static void drawStroke(Canvas canvas, float left, float top, float right, float bottom,
-                                     float radii, float strokeWidth, boolean isTop, Paint paint) {
-        if (!NaConfig.INSTANCE.getStrokeOnViews().Bool()) return;
-        final float strokeHalf = strokeWidth / 2f;
-        canvas.save();
-        if (isTop) {
-            if (canvas.clipRect(left - strokeHalf, top, right + strokeHalf, MathUtils.clamp(top + radii * 2, top, bottom))) {
-                canvas.drawRoundRect(
-                    left - strokeHalf,
-                    top + strokeHalf,
-                    right + strokeHalf,
-                    bottom + strokeHalf,
-                    radii, radii,
-                    paint
-                );
-            }
-        } else {
-            if (canvas.clipRect(left - strokeHalf, MathUtils.clamp(bottom - radii * 2, top, bottom), right + strokeHalf, bottom)) {
-                canvas.drawRoundRect(
-                    left - strokeHalf,
-                    top - strokeHalf,
-                    right + strokeHalf,
-                    bottom - strokeHalf,
-                    radii, radii,
-                    paint
-                );
-            }
+    private GlassSource pickSource() {
+        if (!getGlassSettings().isBlurEnabled) {
+            return staticSource;
         }
         return isLiquidGlassEffectEnabled() ? glassSource : frostedSource;
     }
@@ -982,18 +951,8 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
 
         }
 
-        final NinePatchDrawable ninePatchDrawable = checkNinePatchDrawable(fillColor, NaConfig.INSTANCE.getStrokeOnViews().Bool());
-        ninePatchDrawable.setBounds(
-            boundProps.boundsWithPadding.left - ninePatchDrawablePadding.left,
-            boundProps.boundsWithPadding.top - ninePatchDrawablePadding.top,
-            boundProps.boundsWithPadding.right + ninePatchDrawablePadding.right,
-            boundProps.boundsWithPadding.bottom + ninePatchDrawablePadding.bottom
-        );
-        ninePatchDrawable.setAlpha(alpha);
-        ninePatchDrawable.draw(canvas);
-    }
-
         void onBoundPropsChanged() {
+
         }
 
         void onColorsChanged() {
@@ -1126,10 +1085,10 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         }
     }
 
-    private void drawStrokeInternalIfNeeded(Canvas canvas) {
-        if (!NaConfig.INSTANCE.getStrokeOnViews().Bool()) return;
-        final int strokeColorTop = Theme.multAlpha(this.strokeColorTop, alpha / 255f);
-        final int strokeColorBottom = Theme.multAlpha(this.strokeColorBottom, alpha / 255f);
+    /** Any source: drawn into the shape on every draw, under the tint. */
+    private final class ImplCanvas extends Impl {
+        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         {
             shadowPaint.setColor(0);

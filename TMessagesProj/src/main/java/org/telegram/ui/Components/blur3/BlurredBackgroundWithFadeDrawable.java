@@ -54,7 +54,31 @@ public class BlurredBackgroundWithFadeDrawable extends Drawable implements Theme
     private int fadeHeight;
     private boolean opacity;
 
+    private final Drawable.Callback callback = new Callback() {
+        @Override
+        public void invalidateDrawable(@NonNull Drawable who) {
+            BlurredBackgroundWithFadeDrawable.this.invalidateSelf();
+        }
+
+        @Override
+        public void scheduleDrawable(@NonNull Drawable who, @NonNull Runnable what, long when) {
+            BlurredBackgroundWithFadeDrawable.this.scheduleSelf(what, when);
+        }
+
+        @Override
+        public void unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what) {
+            BlurredBackgroundWithFadeDrawable.this.unscheduleSelf(what);
+        }
+    };
+
+    private boolean transparent;
+
     public BlurredBackgroundWithFadeDrawable(BlurredBackgroundDrawable drawable) {
+        this(drawable, false);
+    }
+
+    public BlurredBackgroundWithFadeDrawable(BlurredBackgroundDrawable drawable, boolean transparent) {
+        this.transparent = transparent;
         this.drawable = drawable;
         maskFadeGradientPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         bitmapPaint.setFilterBitmap(true);
@@ -212,8 +236,8 @@ public class BlurredBackgroundWithFadeDrawable extends Drawable implements Theme
         return PixelFormat.UNKNOWN;
     }
 
-    private static LinearGradient createGradient(int color, boolean opacity) {
-        final int alpha = Color.alpha(color);
+    private LinearGradient createGradient(int color, boolean opacity) {
+        int alpha = transparent ? 0 : Color.alpha(color);
 
         if (opacity) {
             return new LinearGradient(0, 0, 0, 1, new int[]{

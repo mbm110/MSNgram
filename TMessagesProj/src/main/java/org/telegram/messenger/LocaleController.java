@@ -17,6 +17,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.res.AssetManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.icu.text.RelativeDateTimeFormatter;
@@ -31,6 +32,7 @@ import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.text.format.DateUtils;
 import android.util.Xml;
+import android.view.Gravity;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -39,6 +41,8 @@ import androidx.annotation.StringRes;
 
 import org.telegram.utils.localization.Localization;
 import org.telegram.localization.LocalizationUtils;
+import org.telegram.localization.NamespaceLocalizationUtils;
+import org.telegram.messenger.support.ArrayUtils;
 import org.telegram.messenger.time.FastDateFormat;
 import org.telegram.tgnet.Vector;
 import org.telegram.ui.Components.TypefaceSpan;
@@ -52,7 +56,9 @@ import org.xmlpull.v1.XmlPullParser;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -67,8 +73,10 @@ import java.util.Objects;
 import java.util.TimeZone;
 
 import tw.nekomimi.nekogram.NekoConfig;
+import tw.nekomimi.nekogram.parts.LocFiltersKt;
 import tw.nekomimi.nekogram.shamsicalendar.PersianDate;
-import com.radolyn.ayugram.utils.LastSeenHelper;
+import tw.nekomimi.nekogram.utils.FileUtil;
+import tw.nekomimi.nekogram.utils.GsonUtil;
 
 public class LocaleController {
 
@@ -80,7 +88,13 @@ public class LocaleController {
     static final int QUANTITY_MANY = 0x0010;
 
     public static boolean isRTL = false;
-    public static int nameDisplayOrder = 1;
+
+    public static int generateFlagStart() {
+
+        return isRTL ? Gravity.RIGHT : Gravity.LEFT;
+
+    }
+
     public static boolean is24HourFormat = false;
 
     private volatile FastDateFormat formatterDay;
@@ -430,7 +444,7 @@ public class LocaleController {
     private HashMap<String, String> translitChars;
     private HashMap<String, String> ruTranslitChars;
 
-    public static boolean usePersianCalendar = NekoConfig.usePersianCalendar.Bool();
+    public static boolean usePersianCalendar = NekoConfig.usePersianCalendar.Bool(); // need restart
 
     private class TimeZoneChangedReceiver extends BroadcastReceiver {
         @Override
@@ -456,6 +470,9 @@ public class LocaleController {
         public int baseVersion;
         public boolean builtIn;
         public int serverIndex;
+
+        public TLRPC.TL_langPackLanguage pack;
+        public boolean toInstall;
 
         public String getSaveString() {
             String langCode = baseLangCode == null ? "" : baseLangCode;
@@ -499,17 +516,25 @@ public class LocaleController {
         }
 
         public File getPathToFile() {
+
+            File baseDir = new File(ApplicationLoader.getDataDirFixed(), "languages");
+
+            FileUtil.initDir(baseDir);
+
             if (isRemote()) {
-                return new File(ApplicationLoader.getFilesDirFixed(), "remote_" + shortName + ".xml");
+                return new File(baseDir, "remote_" + shortName + ".xml");
             } else if (isUnofficial()) {
-                return new File(ApplicationLoader.getFilesDirFixed(), "unofficial_" + shortName + ".xml");
+                return new File(baseDir, "unofficial_" + shortName + ".xml");
             }
             return !TextUtils.isEmpty(pathToFile) ? new File(pathToFile) : null;
         }
 
         public File getPathToBaseFile() {
             if (isUnofficial()) {
-                return new File(ApplicationLoader.getFilesDirFixed(), "unofficial_base_" + shortName + ".xml");
+                File baseDir = new File(ApplicationLoader.getDataDirFixed(), "languages");
+
+                FileUtil.initDir(baseDir);
+                return new File(baseDir, "unofficial_base_" + shortName + ".xml");
             }
             return null;
         }
@@ -563,6 +588,7 @@ public class LocaleController {
     private ArrayList<LocaleInfo> otherLanguages = new ArrayList<>();
 
     private static volatile LocaleController Instance = null;
+
     public static LocaleController getInstance() {
         LocaleController localInstance = Instance;
         if (localInstance == null) {
@@ -692,6 +718,16 @@ public class LocaleController {
         languages.add(localeInfo);
         languagesDict.put(localeInfo.shortName, localeInfo);
 
+        localeInfo = new LocaleInfo();
+        localeInfo.name = "فارسی";
+        localeInfo.nameEnglish = "Persian";
+        localeInfo.shortName = localeInfo.pluralLangCode = "fa";
+        localeInfo.pathToFile = null;
+        localeInfo.builtIn = true;
+        localeInfo.isRtl = true;
+        languages.add(localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);
+
         loadOtherLanguages();
         if (remoteLanguages.isEmpty()) {
             AndroidUtilities.runOnUIThread(() -> loadRemoteLanguages(UserConfig.selectedAccount));
@@ -738,42 +774,47 @@ public class LocaleController {
         boolean override = false;
 
         try {
-            SharedPreferences preferences = MessagesController.getGlobalMainSettings();
-            String lang = preferences.getString("language", null);
-            if (lang != null) {
-                currentInfo = getLanguageFromDict(lang);
-                if (currentInfo != null) {
-                    override = true;
+            try {
+                SharedPreferences preferences = MessagesController.getGlobalMainSettings();
+                String lang = preferences.getString("language", null);
+                if (lang != null) {
+                    currentInfo = getLanguageFromDict(lang);
+                    if (currentInfo != null) {
+                        override = true;
+                    }
                 }
-            }
 
-            if (currentInfo == null && systemDefaultLocale.getLanguage() != null) {
-                currentInfo = getLanguageFromDict(systemDefaultLocale.getLanguage());
-            }
-            if (currentInfo == null) {
-                currentInfo = getLanguageFromDict(getLocaleString(systemDefaultLocale));
+                if (currentInfo == null && systemDefaultLocale.getLanguage() != null) {
+                    currentInfo = getLanguageFromDict(systemDefaultLocale.getLanguage());
+                }
                 if (currentInfo == null) {
-                    currentInfo = getLanguageFromDict("en");
+                    currentInfo = getLanguageFromDict(getLocaleString(systemDefaultLocale));
+                    if (currentInfo == null) {
+                        currentInfo = getLanguageFromDict("en");
+                    }
                 }
+
+                applyLanguage(currentInfo, override, true, UserConfig.selectedAccount);
+            } catch (Exception e) {
+                FileLog.e(e);
             }
 
-            applyLanguage(currentInfo, override, true, UserConfig.selectedAccount);
+            try {
+                IntentFilter timezoneFilter = new IntentFilter(Intent.ACTION_TIMEZONE_CHANGED);
+                if (Build.VERSION.SDK_INT >= 33) {
+                    ApplicationLoader.applicationContext.registerReceiver(new TimeZoneChangedReceiver(), timezoneFilter, Context.RECEIVER_NOT_EXPORTED);
+                } else {
+                    ApplicationLoader.applicationContext.registerReceiver(new TimeZoneChangedReceiver(), timezoneFilter);
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+
+            AndroidUtilities.runOnUIThread(() -> currentSystemLocale = getSystemLocaleStringIso639());
+
         } catch (Exception e) {
             FileLog.e(e);
         }
-
-        try {
-            IntentFilter timezoneFilter = new IntentFilter(Intent.ACTION_TIMEZONE_CHANGED);
-            if (Build.VERSION.SDK_INT >= 33) {
-                ApplicationLoader.applicationContext.registerReceiver(new TimeZoneChangedReceiver(), timezoneFilter, Context.RECEIVER_NOT_EXPORTED);
-            } else {
-                ApplicationLoader.applicationContext.registerReceiver(new TimeZoneChangedReceiver(), timezoneFilter);
-            }
-        } catch (Exception e) {
-            FileLog.e(e);
-        }
-
-        AndroidUtilities.runOnUIThread(() -> currentSystemLocale = getSystemLocaleStringIso639());
     }
 
     public static String getLanguageFlag(String countryCode) {
@@ -960,7 +1001,10 @@ public class LocaleController {
         return result.toString();
     }
 
+    private static String cached639;
+
     public static String getSystemLocaleStringIso639() {
+        if (cached639 != null) return cached639;
         Locale locale = getInstance().getSystemDefaultLocale();
         if (locale == null) {
             return "en";
@@ -981,7 +1025,8 @@ public class LocaleController {
             result.append('_');
         }
         result.append(variantCode);
-        return result.toString();
+        cached639 = result.toString();
+        return cached639;
     }
 
     public static String getLocaleStringIso639() {
@@ -1371,11 +1416,6 @@ public class LocaleController {
             } else {
                 newLocale = new Locale(args[0], args[1]);
             }
-            if ("zh".equals(newLocale.getLanguage()) && newLocale.getCountry().isEmpty() && localeInfo.shortName != null) {
-                if (localeInfo.shortName.startsWith("zh_hant") || localeInfo.shortName.contains("taiwan")) {
-                    newLocale = new Locale("zh", "TW");
-                }
-            }
             if (override) {
                 languageOverride = localeInfo.shortName;
 
@@ -1420,6 +1460,7 @@ public class LocaleController {
             Locale.setDefault(currentLocale);
             android.content.res.Configuration config = new android.content.res.Configuration();
             config.locale = currentLocale;
+            FileLog.e("update locale to " + config.locale);
             ApplicationLoader.applicationContext.getResources().updateConfiguration(config, ApplicationLoader.applicationContext.getResources().getDisplayMetrics());
             changingConfiguration = false;
             FileLog.d("applyLanguage: reloadLastFile=" + reloadLastFile + " force=" + force + " isLoadingRemote=" + isLoadingRemote);
@@ -1480,9 +1521,11 @@ public class LocaleController {
     }
 
     private String getStringInternal(String key, String fallback, int res) {
-        final String value = getStringV2(key, res, fallback);
+        String value = getStringV2(key, res, fallback);
         if (value == null) {
-            return "LOC_ERR:" + key;
+            value = "LOC_ERR:" + key;
+        } else if (NekoConfig.localeToDBC.Bool()) {
+            value = LocFiltersKt.filter(value);
         }
         return value;
     }
@@ -2089,7 +2132,7 @@ public class LocaleController {
         if (languageOverride != null) {
             LocaleInfo toSet = currentLocaleInfo;
             currentLocaleInfo = null;
-            applyLanguage(toSet, false, false, UserConfig.selectedAccount);
+            applyLanguage(toSet, false, true, UserConfig.selectedAccount);
         } else {
             Locale newLocale = newConfig.locale;
             if (newLocale != null) {
@@ -2123,25 +2166,27 @@ public class LocaleController {
     }
 
     public static String formatDateChat(long date, boolean checkYear) {
+        if (getInstance().chatDate == null) {
+            getInstance().recreateFormatters();
+        }
         try {
             Calendar calendar = Calendar.getInstance();
             calendar.setTimeInMillis(System.currentTimeMillis());
             int currentYear = calendar.get(Calendar.YEAR);
             date *= 1000;
-            PersianDate persianDate = null;
-            if (usePersianCalendar) {
-                persianDate = new PersianDate(date);
-            }
 
             calendar.setTimeInMillis(date);
+            PersianDate persianDate = null;
+            if (usePersianCalendar)
+                persianDate = new PersianDate(date);
             if (checkYear && currentYear == calendar.get(Calendar.YEAR) || !checkYear && Math.abs(System.currentTimeMillis() - date) < 31536000000L) {
-                if (usePersianCalendar && persianDate != null) {
+                if (usePersianCalendar) {
                     return persianDate.getPersianMonthDay();
                 } else {
                     return getInstance().getChatDate().format(date);
                 }
             } else {
-                if (usePersianCalendar && persianDate != null) {
+                if (usePersianCalendar) {
                     return persianDate.getPersianNormalDate();
                 } else {
                     return getInstance().getChatFullDate().format(date);
@@ -2528,22 +2573,21 @@ public class LocaleController {
             int dateDay = rightNow.get(Calendar.DAY_OF_YEAR);
             int dateYear = rightNow.get(Calendar.YEAR);
             PersianDate persianDate = null;
-            if (usePersianCalendar) {
+            if (usePersianCalendar)
                 persianDate = new PersianDate(date);
-            }
 
             if (dateDay == day && year == dateYear) {
                 return getInstance().getFormatterDay().format(new Date(date));
             } else if (dateDay + 1 == day && year == dateYear) {
                 return LocaleController.formatString(R.string.YesterdayAtFormatted, getInstance().getFormatterDay().format(new Date(date)));
             } else if (Math.abs(System.currentTimeMillis() - date) < 31536000000L) {
-                if (usePersianCalendar && persianDate != null) {
+                if (usePersianCalendar) {
                     return LocaleController.formatString(R.string.formatDateAtTime, persianDate.getPersianMonthDay(), getInstance().formatterDay.format(new Date(date)));
                 } else {
                     return LocaleController.formatString(R.string.formatDateAtTime, getInstance().getChatDateShort().format(new Date(date)), getInstance().getFormatterDay().format(new Date(date)));
                 }
             } else {
-                if (usePersianCalendar && persianDate != null) {
+                if (usePersianCalendar) {
                     return LocaleController.formatString(R.string.formatDateAtTime, persianDate.getPersianNormalDate(), getInstance().formatterDay.format(new Date(date)));
                 } else {
                     return LocaleController.formatString(R.string.formatDateAtTime, getInstance().getChatFullDate().format(new Date(date)), getInstance().getFormatterDay().format(new Date(date)));
@@ -2703,7 +2747,7 @@ public class LocaleController {
                     return LocaleController.formatString(R.string.LastSeenFormatted, LocaleController.formatString("YesterdayAtFormatted", R.string.YesterdayAtFormatted, getInstance().getFormatterDay().format(new Date(date))));
                 }
             } else if (Math.abs(System.currentTimeMillis() - date) < 31536000000L) {
-                if (usePersianCalendar && persianDate != null) {
+                if (usePersianCalendar) {
                     String format = LocaleController.formatString("formatDateAtTime", R.string.formatDateAtTime, persianDate.getPersianMonthDay(), getInstance().getFormatterDay().format(new Date(date)));
                     return LocaleController.formatString("LastSeenDateFormatted", R.string.LastSeenDateFormatted, format);
                 } else {
@@ -2711,7 +2755,7 @@ public class LocaleController {
                     return LocaleController.formatString("LastSeenDateFormatted", R.string.LastSeenDateFormatted, format);
                 }
             } else {
-                if (usePersianCalendar && persianDate != null) {
+                if (usePersianCalendar) {
                     String format = LocaleController.formatString("formatDateAtTime", R.string.formatDateAtTime, persianDate.getPersianNormalDate(), getInstance().getFormatterDay().format(new Date(date)));
                     return LocaleController.formatString("LastSeenDateFormatted", R.string.LastSeenDateFormatted, format);
                 } else {
@@ -2752,7 +2796,6 @@ public class LocaleController {
         isRTL = lang.length() == 2 && (lang.equals("ar") || lang.equals("fa") || lang.equals("he") || lang.equals("iw")) ||
                 lang.startsWith("ar_") || lang.startsWith("fa_") || lang.startsWith("he_") || lang.startsWith("iw_")
                 || currentLocaleInfo != null && currentLocaleInfo.isRtl;
-        nameDisplayOrder = lang.equals("ko") ? 2 : 1;
 
         formatterBoostExpired = null;
         formatterGiveawayCard = null;
@@ -2945,7 +2988,7 @@ public class LocaleController {
             if (rounded != null) {
                 rounded[0] = number;
             }
-            return String.valueOf(number);
+            return formatNumber(number, ',');
         }
         StringBuilder K = new StringBuilder();
         int lastDec = 0;
@@ -3042,14 +3085,11 @@ public class LocaleController {
                 if (user.status.expires == -1) {
                     return getString("Invisible", R.string.Invisible);
                 } else if (user.status.expires == -100 || user.status.expires == -1000) {
-                    return LastSeenHelper.getFormattedLastSeenOrDefault(user, madeShorter, getString(R.string.Lately));
-                    // return getString("Lately", R.string.Lately);
+                    return getString("Lately", R.string.Lately);
                 } else if (user.status.expires == -101 || user.status.expires == -1001) {
-                    return LastSeenHelper.getFormattedLastSeenOrDefault(user, madeShorter, getString(R.string.WithinAWeek));
-                    // return getString("WithinAWeek", R.string.WithinAWeek);
+                    return getString("WithinAWeek", R.string.WithinAWeek);
                 } else if (user.status.expires == -102 || user.status.expires == -1002) {
-                    return LastSeenHelper.getFormattedLastSeenOrDefault(user, madeShorter, getString(R.string.WithinAMonth));
-                    // return getString("WithinAMonth", R.string.WithinAMonth);
+                    return getString("WithinAMonth", R.string.WithinAMonth);
                 } else {
                     return formatDateOnline(user.status.expires, madeShorter);
                 }
@@ -3239,11 +3279,6 @@ public class LocaleController {
                         } else {
                             newLocale = new Locale(args[0], args[1]);
                         }
-                        if ("zh".equals(newLocale.getLanguage()) && newLocale.getCountry().isEmpty() && localeInfo.shortName != null) {
-                            if (localeInfo.shortName.startsWith("zh_hant") || localeInfo.shortName.contains("taiwan")) {
-                                newLocale = new Locale("zh", "TW");
-                            }
-                        }
                         languageOverride = localeInfo.shortName;
 
                         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
@@ -3256,6 +3291,7 @@ public class LocaleController {
                             .build();
                         localizationExternalSize = calculateTranslatedCount(valuesToSet);
 
+                        FileLog.e(new Exception("save remote locale"));
                         currentLocale = newLocale;
                         currentLocaleInfo = localeInfo;
                         // checkLocalizationInternal();
@@ -3273,6 +3309,7 @@ public class LocaleController {
                         Locale.setDefault(currentLocale);
                         Configuration config = new Configuration();
                         config.locale = currentLocale;
+                        FileLog.e("update locale to " + config.locale);
                         ApplicationLoader.applicationContext.getResources().updateConfiguration(config, ApplicationLoader.applicationContext.getResources().getDisplayMetrics());
                         changingConfiguration = false;
 
@@ -3456,6 +3493,7 @@ public class LocaleController {
                         TLRPC.TL_langPackLanguage language = (TLRPC.TL_langPackLanguage) res.objects.get(a);
                         if (BuildVars.LOGS_ENABLED) {
                             FileLog.d("loaded lang " + language.name);
+                            FileLog.d(GsonUtil.formatObject(language));
                         }
                         LocaleInfo localeInfo = new LocaleInfo();
                         localeInfo.nameEnglish = language.name;
@@ -3665,10 +3703,18 @@ public class LocaleController {
                     for (int a : SharedConfig.activeAccounts) {
                         ConnectionsManager.setLangCode(localeInfo.getLangCode());
                     }
-                }, ConnectionsManager.RequestFlagWithoutLogin);
-            } else {
-                for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-                    ConnectionsManager.setLangCode(localeInfo.getLangCode());
+                    FileLog.d("applyRemoteLanguage getLangPack");
+                    TLRPC.TL_langpack_getLangPack req = new TLRPC.TL_langpack_getLangPack();
+                    req.lang_code = localeInfo.getLangCode();
+                    requestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (TLObject response, TLRPC.TL_error error) -> AndroidUtilities.runOnUIThread(() -> {
+                        finishLangpackRequest(key, request);
+                        if (response != null) {
+                            saveRemoteLocaleStrings(localeInfo, (TLRPC.TL_langPackDifference) response, currentAccount, true, onRequestDone);
+                        } else {
+                            onRequestDone.run();
+                        }
+                    }), ConnectionsManager.RequestFlagWithoutLogin);
+                    request.token = requestId;
                 }
             }
         }
@@ -4872,6 +4918,18 @@ public class LocaleController {
     private @NonNull Localization localizationExternal = Localization.EMPTY;
     private int localizationExternalSize;
 
+    private void checkNagramLocalizationInternal(Localization.Builder builder, Locale currentLocale) {
+        for (String asset : new String[] {
+                NamespaceLocalizationUtils.getLocalizationAssetNa(currentLocale),
+                NamespaceLocalizationUtils.getLocalizationAssetNeko(currentLocale),
+                NamespaceLocalizationUtils.getLocalizationAssetNekox(currentLocale)
+        }) {
+            if (asset != null) {
+                builder.addResLocalization(ApplicationLoader.applicationContext, asset);
+            }
+        }
+    }
+
     private void checkLocalizationInternal() {
         Locale currentLocale = this.currentLocale;
         boolean localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale);
@@ -4883,9 +4941,10 @@ public class LocaleController {
                 localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale);
                 if (localeChanged || localizationInternal == null) {
                     if (localizationInternalDefault == null) {
-                        localizationInternalDefault = new Localization.Builder()
-                            .addResLocalization(ApplicationLoader.applicationContext, LocalizationUtils.DEFAULT_LOCALIZATION)
-                            .build();
+                        var localizationInternalDefaultBuilder = new Localization.Builder()
+                            .addResLocalization(ApplicationLoader.applicationContext, LocalizationUtils.DEFAULT_LOCALIZATION);
+                        checkNagramLocalizationInternal(localizationInternalDefaultBuilder, Locale.ENGLISH);
+                        localizationInternalDefault = localizationInternalDefaultBuilder.build();
                     }
 
                     final String assetPath = LocalizationUtils.getLocalizationAsset(currentLocale);
@@ -4897,6 +4956,10 @@ public class LocaleController {
                             .addResLocalization(ApplicationLoader.applicationContext, assetPath)
                             .build();
                     }
+
+                    Localization.Builder builder = new Localization.Builder().addLocalization(localizationInternal);
+                    checkNagramLocalizationInternal(builder, currentLocale);
+                    localizationInternal = builder.build();
 
                     localizationInternalLastLocale = currentLocale;
                 }

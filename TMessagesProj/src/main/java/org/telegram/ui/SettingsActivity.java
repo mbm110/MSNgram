@@ -2270,8 +2270,6 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
     /* Blur */
 
     private final @Nullable DownscaleScrollableNoiseSuppressor scrollableViewNoiseSuppressor;
-    private final @Nullable BlurredBackgroundSourceRenderNode iBlur3SourceGlassFrosted;
-    private final @Nullable BlurredBackgroundSourceRenderNode iBlur3SourceGlass;
 
     private IBlur3Capture iBlur3Capture;
     private boolean iBlur3Invalidated;
