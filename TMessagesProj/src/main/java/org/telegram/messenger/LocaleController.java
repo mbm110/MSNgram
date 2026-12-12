@@ -41,7 +41,6 @@ import androidx.annotation.StringRes;
 
 import org.telegram.utils.localization.Localization;
 import org.telegram.localization.LocalizationUtils;
-import org.telegram.localization.NamespaceLocalizationUtils;
 import org.telegram.messenger.support.ArrayUtils;
 import org.telegram.messenger.time.FastDateFormat;
 import org.telegram.tgnet.Vector;
@@ -4918,18 +4917,6 @@ public class LocaleController {
     private @NonNull Localization localizationExternal = Localization.EMPTY;
     private int localizationExternalSize;
 
-    private void checkNagramLocalizationInternal(Localization.Builder builder, Locale currentLocale) {
-        for (String asset : new String[] {
-                NamespaceLocalizationUtils.getLocalizationAssetNa(currentLocale),
-                NamespaceLocalizationUtils.getLocalizationAssetNeko(currentLocale),
-                NamespaceLocalizationUtils.getLocalizationAssetNekox(currentLocale)
-        }) {
-            if (asset != null) {
-                builder.addResLocalization(ApplicationLoader.applicationContext, asset);
-            }
-        }
-    }
-
     private void checkLocalizationInternal() {
         Locale currentLocale = this.currentLocale;
         boolean localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale);
@@ -4943,7 +4930,6 @@ public class LocaleController {
                     if (localizationInternalDefault == null) {
                         var localizationInternalDefaultBuilder = new Localization.Builder()
                             .addResLocalization(ApplicationLoader.applicationContext, LocalizationUtils.DEFAULT_LOCALIZATION);
-                        checkNagramLocalizationInternal(localizationInternalDefaultBuilder, Locale.ENGLISH);
                         localizationInternalDefault = localizationInternalDefaultBuilder.build();
                     }
 
@@ -4958,7 +4944,6 @@ public class LocaleController {
                     }
 
                     Localization.Builder builder = new Localization.Builder().addLocalization(localizationInternal);
-                    checkNagramLocalizationInternal(builder, currentLocale);
                     localizationInternal = builder.build();
 
                     localizationInternalLastLocale = currentLocale;

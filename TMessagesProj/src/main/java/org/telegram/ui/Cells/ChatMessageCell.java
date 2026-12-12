@@ -13482,11 +13482,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return currentMessageObject != null ? currentMessageObject.isCompactMode() : Theme.isCompactMode(resourcesProvider);
     }
 
-    public boolean widgetMayGiveSwipe() {
-        RichWidgetBlock widget = widgetBlock();
-        return widget != null && widget.mayGiveSwipe();
-    }
-
 
     public void setMessageObject(MessageObject messageObject,
                                  MessageObject.GroupedMessages groupedMessages,

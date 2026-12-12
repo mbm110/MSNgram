@@ -5957,7 +5957,7 @@ public class ChatActivity extends BaseFragment implements
             public void requestDisallowInterceptTouchEvent(boolean disallowIntercept) {
                 super.requestDisallowInterceptTouchEvent(disallowIntercept);
                 // A widget holds its parents until it knows whether a swipe is its own: the swipe stays tracked.
-                if (slidingView != null && !(slidingView instanceof ChatMessageCell && ((ChatMessageCell) slidingView).widgetMayGiveSwipe())) {
+                if (slidingView != null) {
                     processTouchEvent(null);
                 }
             }
