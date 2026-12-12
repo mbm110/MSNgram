@@ -31,10 +31,52 @@ import java.util.concurrent.Executors;
 public class SavedMessageStorage extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "msngram_saved.db";
-    public static final int DB_VERSION = 3;
+    public static final int DB_VERSION = 4;
 
-    /** Roughly how many saved messages are kept per dialog; the oldest rows are dropped. */
+    /** Roughly how many live snapshots are kept per dialog; the oldest rows are dropped. */
     private static final int MAX_ROWS_PER_DIALOG = 2000;
+
+    /**
+     * The column set of the previous build's saved-message tables, mirrored here one-to-one
+     * (snake_case). Rows imported from that database fill every one of these, so media paths,
+     * text entities, sender, topic, reply, grouped id, document and thumbnail data, reply markup,
+     * entity creation time and the original row id all survive the move.
+     */
+    private static final String[][] LEGACY_COLUMNS = {
+            {"user_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"grouped_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"peer_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"from_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"topic_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"flags", "INTEGER NOT NULL DEFAULT 0"},
+            {"views", "INTEGER NOT NULL DEFAULT 0"},
+            {"forwards", "INTEGER NOT NULL DEFAULT 0"},
+            {"fwd_flags", "INTEGER NOT NULL DEFAULT 0"},
+            {"fwd_from_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"fwd_name", "TEXT"},
+            {"fwd_date", "INTEGER NOT NULL DEFAULT 0"},
+            {"fwd_post_author", "TEXT"},
+            {"reply_flags", "INTEGER NOT NULL DEFAULT 0"},
+            {"reply_message_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"reply_peer_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"reply_top_id", "INTEGER NOT NULL DEFAULT 0"},
+            {"reply_forum_topic", "INTEGER NOT NULL DEFAULT 0"},
+            {"reply_quote", "INTEGER NOT NULL DEFAULT 0"},
+            {"reply_quote_text", "TEXT"},
+            {"reply_quote_entities", "BLOB"},
+            {"reply_from_serialized", "BLOB"},
+            {"entity_create_date", "INTEGER NOT NULL DEFAULT 0"},
+            {"text_entities", "BLOB"},
+            {"media_path", "TEXT"},
+            {"hq_thumb_path", "TEXT"},
+            {"document_type", "INTEGER NOT NULL DEFAULT 0"},
+            {"document_serialized", "BLOB"},
+            {"thumbs_serialized", "BLOB"},
+            {"document_attributes_serialized", "BLOB"},
+            {"mime_type", "TEXT"},
+            {"reply_markup_serialized", "BLOB"},
+            {"legacy_id", "INTEGER NOT NULL DEFAULT 0"},
+    };
 
     private static final String TAG = "MSNgramSaved";
 
@@ -76,6 +118,7 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
         createDeletedTable(db);
         createEditsTable(db);
         createMessagesTable(db);
+        createReactionsTable(db);
     }
 
     @Override
@@ -101,6 +144,44 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                 Log.e(TAG, "cannot carry saved rows into the message table", t);
             }
         }
+        if (oldVersion < 4) {
+            // The full column set of the previous build's tables, so an import can carry every
+            // field over instead of flattening a message into text plus a blob.
+            addLegacyColumns(db, "messages");
+            addLegacyColumns(db, "edits");
+            createReactionsTable(db);
+        }
+    }
+
+    private static void addLegacyColumns(SQLiteDatabase db, String table) {
+        ArrayList<String> existing = new ArrayList<>();
+        try (Cursor cursor = db.rawQuery("PRAGMA table_info(" + table + ")", null)) {
+            while (cursor.moveToNext()) {
+                existing.add(cursor.getString(1));
+            }
+        } catch (Throwable t) {
+            Log.e(TAG, "cannot inspect " + table, t);
+            return;
+        }
+        if (existing.isEmpty()) {
+            return;
+        }
+        for (String[] column : LEGACY_COLUMNS) {
+            if (!existing.contains(column[0])) {
+                try {
+                    db.execSQL("ALTER TABLE " + table + " ADD COLUMN " + column[0] + " " + column[1]);
+                } catch (Throwable t) {
+                    Log.e(TAG, "cannot add column " + column[0] + " to " + table, t);
+                }
+            }
+        }
+        if ("messages".equals(table)) {
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_messages_legacy " +
+                    "ON messages (account, legacy_id) WHERE legacy_id != 0");
+        } else {
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_edits_legacy " +
+                    "ON edits (account, legacy_id) WHERE legacy_id != 0");
+        }
     }
 
     @Override
@@ -123,7 +204,7 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
     }
 
     private void createEditsTable(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS edits (" +
+        StringBuilder sql = new StringBuilder("CREATE TABLE IF NOT EXISTS edits (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "account INTEGER NOT NULL DEFAULT 0, " +
                 "dialog_id INTEGER NOT NULL, " +
@@ -132,11 +213,18 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                 "date INTEGER NOT NULL DEFAULT 0, " +
                 "text TEXT, " +
                 "text_after TEXT, " +
-                "data BLOB NOT NULL, " +
-                "data_after BLOB NOT NULL)");
+                "data BLOB, " +
+                "data_after BLOB");
+        for (String[] column : LEGACY_COLUMNS) {
+            sql.append(", ").append(column[0]).append(" ").append(column[1]);
+        }
+        sql.append(")");
+        db.execSQL(sql.toString());
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_edits_unique " +
                 "ON edits (account, dialog_id, message_id, edit_date)");
         db.execSQL("CREATE INDEX IF NOT EXISTS idx_edits_dialog ON edits (account, dialog_id, id)");
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_edits_legacy " +
+                "ON edits (account, legacy_id) WHERE legacy_id != 0");
     }
 
     /**
@@ -145,7 +233,7 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
      * message is no longer in memory.
      */
     private void createMessagesTable(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS messages (" +
+        StringBuilder sql = new StringBuilder("CREATE TABLE IF NOT EXISTS messages (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "account INTEGER NOT NULL DEFAULT 0, " +
                 "dialog_id INTEGER NOT NULL, " +
@@ -155,11 +243,37 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                 "data BLOB, " +
                 "deleted INTEGER NOT NULL DEFAULT 0, " +
                 "deleted_date INTEGER NOT NULL DEFAULT 0, " +
-                "edit_date INTEGER NOT NULL DEFAULT 0)");
+                "edit_date INTEGER NOT NULL DEFAULT 0");
+        for (String[] column : LEGACY_COLUMNS) {
+            sql.append(", ").append(column[0]).append(" ").append(column[1]);
+        }
+        sql.append(")");
+        db.execSQL(sql.toString());
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_messages_unique " +
                 "ON messages (account, dialog_id, message_id)");
         db.execSQL("CREATE INDEX IF NOT EXISTS idx_messages_deleted " +
                 "ON messages (account, dialog_id, deleted, id)");
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_messages_legacy " +
+                "ON messages (account, legacy_id) WHERE legacy_id != 0");
+    }
+
+    private void createReactionsTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS reactions (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "account INTEGER NOT NULL DEFAULT 0, " +
+                "dialog_id INTEGER NOT NULL DEFAULT 0, " +
+                "message_id INTEGER NOT NULL DEFAULT 0, " +
+                "legacy_message_id INTEGER NOT NULL DEFAULT 0, " +
+                "emoticon TEXT, " +
+                "document_id INTEGER NOT NULL DEFAULT 0, " +
+                "is_custom INTEGER NOT NULL DEFAULT 0, " +
+                "count INTEGER NOT NULL DEFAULT 0, " +
+                "self_selected INTEGER NOT NULL DEFAULT 0)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_reactions_message " +
+                "ON reactions (account, legacy_message_id)");
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_reactions_unique " +
+                "ON reactions (account, legacy_message_id, emoticon, document_id) " +
+                "WHERE legacy_message_id != 0");
     }
 
     // --- writing ---------------------------------------------------------------------------
@@ -197,6 +311,8 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                 values.put("data", blob);
                 values.put("deleted", 0);
                 values.put("edit_date", editDate);
+                values.put("user_id", userIdOf(account));
+                values.put("entity_create_date", date);
                 long row = db.insertWithOnConflict("messages", null, values, SQLiteDatabase.CONFLICT_IGNORE);
                 if (row != -1) {
                     trimMessages(db, account, dialogId);
@@ -252,6 +368,8 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                     values.put("data", blob);
                     values.put("deleted", 1);
                     values.put("deleted_date", now);
+                    values.put("user_id", userIdOf(account));
+                    values.put("entity_create_date", date);
                     if (db.insertWithOnConflict("messages", null, values, SQLiteDatabase.CONFLICT_IGNORE) != -1) {
                         trimMessages(db, account, dialogId);
                     }
@@ -261,6 +379,15 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                 Log.e(TAG, "cannot save deleted message", t);
             }
         });
+    }
+
+    /** Telegram user id of the account a row belongs to; 0 when the account is not usable. */
+    private static long userIdOf(int account) {
+        try {
+            return org.telegram.messenger.UserConfig.getInstance(account).getClientUserId();
+        } catch (Throwable t) {
+            return 0;
+        }
     }
 
     private static byte[] serialize(TLRPC.Message message) {
@@ -289,27 +416,18 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
         }
     }
 
+    /**
+     * Caps only the live snapshots of a dialog. Deleted messages and edit revisions are history
+     * the user asked to keep, so the cap never touches them.
+     */
     private static void trimMessages(SQLiteDatabase db, int account, long dialogId) {
         try (Cursor cursor = db.rawQuery(
-                "SELECT COUNT(*) FROM messages WHERE account = ? AND dialog_id = ?",
+                "SELECT COUNT(*) FROM messages WHERE account = ? AND dialog_id = ? AND deleted = 0",
                 new String[]{String.valueOf(account), String.valueOf(dialogId)})) {
             if (cursor.moveToFirst() && cursor.getLong(0) > MAX_ROWS_PER_DIALOG) {
-                db.execSQL("DELETE FROM messages WHERE account = ? AND dialog_id = ? AND id NOT IN " +
-                                "(SELECT id FROM messages WHERE account = ? AND dialog_id = ? " +
-                                "ORDER BY id DESC LIMIT ?)",
-                        new Object[]{account, dialogId, account, dialogId, MAX_ROWS_PER_DIALOG});
-            }
-        }
-    }
-
-    private static void trimDialog(SQLiteDatabase db, int account, long dialogId) {
-        try (Cursor cursor = db.rawQuery(
-                "SELECT COUNT(*) FROM deleted WHERE account = ? AND dialog_id = ?",
-                new String[]{String.valueOf(account), String.valueOf(dialogId)})) {
-            if (cursor.moveToFirst() && cursor.getLong(0) > MAX_ROWS_PER_DIALOG) {
-                db.execSQL("DELETE FROM deleted WHERE account = ? AND dialog_id = ? AND id NOT IN " +
-                                "(SELECT id FROM deleted WHERE account = ? AND dialog_id = ? " +
-                                "ORDER BY id DESC LIMIT ?)",
+                db.execSQL("DELETE FROM messages WHERE account = ? AND dialog_id = ? AND deleted = 0 " +
+                                "AND id NOT IN (SELECT id FROM messages WHERE account = ? AND dialog_id = ? " +
+                                "AND deleted = 0 ORDER BY id DESC LIMIT ?)",
                         new Object[]{account, dialogId, account, dialogId, MAX_ROWS_PER_DIALOG});
             }
         }
@@ -451,7 +569,7 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                     values.put("data", oldBlob != null ? oldBlob : new byte[0]);
                     values.put("data_after", newBlob != null ? newBlob : new byte[0]);
                     if (db.insertWithOnConflict("edits", null, values, SQLiteDatabase.CONFLICT_IGNORE) != -1) {
-                        trimEdits(db, account, dialogId);
+                        notifyEditsChanged(dialogId);
                     }
                 }
                 ContentValues current = new ContentValues();
@@ -519,7 +637,7 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
                 db.update("messages", current, "account = ? AND dialog_id = ? AND message_id = ?",
                         new String[]{String.valueOf(account), String.valueOf(dialogId), String.valueOf(messageId)});
                 if (row != -1) {
-                    trimEdits(db, account, dialogId);
+                    notifyEditsChanged(dialogId);
                 }
             } catch (Throwable t) {
                 Log.e(TAG, "cannot save edit", t);
@@ -527,16 +645,10 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
         });
     }
 
-    private static void trimEdits(SQLiteDatabase db, int account, long dialogId) {
-        try (Cursor cursor = db.rawQuery(
-                "SELECT COUNT(*) FROM edits WHERE account = ? AND dialog_id = ?",
-                new String[]{String.valueOf(account), String.valueOf(dialogId)})) {
-            if (cursor.moveToFirst() && cursor.getLong(0) > MAX_ROWS_PER_DIALOG) {
-                db.execSQL("DELETE FROM edits WHERE account = ? AND dialog_id = ? AND id NOT IN " +
-                                "(SELECT id FROM edits WHERE account = ? AND dialog_id = ? " +
-                                "ORDER BY id DESC LIMIT ?)",
-                        new Object[]{account, dialogId, account, dialogId, MAX_ROWS_PER_DIALOG});
-            }
+    private static void notifyEditsChanged(long dialogId) {
+        try {
+            getInstance().notifyDeletedChanged(dialogId);
+        } catch (Throwable ignore) {
         }
     }
 
