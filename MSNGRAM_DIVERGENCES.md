@@ -56,12 +56,42 @@ Strings `GhostModeExcludeRead` and `GhostModeExcludeTyping` live in
 `values/strings_na.xml` (`GhostMode` already existed there) with Persian
 translations in `values-fa/strings.xml`.
 
+### 2. Save Deleted Messages
+
+Detection: `MessagesController.processUpdateArray` collects deleted ids per dialog; the
+moment before those messages are dropped from memory the controller calls
+`msngramSaveDeleted(dialogId, ids)`, which resolves each `MessageObject` (from
+`dialogMessagesByIds` when the update carries no peer, otherwise from `dialogMessage`)
+and hands it to `SavedMessageStorage`. For private chats the update has no peer, so the
+dialog id is taken from the message itself.
+
+Storage: `com/msngram/saved/SavedMessageStorage.java`, a `SQLiteOpenHelper` over its own
+file `msngram_saved.db` (version 1). The `TLRPC.Message` is stored as a serialized blob
+plus a text column for list rendering. A unique index on
+`(account, dialog_id, message_id)` makes a repeated deletion of the same message a no-op,
+and each dialog keeps at most 2000 rows (oldest dropped first).
+
+Why a separate file: the main `cache4.db`, its schema and its migration path are not
+touched at all, so a saved-message feature can never rewrite or lose chat history.
+Migrations here are additive only (`CREATE ... IF NOT EXISTS`); `onDowngrade` is a no-op
+instead of the usual drop-and-recreate.
+
+UI: `com/msngram/saved/SavedMessagesActivity.java`, opened from the profile overflow menu
+of a chat ("Deleted messages"). It lists date + text of every saved deleted message and
+shows the full message in a dialog. The screen is read-only.
+
+Verification: `scripts/msngram-migration-test.py` builds a copy of a database as an older
+build leaves it (40 saved rows + a 500-row chat history file next to it), runs the same
+DDL that `onUpgrade` runs, and asserts that no row, id, text or hash of the chat database
+changed, that re-running the DDL is a byte-identical no-op, and that duplicate inserts are
+ignored. It runs on copies only; it never opens a real database.
+
 ## Not yet ported
 
-Remaining requested features (message filters, save deleted/edited messages, save
-media, last-seen date, translucency of deleted messages, message database size and
-clear, upload/download speed boost) are still unported. They are added as separate
-commits, one feature per commit, each with its own compile verification.
+Remaining requested features (message filters, save media, last-seen date, translucency of
+deleted messages, message database size and clear, upload/download speed boost) are still
+unported. They are added as separate commits, one feature per commit, each with its own
+compile verification.
 
 ## Blocker
 

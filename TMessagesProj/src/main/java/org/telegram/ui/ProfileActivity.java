@@ -12891,6 +12891,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return color;
     }
 
+    private void createSavedDeletedMessagesItem(long dialogId) {
+        if (dialogId == 0) {
+            return;
+        }
+        otherItem.addSubItem(0, R.drawable.baseline_delete_24, getString(R.string.SavedDeletedMessages))
+                .setOnClickListener(view -> presentFragment(
+                        com.msngram.saved.SavedMessagesActivity.newInstance(dialogId, getString(R.string.SavedDeletedMessages))));
+    }
+
     private void createGhostModeExclusionItem(long dialogId) {
         if (dialogId == 0) {
             return;
@@ -12917,6 +12926,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         otherItem.removeAllSubItems();
         animatingItem = null;
         createGhostModeExclusionItem(userId != 0 ? userId : chatId);
+        createSavedDeletedMessagesItem(userId != 0 ? userId : chatId);
 
         eventLogItemVisible = false;
         editItemVisible = false;

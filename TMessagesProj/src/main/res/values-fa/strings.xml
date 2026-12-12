@@ -4461,6 +4461,10 @@
   <string name="login_with_telegram">ورود با حساب کاربری تلگرام</string>
   <string name="telegram_passport">پاسپورت تلگرام</string>
 <string name="GhostMode">حالت شبح</string>
+<string name="SavedDeletedMessages">پیام‌های پاک‌شده</string>
+<string name="SavedDeletedMessagesInfo">پیام‌هایی که از سرور پاک شده‌اند، فقط روی همین دستگاه نگه داشته می‌شوند و جایی آپلود نمی‌شوند.</string>
+<string name="SavedDeletedMessagesEmpty">هنوز پیام پاک‌شده‌ای برای این گفتگو ذخیره نشده است.</string>
+<string name="SavedDeletedMessagesNoText">پیام بدون متن</string>
 <string name="GhostModeExcludeRead">تیک خوانده‌شدن فرستاده شود</string>
 <string name="GhostModeExcludeTyping">وضعیت تایپ فرستاده شود</string>
 </resources>

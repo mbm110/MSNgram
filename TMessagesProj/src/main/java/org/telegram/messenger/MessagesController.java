@@ -9511,6 +9511,38 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
+    /**
+     * MSNgram: keeps a local copy of messages right before the server-side deletion is applied.
+     * Deletions of private chats arrive without a peer, so the dialog is taken from the object.
+     */
+    private void msngramSaveDeleted(long dialogId, ArrayList<Integer> ids) {
+        try {
+            for (int b = 0, size = ids.size(); b < size; b++) {
+                int id = ids.get(b);
+                MessageObject object = null;
+                if (dialogId == 0) {
+                    object = dialogMessagesByIds.get(id);
+                } else {
+                    ArrayList<MessageObject> objects = dialogMessage.get(dialogId);
+                    if (objects != null) {
+                        for (int i = 0, count = objects.size(); i < count; i++) {
+                            MessageObject candidate = objects.get(i);
+                            if (candidate != null && candidate.getId() == id) {
+                                object = candidate;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (object != null) {
+                    com.msngram.saved.SavedMessageStorage.saveDeleted(currentAccount, object);
+                }
+            }
+        } catch (Throwable t) {
+            android.util.Log.e("MSNgramSaved", "cannot keep deleted message", t);
+        }
+    }
+
     public void deleteMessages(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, int topicId, boolean forAll, int mode) {
         deleteMessages(messages, randoms, encryptedChat, dialogId, forAll, mode, false, 0, null, topicId);
     }
@@ -21575,6 +21607,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         continue;
                     }
                     getNotificationCenter().postNotificationName(NotificationCenter.messagesDeleted, arrayList, -dialogId, false);
+                    msngramSaveDeleted(dialogId, arrayList);
                     if (dialogId == 0) {
                         for (int b = 0, size2 = arrayList.size(); b < size2; b++) {
                             Integer id = arrayList.get(b);

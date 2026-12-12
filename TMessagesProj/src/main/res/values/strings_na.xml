@@ -212,6 +212,10 @@
     <string name="GhostMode">Ghost Mode</string>
     <string name="GhostModeExcludeRead">Exclude from read receipts</string>
     <string name="GhostModeExcludeTyping">Exclude from typing status</string>
+    <string name="SavedDeletedMessages">Deleted messages</string>
+    <string name="SavedDeletedMessagesInfo">Messages that were deleted on the server are kept on this device only. They are never uploaded anywhere.</string>
+    <string name="SavedDeletedMessagesEmpty">No deleted messages were saved for this chat yet.</string>
+    <string name="SavedDeletedMessagesNoText">Message without text</string>
     <string name="GhostElements">Ghost Options</string>
     <string name="DrawerElements">Drawer Items</string>
     <string name="DontReadMessages">Do Not Mark Messages as Read</string>
