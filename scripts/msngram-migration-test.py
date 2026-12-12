@@ -48,9 +48,12 @@ EDITS_DDL_V2 = [
     "edit_date INTEGER NOT NULL DEFAULT 0, " +
     "date INTEGER NOT NULL DEFAULT 0, " +
     "text TEXT, " +
-    "data BLOB NOT NULL)",
+    "text_after TEXT, " +
+    "data BLOB NOT NULL, " +
+    "data_after BLOB NOT NULL)",
     "CREATE UNIQUE INDEX IF NOT EXISTS idx_edits_unique " +
     "ON edits (account, dialog_id, message_id, edit_date)",
+    "CREATE INDEX IF NOT EXISTS idx_edits_dialog ON edits (account, dialog_id, id)",
 ]
 
 # A minimal but realistic main-database copy: the app's messages table with history rows.

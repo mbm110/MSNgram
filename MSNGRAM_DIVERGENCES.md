@@ -86,12 +86,42 @@ DDL that `onUpgrade` runs, and asserts that no row, id, text or hash of the chat
 changed, that re-running the DDL is a byte-identical no-op, and that duplicate inserts are
 ignored. It runs on copies only; it never opens a real database.
 
+### 3. Save Edits History
+
+Detection: in the same update loop, `TL_updateEditMessage` / `TL_updateEditChannelMessage` are
+intercepted right before the new revision replaces the old one. `msngramSaveEdit` resolves the
+message object still in memory (which holds the previous text), compares texts, and hands both
+the previous `TLRPC.Message` and the incoming one to storage. The comparison prevents an
+identical re-delivery of the same edit from creating a duplicate row.
+
+Storage: same file, schema version 2. `onUpgrade` is additive (`CREATE TABLE IF NOT EXISTS
+edits`), it never drops a table and never rewrites a row, so rows written by a build with
+version 1 of the schema survive untouched. A row is keyed by
+`(account, dialog_id, message_id, edit_date)`, so a repeated update is ignored, and the same
+per-dialog row cap applies.
+
+Both revisions are serialized synchronously before the work leaves the calling thread, which
+matters here: the in-memory `TLRPC.Message` is mutated in place by the update path, so a lazy
+serialization would capture the already-edited text and lose the original.
+
+UI: `com/msngram/saved/SavedEditsActivity.java`, opened from the profile overflow menu of a
+chat ("Edit history"). Each row is one revision; tapping it shows the text before and after
+the edit with the edit timestamp. Read-only, device-only.
+
+Verification: the same migration script covers version 1 → 2, asserting the row count, ids,
+texts and the untouched chat database, plus idempotent re-run and duplicate rejection.
+
 ## Not yet ported
 
 Remaining requested features (message filters, save media, last-seen date, translucency of
 deleted messages, message database size and clear, upload/download speed boost) are still
 unported. They are added as separate commits, one feature per commit, each with its own
 compile verification.
+
+Known limits of the two features above: a message is only saved if its `MessageObject` is still
+in memory when the update arrives, so a deletion or edit that happens while the chat was never
+opened in this session has nothing to copy. Edits are reachable as a per-chat list; a
+per-message entry point in the message context menu is not wired yet.
 
 ## Blocker
 
