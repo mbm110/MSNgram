@@ -12898,7 +12898,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (currentEncryptedChat instanceof TLRPC.TL_encryptedChat) {
             dialogId = currentEncryptedChat.id;
         }
-        if (chat != null && ChatObject.isChannelAndNotMegaGroup(chat)) {
+        if (currentChat != null && ChatObject.isChannelAndNotMegaGroup(currentChat)) {
             return;
         }
         PopupSwipeBackLayout swipeBackLayout = null;
