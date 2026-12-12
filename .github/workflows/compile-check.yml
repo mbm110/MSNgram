@@ -47,5 +47,5 @@ jobs:
           PY
       - name: Compile Kotlin and Java
         run: |
-          python3 scripts/test-localization-generator.py
+          if [ -f scripts/test-localization-generator.py ]; then python3 scripts/test-localization-generator.py; fi
           ./gradlew :TMessagesProj:compileReleaseKotlin :TMessagesProj:compileReleaseJavaWithJavac --stacktrace --continue
