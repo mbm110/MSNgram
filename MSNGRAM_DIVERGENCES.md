@@ -132,25 +132,69 @@ into `msngram_saved.db` once per account.
 
 How: the file is never opened in place. Room runs it in WAL mode, so the main file plus its
 `-wal`/`-shm` sidecars are copied to `cache/msngram-legacy/`, only the copy is opened (read-write,
-so the write-ahead log can be applied), and the copy is deleted afterwards. The imported rows are
-written with `INSERT OR IGNORE` against the same unique index, so a second run — or a message that
-was already saved by the new build — cannot duplicate anything. Column names are resolved from the
-table itself (`dialogId`/`dialog_id`), so a slightly different legacy schema still imports. The
-import is triggered before the two saved-message screens load their list, and the result is
-remembered per account in the default shared preferences.
+so the write-ahead log can be applied), and the copy is deleted afterwards.
 
-Verification: `scripts/msngram-migration-test.py` builds a legacy `ayu-data` shaped exactly like
-the Room schema (camelCase columns, `fakeId` primary key), imports it into a copy of the new
-database and asserts: rows land with the active account and `deleted = 1`, edits land in `edits`,
-texts are preserved, the legacy file's hash is unchanged, a second import inserts nothing, and the
-rows that existed before the import are untouched.
+Every one of the 38 columns of `DeletedMessage` and `EditedMessage` is mapped by name onto a
+mirror column of the same type in `messages`/`edits`, so media paths, text entities, sender,
+topic, reply and quote, grouped id, document and thumbnail blobs, mime type, reply keyboard and
+`entityCreateDate` all survive; the serialized blob is the only field that cannot be carried,
+because the previous build stored entity data in those columns instead. `EditedMessage` rows hold
+the version *before* the edit, which is what `edits` already stores.
+
+Rows are attached to the account whose Telegram user id they carry, never to the account that
+happens to be active. Rows whose `userId` belongs to no configured account are left alone and
+counted. A live row that already holds the same message is adopted once (its legacy columns are
+filled and it is flagged deleted) instead of being duplicated.
+
+The whole import is one transaction. A missing table, a missing column or a row-level error
+aborts it and rolls everything back, the "done" mark is not written, and the next launch retries;
+the mark key is versioned (`msngram_legacy_ayu_v4_`), so an import finished by an earlier,
+partial build runs again in full.
+
+Verification: `scripts/msngram-migration-test.py` builds a legacy `ayu-data` from the real Room
+schema (all 38 columns, `fakeId` primary key, `DeletedMessageReaction`), with two accounts plus an
+unknown one, media paths, text entities, replies and reactions, and asserts: routing per user id,
+unknown rows counted and not imported, all 38 columns equal after the move, reactions attached to
+their message, a second run inserting nothing, a live row adopted without duplication, three
+failure modes (missing column, missing table, error mid-import) leaving the database untouched and
+retryable, and the legacy file's hash unchanged.
+
+### 5. Message filters
+
+The filter feature is not a port: the base already ships it. `tw/nekomimi/nekogram/helpers/AyuFilter.java`
+stores regex rules, `RegexFiltersSettingActivity` and `RegexFilterEditActivity` provide the list and
+the editor, rules can be enabled or disabled per chat, and the result is applied in `ChatActivity`,
+`DialogCell` (chat list preview) and `DownloadController` (filtered media is not downloaded). The
+global entry sits in the experimental settings, the per-chat entry in the chat's profile menu.
+
+What was hardened here beyond Ayu: each rule matches inside a text window that shrinks when a
+match exceeds a 5 ms budget, matching runs on a bounded pool with a 50 ms hard timeout, and a rule
+that is still too slow after shrinking is disabled instead of being retried on every message. A
+result that could not be computed because the pool was busy is never cached as "not filtered".
+
+### 6. Saved last-seen date
+
+`msngram_saved.db` schema 5 adds `last_seen (account, user_id, last_seen, online, updated)`.
+`MessagesController` records the timestamp of a raw `userStatusOffline` update before it is
+normalised into "recently"/"a week ago", skipping the account's own user id.
+`LocaleController.formatUserStatus` — the single funnel every screen uses for a status line —
+falls back to the stored value for exactly those vague statuses, so a profile keeps showing the
+real date instead of "last seen recently". Values in the future are ignored, and an older update
+can never overwrite a newer timestamp.
+
+Reads never open the database on the UI thread: until the file is open, the lookup returns 0 and
+queues the open on the background executor, because `formatUserStatus` runs while a profile is
+being drawn.
+
+The previous build's `LastSeenEntity` table is deliberately *not* imported: its `userId` column
+has no account marker, so its rows cannot be attributed to an account without guessing.
 
 ## Not yet ported
 
-Remaining requested features (message filters, save media, last-seen date, translucency of
-deleted messages, message database size and clear, upload/download speed boost) are still
-unported. They are added as separate commits, one feature per commit, each with its own
-compile verification.
+Remaining requested features (save media, save bot messages, save in bot chats, translucency of
+deleted messages, icon-or-text for deleted messages, message database size and clear,
+upload/download speed boost) are still unported. They are added as separate commits, one feature
+per commit, each with its own compile verification.
 
 Known limits of the two features above: a message is not saved when it is a secret message, a
 self-destructing message or a service action; edits are reachable as a per-chat list, a

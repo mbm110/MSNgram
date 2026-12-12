@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Non-destructive test for msngram_saved.db (schema 4) and the legacy ayu-data import.
+"""Non-destructive test for msngram_saved.db (schema 5) and the legacy ayu-data import.
 
 Everything runs on copies in a temporary directory. The legacy database used here is built with
 the real Room schema of the previous build (AyuDatabase version 26: `DeletedMessage`,
@@ -7,7 +7,7 @@ the real Room schema of the previous build (AyuDatabase version 26: `DeletedMess
 stand-in, and the import statements are the same ones LegacyAyuImporter emits.
 
 Covered:
-  1. upgrade from schema 1 / 2 / 3 -> 4 keeps every row and adds the mirrored columns;
+  1. upgrade from schema 1 / 2 / 3 -> 5 keeps every row and adds the mirrored columns;
   2. the import routes rows by the Telegram user id they carry, keeps unknown rows out and counts
      them, and copies every column (media, entities, reply, topic, grouped id, document, thumb,
      keyboard, creation time);
@@ -201,6 +201,13 @@ CHAT_DDL = [
     "send_state INTEGER, date INTEGER, data BLOB, seq_out INTEGER)",
 ]
 
+LAST_SEEN_DDL = [
+    "CREATE TABLE IF NOT EXISTS last_seen (account INTEGER NOT NULL DEFAULT 0, "
+    "user_id INTEGER NOT NULL, last_seen INTEGER NOT NULL DEFAULT 0, "
+    "online INTEGER NOT NULL DEFAULT 0, updated INTEGER NOT NULL DEFAULT 0, "
+    "PRIMARY KEY (account, user_id))",
+]
+
 
 def sha(path):
     with open(path, "rb") as handle:
@@ -240,6 +247,9 @@ def build_saved_db(path, version):
             con.execute(statement)
     if version >= 4:
         for statement in MESSAGES_DDL_V4 + EDITS_DDL_V4 + REACTIONS_DDL:
+            con.execute(statement)
+    if version >= 5:
+        for statement in LAST_SEEN_DDL:
             con.execute(statement)
     con.execute(f"PRAGMA user_version = {version}")
     for i in range(1, 41):
@@ -295,7 +305,10 @@ def upgrade(path, old_version):
                 con.execute(statement)
         for statement in REACTIONS_DDL:
             con.execute(statement)
-    con.execute("PRAGMA user_version = 4")
+    if old_version < 5:
+        for statement in LAST_SEEN_DDL:
+            con.execute(statement)
+    con.execute("PRAGMA user_version = 5")
     con.commit()
     con.close()
 
@@ -583,8 +596,9 @@ def test_upgrade(tmp, old_version):
     mirrored = {row[1] for row in con.execute("PRAGMA table_info(messages)")}
     con.close()
 
-    check(f"v{old_version}: file reaches schema 4", version == 4, f"{old_version} -> {version}")
+    check(f"v{old_version}: file reaches schema 5", version == 5, f"{old_version} -> {version}")
     check(f"v{old_version}: reactions table created", "reactions" in tables)
+    check(f"v{old_version}: last seen table created", "last_seen" in tables)
     check(f"v{old_version}: old deleted table kept as a safety copy", "deleted" in tables)
     check(f"v{old_version}: no deleted row lost", before_rows == after_rows == 40,
           f"{before_rows} -> {after_rows}")
@@ -859,6 +873,48 @@ def test_cap_keeps_history(tmp):
     check("oldest revision still present", oldest_edit == 701, str(oldest_edit))
 
 
+def test_last_seen(tmp):
+    print("\n--- last seen is kept and never moves backwards ---")
+    target = os.path.join(tmp, "msngram_saved-lastseen.db")
+    build_saved_db(target, 5)
+
+    def save(account, user_id, value):
+        con = q(target)
+        row = con.execute("SELECT last_seen FROM last_seen WHERE account = ? AND user_id = ?",
+                          (account, user_id)).fetchone()
+        if row is not None and row[0] >= value and value != 0:
+            con.close()
+            return False
+        con.execute("INSERT OR REPLACE INTO last_seen (account, user_id, last_seen, online, updated) "
+                    "VALUES (?, ?, ?, 0, 0)", (account, user_id, value))
+        con.commit()
+        con.close()
+        return True
+
+    check("a fresh value is stored", save(0, 111, 1700000000))
+    check("a newer value replaces it", save(0, 111, 1700000500))
+    check("an older value is refused", not save(0, 111, 1700000100))
+    check("accounts do not share a row", save(1, 111, 1690000000))
+
+    con = q(target)
+    stored = con.execute("SELECT last_seen FROM last_seen WHERE account = 0 AND user_id = 111").fetchone()[0]
+    other = con.execute("SELECT last_seen FROM last_seen WHERE account = 1 AND user_id = 111").fetchone()[0]
+    total = con.execute("SELECT COUNT(*) FROM last_seen").fetchone()[0]
+    con.close()
+    check("stored value is the newest one", stored == 1700000500, str(stored))
+    check("second account keeps its own value", other == 1690000000, str(other))
+    check("one row per account and user", total == 2, str(total))
+
+    source = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          "TMessagesProj", "src", "main", "java", "com", "msngram", "saved",
+                          "SavedMessageStorage.java")
+    with open(source, encoding="utf-8") as handle:
+        body = handle.read()
+    check("storage is at schema 5", "DB_VERSION = 5" in body)
+    check("last seen table is created", "CREATE TABLE IF NOT EXISTS last_seen" in body)
+    check("reads never open the file on a ui thread", "if (!ready)" in body)
+
+
 def test_flag_version():
     print("\n--- the import mark is versioned ---")
     source = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -884,6 +940,7 @@ def main():
         test_rerun_and_adopt(tmp)
         test_failures(tmp)
         test_cap_keeps_history(tmp)
+        test_last_seen(tmp)
         test_flag_version()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -13,7 +13,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -31,7 +33,7 @@ import java.util.concurrent.Executors;
 public class SavedMessageStorage extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "msngram_saved.db";
-    public static final int DB_VERSION = 4;
+    public static final int DB_VERSION = 5;
 
     /** Roughly how many live snapshots are kept per dialog; the oldest rows are dropped. */
     private static final int MAX_ROWS_PER_DIALOG = 2000;
@@ -119,6 +121,7 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
         createEditsTable(db);
         createMessagesTable(db);
         createReactionsTable(db);
+        createLastSeenTable(db);
     }
 
     @Override
@@ -150,6 +153,9 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
             addLegacyColumns(db, "messages");
             addLegacyColumns(db, "edits");
             createReactionsTable(db);
+        }
+        if (oldVersion < 5) {
+            createLastSeenTable(db);
         }
     }
 
@@ -187,6 +193,15 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
     @Override
     public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Same rule as onUpgrade: never destroy data on a downgrade.
+    }
+
+    /** True once the file is open, created or upgraded; reads never open it on a UI thread. */
+    private static volatile boolean ready;
+
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+        ready = true;
     }
 
     private void createDeletedTable(SQLiteDatabase db) {
@@ -274,6 +289,21 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_reactions_unique " +
                 "ON reactions (account, legacy_message_id, emoticon, document_id) " +
                 "WHERE legacy_message_id != 0");
+    }
+
+    /**
+     * Last-seen timestamps kept locally, so a profile can still show when someone was last
+     * online after Telegram starts hiding the exact time behind "recently" or "a week ago".
+     * One row per account and user; the newest timestamp always wins.
+     */
+    private void createLastSeenTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS last_seen (" +
+                "account INTEGER NOT NULL DEFAULT 0, " +
+                "user_id INTEGER NOT NULL, " +
+                "last_seen INTEGER NOT NULL DEFAULT 0, " +
+                "online INTEGER NOT NULL DEFAULT 0, " +
+                "updated INTEGER NOT NULL DEFAULT 0, " +
+                "PRIMARY KEY (account, user_id))");
     }
 
     // --- writing ---------------------------------------------------------------------------
@@ -689,6 +719,93 @@ public class SavedMessageStorage extends SQLiteOpenHelper {
             }
         } catch (Throwable t) {
             Log.e(TAG, "cannot read edits", t);
+        }
+        return result;
+    }
+
+    // --- last seen -------------------------------------------------------------------------
+
+    /**
+     * In-memory mirror of the last_seen table. formatUserStatus runs while the profile is being
+     * drawn, so the value has to come from memory; the table is only read once per user.
+     */
+    private static final Map<String, Integer> lastSeenCache = new HashMap<>();
+
+    private static String lastSeenKey(int account, long userId) {
+        return account + ":" + userId;
+    }
+
+    /**
+     * Records when a user was last online. Only a strictly newer timestamp replaces the stored
+     * one, so an older update arriving late cannot move the record backwards.
+     */
+    public static void saveLastSeen(final int account, final long userId, final int lastSeen,
+                                    final boolean online) {
+        if (userId == 0 || lastSeen < 0) {
+            return;
+        }
+        executor.execute(() -> {
+            try {
+                SQLiteDatabase db = getInstance().getWritableDatabase();
+                try (Cursor cursor = db.rawQuery("SELECT last_seen FROM last_seen " +
+                        "WHERE account = ? AND user_id = ?",
+                        new String[]{String.valueOf(account), String.valueOf(userId)})) {
+                    if (cursor.moveToNext() && cursor.getInt(0) >= lastSeen && lastSeen != 0) {
+                        return;
+                    }
+                }
+                ContentValues values = new ContentValues();
+                values.put("account", account);
+                values.put("user_id", userId);
+                values.put("last_seen", lastSeen);
+                values.put("online", online ? 1 : 0);
+                values.put("updated", (int) (System.currentTimeMillis() / 1000));
+                db.insertWithOnConflict("last_seen", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+                synchronized (lastSeenCache) {
+                    lastSeenCache.put(lastSeenKey(account, userId), lastSeen);
+                }
+            } catch (Throwable t) {
+                Log.e(TAG, "cannot save last seen", t);
+            }
+        });
+    }
+
+    /** The newest last-seen timestamp seen for this user, or 0 when nothing was recorded. */
+    public static int savedLastSeen(int account, long userId) {
+        if (userId == 0) {
+            return 0;
+        }
+        String key = lastSeenKey(account, userId);
+        synchronized (lastSeenCache) {
+            Integer cached = lastSeenCache.get(key);
+            if (cached != null) {
+                return cached;
+            }
+        }
+        if (!ready) {
+            // Opening (and possibly upgrading) the file is left to the background thread; this
+            // call runs while a profile is drawn and must not block it.
+            executor.execute(() -> {
+                try {
+                    getInstance().getWritableDatabase();
+                } catch (Throwable t) {
+                    Log.e(TAG, "cannot open storage", t);
+                }
+            });
+            return 0;
+        }
+        int result = 0;
+        try (Cursor cursor = getInstance().getReadableDatabase().rawQuery(
+                "SELECT last_seen FROM last_seen WHERE account = ? AND user_id = ?",
+                new String[]{String.valueOf(account), String.valueOf(userId)})) {
+            if (cursor.moveToNext()) {
+                result = cursor.getInt(0);
+            }
+        } catch (Throwable t) {
+            Log.e(TAG, "cannot read last seen", t);
+        }
+        synchronized (lastSeenCache) {
+            lastSeenCache.put(key, result);
         }
         return result;
     }

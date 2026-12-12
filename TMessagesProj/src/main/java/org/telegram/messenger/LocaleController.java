@@ -3073,6 +3073,10 @@ public class LocaleController {
             }
         }
         if (user == null || user.status == null || user.status.expires == 0 || UserObject.isDeleted(user) || user instanceof TLRPC.TL_userEmpty) {
+            int saved = savedLastSeenFor(currentAccount, user);
+            if (saved > 0) {
+                return formatDateOnline(saved, madeShorter);
+            }
             return getString("ALongTimeAgo", R.string.ALongTimeAgo);
         } else {
             int currentTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
@@ -3085,16 +3089,34 @@ public class LocaleController {
                 if (user.status.expires == -1) {
                     return getString("Invisible", R.string.Invisible);
                 } else if (user.status.expires == -100 || user.status.expires == -1000) {
-                    return getString("Lately", R.string.Lately);
+                    int saved = savedLastSeenFor(currentAccount, user);
+                    return saved > 0 ? formatDateOnline(saved, madeShorter) : getString("Lately", R.string.Lately);
                 } else if (user.status.expires == -101 || user.status.expires == -1001) {
-                    return getString("WithinAWeek", R.string.WithinAWeek);
+                    int saved = savedLastSeenFor(currentAccount, user);
+                    return saved > 0 ? formatDateOnline(saved, madeShorter) : getString("WithinAWeek", R.string.WithinAWeek);
                 } else if (user.status.expires == -102 || user.status.expires == -1002) {
-                    return getString("WithinAMonth", R.string.WithinAMonth);
+                    int saved = savedLastSeenFor(currentAccount, user);
+                    return saved > 0 ? formatDateOnline(saved, madeShorter) : getString("WithinAMonth", R.string.WithinAMonth);
                 } else {
                     return formatDateOnline(user.status.expires, madeShorter);
                 }
             }
         }
+    }
+
+    /**
+     * The locally kept last-seen time for a user whose live status no longer carries one, or 0.
+     * Only values in the past are used: a timestamp in the future would render as nonsense.
+     */
+    private static int savedLastSeenFor(int currentAccount, TLRPC.User user) {
+        if (user == null || user.id == 0 || UserObject.isDeleted(user) || user instanceof TLRPC.TL_userEmpty) {
+            return 0;
+        }
+        int saved = com.msngram.saved.SavedMessageStorage.savedLastSeen(currentAccount, user.id);
+        if (saved <= 0 || saved > ConnectionsManager.getInstance(currentAccount).getCurrentTime()) {
+            return 0;
+        }
+        return saved;
     }
 
     private String escapeString(String str) {

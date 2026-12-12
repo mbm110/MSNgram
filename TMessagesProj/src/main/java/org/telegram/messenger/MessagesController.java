@@ -19559,6 +19559,14 @@ public class MessagesController extends BaseController implements NotificationCe
             } else if (baseUpdate instanceof TL_stories.TL_updateStory) {
                 getStoriesController().processUpdate((TL_stories.TL_updateStory) baseUpdate);
             } else if (baseUpdate instanceof TL_update.TL_updateUserStatus) {
+                // A raw offline status carries the exact moment the user was last online; once
+                // the update is normalised into "recently"/"a week ago" that value is gone, so it
+                // is recorded here. Only statuses from other people are kept.
+                TL_update.TL_updateUserStatus statusUpdate = (TL_update.TL_updateUserStatus) baseUpdate;
+                if (statusUpdate.status instanceof TLRPC.TL_userStatusOffline && statusUpdate.status.expires > 0
+                        && statusUpdate.user_id != getUserConfig().getClientUserId()) {
+                    com.msngram.saved.SavedMessageStorage.saveLastSeen(currentAccount, statusUpdate.user_id, statusUpdate.status.expires, false);
+                }
                 interfaceUpdateMask |= UPDATE_MASK_STATUS;
                 if (updatesOnMainThread == null) {
                     updatesOnMainThread = new ArrayList<>();
